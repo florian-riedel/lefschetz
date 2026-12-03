@@ -6,16 +6,16 @@
 \usepackage[final, nopatch=footnote]{microtype}
 \usepackage{csquotes}
 
+\usepackage[maxbibnames=99, backend=biber, style=alphabetic]{biblatex}
 \usepackage{graphicx,tikz-cd,enumitem,xfrac,comment,todonotes,fancyhdr,xparse}
 
 \numberwithin{equation}{section}
 
 \usepackage{geometry}
-\geometry{vmargin=4cm, hmargin=4cm, a4paper}
+\geometry{vmargin=1.6in, hmargin=1.6in}
 %\frenchspacing
 \linespread{1.05}
 
-\usepackage[maxbibnames=99, backend=biber, style=alphabetic]{biblatex}
 \usetikzlibrary{arrows}
 
 \usepackage[dvipsnames,svgnames,table]{xcolor}
@@ -31,9 +31,16 @@
 }
 
 \usepackage{thmtools} % Needs to be loaded before cleveref
-\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+%\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
 
 \usepackage[toc,page]{appendix}
+
+\makeatletter
+\@ifundefined{newcounteralias}{}{%
+  \renewcommand\thmt@autorefsetup{\@xa\def\csname%
+  \thmt@envname autorefname\@xa\endcsname\@xa{\thmt@thmname}}%
+}
+\makeatother
 
 \theoremstyle{plain}
 \newtheorem{thm}{Theorem}[section]

@@ -7,7 +7,7 @@ As before, we fix a base space $\base\in \Top$ throughout.
 
 Let $(X,p,f)$ be a shapely dynamical sytem over a hypercompelte base $\base$, with associated
 morphism on shape s$f\colon \ani{X}[\base]\to \ani{X}[\base]$. 
-In  \cref{cons: Lefschetz index} as well as \cref{cons: Reidemeister trace}
+In  \autoref{cons: Lefschetz index} as well as \autoref{cons: Reidemeister trace}
 we have defined the associated Lefschetz index and Reidemeister trace
 \begin{equation}
   \label{eq:nielsenthy-intro-characters}
@@ -34,9 +34,9 @@ The goal of this subsection is to establish the following relationship between $
     where the first map is the canonical equivalence and the second map is induced by the fiberwise ``constant loop'' map $\ani{\tset}[\base]\to \cL \ani{\tset}[\base]$, which is adjoint to the fiberwise projection $S_\base^1\times \ani{\tset}[\base]\to \ani{\tset}[\base]$.
   \end{enumerate}
 \end{thm}
-As an immediate consequence of this result, we will deduce the classical Nielsen fixed point theorem, see~\cref{subsec:classical-nielsen}.
+As an immediate consequence of this result, we will deduce the classical Nielsen fixed point theorem, see~\autoref{subsec:classical-nielsen}.
 
-The proof of~\cref{thm: lefschetz-nielsen} follows the same pattern as our treatment of the Lefschetz trace formula in the preceding section. Since $\rho_f$ can be defined as the trace of the lax commutative square
+The proof of~\autoref{thm: lefschetz-nielsen} follows the same pattern as our treatment of the Lefschetz trace formula in the preceding section. Since $\rho_f$ can be defined as the trace of the lax commutative square
 \begin{equation}
   \label{eq:reidemeister lax square}
   \begin{tikzcd}
@@ -46,7 +46,7 @@ The proof of~\cref{thm: lefschetz-nielsen} follows the same pattern as our treat
 \end{equation}
 our goal is to factor this lax commutative square through a traceable endomorphism that encodes the topology of the dynamical system. Such a factorization is provided by the assembly functors and Wall objects of Bartels--Nikolaus and Volpe--Wolff--Ramzi, as we explain in the next section.
 \subsubsection{Factoring the Reidemeister trace}\label{subsec:factoring-reidemeister}
-A key ingredient in our proof of~\cref{thm: lefschetz-nielsen} is the following bit of general nonsense:
+A key ingredient in our proof of~\autoref{thm: lefschetz-nielsen} is the following bit of general nonsense:
 \begin{lem}[Bartels--Nikolaus]\label{lem: bartels-nikolaus nonsense}
   Let $\cC $ be a symmetric monoidal category and let $A$, $B$, and $C$ be objects in $\cC$. Suppose we are given the data of a copairing and a pairing of the form
   \[
@@ -146,7 +146,7 @@ We will need a twisted variation on the above to deal with self-maps. In order t
       \pcoShat\base\tset\arrow[r,"a_{\delta ,\varepsilon }"] & \Sp_\base^{\ani{\tset}[\base]}
     \end{tikzcd},
   \]
-  denote the commutative square coming from the naturality of $a_{\delta ,\varepsilon }$ as in~\cite[Thm~8.14]{Mukherjee_Nikolaus2026}. The lax commutative square defined by adjoining the vertical functors is canonically identified with the assembly map $a_{\delta ,\nu}$ associated with the pairing and copairing from~\cref{cons: twisted pairing and copairing}.
+  denote the commutative square coming from the naturality of $a_{\delta ,\varepsilon }$ as in~\cite[Thm~8.14]{Mukherjee_Nikolaus2026}. The lax commutative square defined by adjoining the vertical functors is canonically identified with the assembly map $a_{\delta ,\nu}$ associated with the pairing and copairing from~\autoref{cons: twisted pairing and copairing}.
 \end{lem}
 \begin{proof}
   \Onote{unfold definitions}
@@ -178,14 +178,14 @@ We will need a twisted variation on the above to deal with self-maps. In order t
     \end{tikzcd}
   \end{equation}
   natural in proper maps of shapely dynamical systems,
-  where $w_\tset$ is the parametrized Wall object and the rightmost square is the assembly map in $\Endtrl (\pPrlf{B})$ associated with the $\delta$ and $\nu$ constructed in~\cref{cons: twisted pairing and copairing}. 
+  where $w_\tset$ is the parametrized Wall object and the rightmost square is the assembly map in $\Endtrl (\pPrlf{B})$ associated with the $\delta$ and $\nu$ constructed in~\autoref{cons: twisted pairing and copairing}. 
 \end{thm}
 \begin{proof}
   The left-hand 2-cell is adjoint to the natural map \[\theta\colon f_?w_\tset\to w_\tset\]  described in Construction 3.1 of~\cite{Harr2026b}. We can therefore describe this 2-cell as
   \[
     w_\tset\xtoo{\text{unit}} f^?f_?w_\tset\xtoo{f^?(\theta )} f^?w_\tset.
   \]
-  By~\cref{lem: twisted assembly is adjoint of assembly}, the right-hand 2-cell is the Beck--Chevalley morphism
+  By~\autoref{lem: twisted assembly is adjoint of assembly}, the right-hand 2-cell is the Beck--Chevalley morphism
   \[
     a_{\delta ,\varepsilon }f^?\xtoo{\text{unit}} f^*f_!a_{\delta ,\varepsilon }f^?\simeq f^*a_{\delta ,\varepsilon }f_?f^?\xtoo{\text{counit}}f^*a_{\delta ,\varepsilon },
   \]
@@ -193,7 +193,7 @@ We will need a twisted variation on the above to deal with self-maps. In order t
   \[
     f_!\SS_\tset\too\SS_\tset.
   \]
-  But this is exactly the definition of the 2-cell~\labelcref{eq:reidemeister lax square}, see~\cref{subsec: homotopical lefschetz}. 
+  But this is exactly the definition of the 2-cell~\autoref{eq:reidemeister lax square}, see~\autoref{subsec: homotopical lefschetz}. 
 \end{proof}
 \begin{prop}\label{prop: lax calculation of trace on coshv hat}
   Let $f\curvearrowright \tset\xrightarrow p\base$ be a shapely dynamical system. 
@@ -219,7 +219,7 @@ We will need a twisted variation on the above to deal with self-maps. In order t
   is homotopic to $\lambda_f$.
 \end{prop}
 \begin{proof}
-  Aside from the last statement, everything follows immediately from~\cref{lem: bartels-nikolaus nonsense}. The last statement on the other hand is the identification of the parametrized THH-assembly with the result of applying THH to the assembly functor. \Onote{details or reference for the last bit}
+  Aside from the last statement, everything follows immediately from~\autoref{lem: bartels-nikolaus nonsense}. The last statement on the other hand is the identification of the parametrized THH-assembly with the result of applying THH to the assembly functor. \Onote{details or reference for the last bit}
 \end{proof}
 
 \subsubsection{The Nielsen fixed point theorem}\label{subsec:classical-nielsen}
@@ -233,7 +233,7 @@ Let $\tset$ be a topological set that is compact Hausdorff and locally of consta
     \pi_0\SS\lbrack\cL^f\ani{\tset}\rbrack\simeq\ZZ\lbrack\pi_0\cL^f\ani{\tset}\rbrack.
   \end{equation}
 \end{defn}
-By construction, $N_f$ depends only on the homotopy class of $f$.\footnote{In other approaches to Nielsen fixed point theory, the Nielsen number---or rather the Reidemeister trace---is often defined in terms of $\tset^f$, and one then has to do some work to show that it is homotopy-invariant. For us, the homotopy-invariance of the Nielsen number is congenital, and the work that we do instead goes towards showing that it relates to $\tset^f$, which is the content of~\cref{thm: lefschetz-nielsen}.}
+By construction, $N_f$ depends only on the homotopy class of $f$.\footnote{In other approaches to Nielsen fixed point theory, the Nielsen number---or rather the Reidemeister trace---is often defined in terms of $\tset^f$, and one then has to do some work to show that it is homotopy-invariant. For us, the homotopy-invariance of the Nielsen number is congenital, and the work that we do instead goes towards showing that it relates to $\tset^f$, which is the content of~\autoref{thm: lefschetz-nielsen}.}
 \begin{prop}[Nielsen fixed point theorem]
   $\#\tset^f \geq N_f\,$.
 \end{prop}
@@ -251,7 +251,7 @@ We can therefore view the Nielsen fixed point theorem as a refinement of the Lef
       \tset^f\arrow[r,"i"] & \tset,
     \end{tikzcd}
   \]
-  where $i$ denotes the inclusion. By~\cref{thm: lefschetz-nielsen}, we get a commutative diagram
+  where $i$ denotes the inclusion. By~\autoref{thm: lefschetz-nielsen}, we get a commutative diagram
   \[
     \begin{tikzcd}
       \SS\lbrack \tset^f\rbrack \arrow[d] \arrow[r,"\sim"] & \pbmsec{X^f}{\base}\arrow[d,"\mathfrak a"] \\

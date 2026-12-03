@@ -29,55 +29,63 @@ where $p_2\colon\RR\times\tset\to\tset$ denotes the projection onto the second c
 with the group structure on $\RR$.)
 
 \begin{rmk}
-  Let $(\cC,\cE)$ be a geometric context, $\cP,\cI\subseteq \cE$ be as 
-  in \cref{defn: Span 2-cat} and suppose we are given a symmetric 
-  monoidal $(\infty,2)$-functor 
+  Let $(\cC,\cI,\cP)$ be as in \autoref{defn: Span 2-cat} and 
+  suppose we are given a symmetric monoidal $(\infty,2)$-functor 
   \[ \cD \colon \sSpan{\cC}_{\cP,\cI}\too \mathscr{V}\]
   where $\mathscr{V}$ is some presentably symmetric monoidal $(\infty,2)$-category.
- The methods developed in this section, generalize in a straightforward manner to 
- fixed point formulas for the associated cohomology theory:
+  The methods developed in this section, generalize in a straightforward manner to 
+  fixed point formulas for the associated cohomology theory:
   \[ \cH_{\cD}(-) \colon \sSpan{\cC, \cP,\cI}\too \Omega\mathscr{V}\,.\]
   More precisely, given a span 
   \[ \Lambda = \left( X \xleftarrow{f} Y \xrightarrow{g} X\right) \in \cC\]
-    where $f\in \cP$ and $g\in \cI$, we learn that the trace of the induced
-    map on cohomology $\cH_{\cD}(\Lambda)\colon \cH_{\cD}(X)\to \cH_{\cD}(X)$ naturally factors
-    though the cohomology of the coincidence locus $\cH_{\cD}(X^{\Lambda})$.
-    However, we do not pursue this generality further in this note as most six functor
-    formalisms found in nature are only \emph{lax} monoidal. \todo{CItation needed?}
+  where $f\in \cP$ and $g\in \cI$, we learn that the trace of the induced
+   map on cohomology $\cH_{\cD}(\Lambda)\colon \cH_{\cD}(X)\to \cH_{\cD}(X)$
+   naturally factors though the cohomology of the coincidence locus
+   $\cH_{\cD}(X^{\Lambda})$. However, we do not pursue this generality further in 
+   this note as most six functor formalisms found in nature are only \emph{lax} monoidal. \todo{CItation needed?}
 \end{rmk}
 
 \subsection{Topological Lefschetz}\label{subsec: topological lefschetz}
 
+We begin by recalling the construction of the six functor formalism of sheaves of 
+spectra on (locally) compact Hausdorff spaces from \cite{Volpe2023}, carefully 
+book keeping the maximum amount of structure this provides us with.
+
 \begin{defn}
-For any $X \in \Top$ we denote by
-\[\mdef{\pSp{X}}\coloneq \Shv(X;\Sp) \in \CAlg(\Prlst)\]
-the stably presentably monoidal $\infty$-category of \tdef{sheaves of spectra} on $X$ with unit $\SS_{X}\in \pSp{X}$.
+For any $X \in \Top$ we denote the $\infty$-topos of sheaves of spaces on $X$ by:
+\[\mdef{\pSpc{X}}\coloneq \Shv(X;\Spc) \in \Prl\,.\]
+Moreover, we write 
+\[\mdef{\pSp{X}}\coloneq \Sp(\pSpc{X}) \simeq \Shv(X;\Sp) \in \CAlg(\Prlst)\]
+for the stabilization, i.e.~the stably presentably monoidal $\infty$-category
+of \tdef{sheaves of spectra} on $X$. We denote the unit object by $\SS_{X}\in \pSp{X}$.
 \end{defn}
 
 \begin{cons}
-Consider the geometric context $(\pTop{\base},\all)$, let
-$\cI$ denote the class of open immersions and $\cP=\all$ denote the class of all maps\footnote{Note that any map $f\colon X\to Y$ in $\pTop{\base}$ is automatically proper.}.
-By \todo{cite Volpe?}, the assignment 
-$X\mapsto \pSp{X}$ refines to a symmetric monoidal functor $(\infty,2)$-functor $\sSpan{\Top}_{\cP,\cI}\to \Prlstf$. Pre-composing
-with the functor $\sSpan{\pTop{\base}}_{\cP,\cI} \to \sSpan{\Top}_{\cP,\cI}$ that forgets the structure map, we obtain an (a priori) 
-lax symmetric monoidal functor $\pSpf{(-)}\colon \sSpan{\pTop{\base}}_{\cP,\cI}\too \Prlstf$.
-
-Now note that by the proper base change formula \todo{cite} this functor
-is in fact strong monoidal. Moreover, by general nonsense, we obtain
-a lift to a symmetric monoidal $(\infty,2)$-functor 
-\[ \mdef{\pSpf{(-)}}\colon \sSpan{\pTop{\base}}_{\cP,\cI}\too \pPrlf{\base}\,,\]
-which we shall use throughout this section.
+Let $\cI$ denote the class of open immersions and $\cP=\all$ denote the
+class of proper maps in $\Top$. By \cite{Volpe2023} combined with \cite{Cnossen_Lenz_Linskens2026},
+the assignment $X\mapsto \pSp{X}$ refines to a symmetric monoidal functor $(\infty,2)$-functor
+$\sSpan{\Top}_{\cP,\cI}\to \Prlstf$. Pre-composing with the functor 
+$\sSpan{\pTop{\base}}_{\cP,\cI} \to \sSpan{\Top}_{\cP,\cI}$ that forgets the structure map,
+we obtain an (a priori) lax symmetric monoidal functor
+$\pSpf{(-)}\colon \sSpan{\pTop{\base}}_{\cP,\cI}\to \Prlstf$, which naturally lifts to
+take values in $\pPrlf{\base}= \Mod_{\pSp{\base}}(\Prlstf)$. Noting that any map 
+in $\pTop{\base}$ is automatically proper and using the proper base change
+formula \todo{cite} we obtain a strong symmetric monoidal $(\infty,2)$-functor:
+\[ \mdef{\pSpf{(-)}}\colon \sSpan{\pTop{\base}}_{\all,\cI}\too \pPrlf{\base}\,,\]
+which we shall use throughout this section.\footnote{We note further that
+by \cite[Theorem B]{carmeli2026functorformalismsinternalhigher}, we may in fact
+replace $\cI$ by the class of \emph{cohomolgically} \'etale morphisms, although we
+will not have much use for this.}
 \end{cons}
 
-Let us unwind the data of this $(\infty,2)$-functor that will
-be relevant for us.
+Let us unwind the data of this $(\infty,2)$-functor that will be relevant for us.
 
 \begin{notation}
 For any morphism $f\colon X\to Y \in \pTop{\base}$ we write 
 \[ \mdef{f^*}\colon \pSp{Y}\to \pSp{X}\quad \text{and}\quad  \mdef{f_!} \colon \pSp{X}\to \pSp{Y}\]
 for the image under the functor $\pSpf{(-)}$ of the spans 
 \[ \left( Y \xleftarrow{f} X \xrightarrow{\id}X\right) \quad \text{and} \quad  \left(X \xleftarrow{\id} X \xrightarrow{f} Y \right)\,, \]
-respectively. As in \cref{rmk: 2span and cohomology} we denote
+respectively. As in \autoref{rmk: 2span and cohomology} we denote
 the induced cohomology theory by 
 \[ \mdef{\cptSec{-}[\base]}\colon \Span{\pTop{\base},\cP, \cI}\too \pSp{\base}\,.\]
 Explicitly, for any $p\colon X\to \base$ we have that 
@@ -128,16 +136,16 @@ trace, which is the content of the following lemma:
 \end{lem}
 \begin{proof}
   Since the functor $\pSp{(-)}$ is symmetric monoidal and $X\in \Span{\pTop{\base}}$ is
-  dualizable by \cref{lem: duality datum}, it follows that $\pSp{X}$
+  dualizable by \autoref{lem: duality datum}, it follows that $\pSp{X}$
   is dualizable.
-  Moreover, by the naturality statement of \cref{thm: trace functor}, the symmetric monoidal 
+  Moreover, by the naturality statement of \autoref{thm: trace functor}, the symmetric monoidal 
   $(\infty,2)$-functor $\pSpf{(-)}$ induces a symmetric monoidal functor 
   \[ \pSpf{(-)}\colon \Endtrl(\sSpan{\pTop{\base}}_{\cP,\cI}) 
   \too \Endtrl(\pPrlf{\base})\,,\]
   which is compatible with trace. Thus, we learn that 
  the trace of the functor $f_!\colon \pSp{X}\to \pSp{X}$
  is computed as the image of the trace of the span 
- $(X\xleftarrow{\id} X \xrightarrow{f}X)$, which by \cref{lem: trace in Span}
+ $(X\xleftarrow{\id} X \xrightarrow{f}X)$, which by \autoref{lem: trace in Span}
  is given by the fixed points $\base \leftarrow X^f \to \base$,
  which was the claim. 
 \end{proof}
@@ -285,7 +293,7 @@ $q\colon X^f \to \base$.
 \end{proof}
 
 Write $H^*(\base)$ for the sheaf cohomology of our base space $\base$.
-As a consequence of \cref{thm: Top Lefschetz}, we immediately deduce the following: 
+As a consequence of \autoref{thm: Top Lefschetz}, we immediately deduce the following: 
 
 \begin{cor}\label{cor: Lefschetz finite fixed pts}
   For any shapely dynamical system $(X,p,f)$ over $\base$, the following hold:
@@ -308,18 +316,17 @@ point theorem of \cite{Lefschetz1937}.
 
 We now give a parametrized construction of the Reidemeister trace \cite{Reidemeister1936}
 of an endomorphism $f\colon A\to A$ of a sheaf of spaces on $\base$, 
-wich parallels that of the Lefschetz-index in \cref{cons: Lefschetz index}. 
+wich parallels that of the Lefschetz-index in \autoref{cons: Lefschetz index}. 
 Moreover, we prove that the Reidemeister trace lifts the trace of the 
 induced map on relative spherical homology. 
 Throughout this section, we make the (mild) additional assumption that $\base$ is hypercomplete
 in the sense of \todo{cite}.
 
 \begin{defn}
-    We denote the $\infty$-topos of sheaves of spaces on $\base$ by:
-    \[\mdef{\pSpc{\base}}\coloneq \Shv(\base,\Spc) \in \Prl\,.\]
-    We denote the terminal object of $\pSpc{\base}$ by $\pt_{\base}$. 
-    Moreover, for any $A\in \pSpc{\base}$ we define:
-    \[ \mdef{\pSp{\base}[A]}\coloneq \Shv((\pSpc{\base})_{/A};\Sp)\in \CAlg(\Prlst)\,, \]
+    For any $A\in \pSpc{\base}$ we  define the category of parametrized local
+    systems on $A$ as the stabilization:
+    \[ \mdef{\pSp{\base}[A]}\coloneq \Sp((\pSpc{\base})_{/A}) \simeq
+     \Shv((\pSpc{\base})_{/A};\Sp)\in \CAlg(\Prlst)\,, \]
     and write $\SS_{A}$ for the monoidal unit of $\pSp{\base}[A]$.
 \end{defn}
 
@@ -327,7 +334,7 @@ We begin by extending the functor $\pSp{\base}[(-)]$ to a symmetric monoidal
 $(\infty,2)$-categorical six functor formalism.
 
 \begin{cons}\label{cons: anima sixff}
-Consider the assignment $ A\mapsto \pSp{\base}[(A)]$ as a functor
+Consider the assignment $ A\mapsto \pSp{\base}[A]$ as a functor
 \[ \pSp{\base}[(-)]\colon \pSpc{\base}^{\op} \to \pPrl{\base}\] 
 via pullback of sheaves and the point-wise
 $\pSp{\base}$-linear structure induced by the terminal maps 
@@ -353,7 +360,7 @@ monoidal
 $(\infty,2)$-functor:
 \[ \mdef{\pSpf{\base}[(-)]}\colon \sSpan{\pSpc{\base}}_{\simeq,\all} \too \pPrlf{\base}\,.\]
 Lastly it is straightforward to verify that this functor statisfies the categorical K\"unneth
-formula, meaning is in fact strong symmetric monoidal.
+formula, meaning it is in fact strong symmetric monoidal.
 \end{cons}
 
 As before, let us unwind the data of this $(\infty,2)$-functor that
@@ -364,8 +371,11 @@ For any morphism $f\colon A\to B \in \pSpc{\base}$ we write
 \[ \mdef{f^*}\colon \pSp{\base}[B]\to \pSp{\base}[A]\quad \text{and}\quad  \mdef{f_!} \colon \pSp{\base}[A]\to \pSp{\base}[B]\]
 for the image under the functor $\pSpf{\base}[(-)]$ of the spans 
 \[ \left( B \xleftarrow{f} A \xrightarrow{\id}A \right) \quad \text{and} \quad  \left(A \xleftarrow{\id} A \xrightarrow{f} B \right)\,, \]
-respectively. We denote the induced cohomology theory by:
-\[ \mdef{\SS_{\base}[-]}\colon \Span{\pSp{\base}, \simeq, \all}\colon \too \pSp{\base}\]
+respectively. It is easy to see that the assignment taking a map $A\to B$ to the span 
+$\left( A \xleftarrow{\id} A \to B\right)$ induces an equivalence 
+$\pSpc{\base}\xrightarrow{\sim} \Omega_{\pt_{\base}}\sSpan{\pSpc{\base}}_{\simeq, \all}$.
+Thus, we denote the induced cohomology theory by:
+\[ \mdef{\SS_{\base}[-]}\colon \pSpc{\base} \too \pSp{\base}\,.\]
 Explicitly, for any $A\in \pSpc{\base}$ with terminal map $p\colon A\to \pt_{\base}$
 the sheaf $\SS_{\base}[A]=p_!p^*\SS_{\base}$ is the \tdef{relative spherical homology}
 of $A$. Moreover, for any map  $f\colon A\to B\in \pSpc{\base}$ we write 
@@ -380,7 +390,7 @@ for the \tdef{transfer map} induced from the span $(A \xleftarrow{\id} A \xright
 % $(\pt_\base \leftarrow A \xrightarrow{\id} A)$.
 % \end{lem}
 % \begin{proof}
-% This is a special case of \cref{lem: internal adjoints}. 
+% This is a special case of {lem: internal adjoints}. 
 % \end{proof}
 
 \begin{lem}\label{lem: homo trace identification}
@@ -392,8 +402,8 @@ for the \tdef{transfer map} induced from the span $(A \xleftarrow{\id} A \xright
    $i$ is an equivalence and $g$ is any map.
 \end{lem}
 \begin{proof}
-    Completely analogous to \cref{lem: top trace identification} making
-    use of the general calculation of traces in span categories done in \cref{lem: trace in Span}.
+    Completely analogous to \autoref{lem: top trace identification} making
+    use of the general calculation of traces in span categories done in \autoref{lem: trace in Span}.
 \end{proof}
 
 \begin{lem}\label{lem: fiberwise cpt implies internal adjoint}
@@ -487,11 +497,11 @@ We can now prove the other main result of this section.
    Unwinding the definitions the lower horizontal map naturally identifies with the trace
    of the pushforward map. Moreover, we can identify the right hand
    diagonal map with the pushforward along the terminal map 
-   $\cL^fA\to \pt_\base$ using \cref{lem: internal adjoints}.
+   $\cL^fA\to \pt_\base$ using \autoref{lem: internal adjoints}.
 \end{proof}
 
-Let us discuss the relation between \cref{thm: Top Lefschetz} and what is 
-done in \cref{subsec: topological lefschetz}
+Let us discuss the relation between \autoref{thm: Top Lefschetz} and what is 
+done in \autoref{subsec: topological lefschetz}
 explicitly. For this, we need the following notion of relative shape/homotopy type:
 
 \begin{cons}
@@ -516,7 +526,8 @@ $f\colon \ani{X}[\base]\to \ani{X}[\base]$. By \todo{Cite a comparision theorem}
 we in fact have a natural equivalence
 \[ \cptSec{X}[\base]^{\vee}\simeq \SS_{\base}[\ani{X}[\base]]\in \pSp{\base}\]
 which identifies $\tf{f}$ with the dual of $\pb{f}$. In particular, the trace
-of $\tf{f}$ agrees with the Lefschetz class $L(f)$ of \cref{defn: Lefschetz class}, and so \cref{thm: Homotopical Lefschetz} produces a commutative diagram
+of $\tf{f}$ agrees with the Lefschetz class $L(f)$ of \autoref{defn: Lefschetz class}, and
+so \autoref{thm: Homotopical Lefschetz} produces a commutative diagram
 of the form:
     \[
   \begin{tikzcd}
@@ -527,8 +538,8 @@ of the form:
 	\arrow["{L(f)}"', from=2-1, to=2-3]
 \end{tikzcd}
 \]
-which is what we claimed in \cref{thm: main}. To understand the relation 
-to \cref{thm: Top Lefschetz} and see how this results in the Nielsen theorem,
+which is what we claimed in \autoref{thm: main}. To understand the relation 
+to \autoref{thm: Top Lefschetz} and see how this results in the Nielsen theorem,
 we will need to work harder. This is the content of the next section.
 %%% Local Variables:
 %%% mode: LaTeX
