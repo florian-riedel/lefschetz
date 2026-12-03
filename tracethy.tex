@@ -22,7 +22,7 @@ $f,g\colon \1_{\cC} \to \1_{\cC}$ is simply given by the map $f\otimes g\colon \
   $\cC^{\dual, \op}\rar{\sim} \cC^{\dual}$.
 \end{rmk}
 
-By definition, any $X\in \cC^{\dual}$ comes equipped with evaluation and
+By definition any object $X\in \cC^{\dual}$ comes equipped with evaluation and
 co-evaluation maps
 \[ \coev_{X}\colon \1_{\cC} \too X\otimes X^{\vee}\]
 \[ \ev_{X}\colon X^{\vee} \otimes X \too \1_{\cC}\]
@@ -85,7 +85,7 @@ functoriality of the trace with all the structure present.
 \begin{thm}\cite[Theorem 1.7]{Hoyois_Scherotzke_Sibilla2017}\label{thm: trace functor}
   The $(\infty,1)$-category $\Endtrl(\cC)$ inherits a natural
   symmetric monoidal structure, such that the assignment taking $(X,f) \in \Endtrl(\cC)$ to the
-  trace $\tr{f}{\cC} \in \Omega_{\cC}$ refines to a symmetric monoidal functor
+  trace $\tr{f}{\cC} \in \Omega \cC$ refines to a symmetric monoidal functor
   \[ \Trc_{\cC}\colon \Endtrl(\cC) \too \Omega \cC.\]
   Moreover, for any symmetric monoidal $(\infty,2)$-functor 
   $F\colon \cC \to \cD$, we have a commutative diagram:
@@ -105,7 +105,7 @@ functoriality of the trace with all the structure present.
 
 We briefly review the theory of span categories and their $(\infty,2)$-categorical enhancements.
 Moreover, we recall that traces in span categories are straightforward to compute, which
-is a key input for deducing the fixed point theorems in \cref{sec: fixed point theorems}.
+is a key input for deducing the fixed point theorems in \autoref{sec: fixed point theorems}.
 
 % Diagrammatically, these are also induced by the 2-cells
 % in the following diagram
@@ -152,40 +152,80 @@ is a key input for deducing the fixed point theorems in \cref{sec: fixed point t
 %   \[ F(X^{\vee})\otimes F(X) \to F(X^{\vee}\otimes X) \xrightarrow{F(\ev)} F(\1_{\cC})\simeq \SS.\]
 % \end{lem}
 %
-\begin{defn}\label{defn: geometric setup}
-A \tdef{geometric setup} is a pair $(\cC, \mathcal E)$ where $\cC$ is an $\infty$-category with admits all finite limits
-and $\mathcal E \subseteq \Map (\mathcal C)$ is a class of morphisms
-in $\cC$, satisfying the following conditions:
-\begin{enumerate}[label=(\roman*)]
-    \item $\mathcal E$ contains all equivalences and is closed under composition.
-    \item $\mathcal E$ is stable under base change in $\cC$.
-\end{enumerate}
- Morphisms in $\mathcal E$ are called \tdef{admissible} and we also call
- an object $X\in \cC$ admissible whenever the terminal map $X\to \pt$ is.
-Given a geometric setup $(\cC,\cE)$, we write $\mdef{\Span{\cC, \all, \cE}}$ for
-the associated symmetric monoidal $\infty$-category of \tdef{spans}, see \todo{Add Ref}. 
-If $\cE=\all$ is the class of all maps, we suppress it from the notation and
-simply write $\Span{\cC}= \Span{\cC,\all,\all}$. 
+% \begin{defn}\label{defn: geometric setup}
+% A \tdef{geometric setup} is a pair $(\cC, \mathcal E)$ where $\cC$ is an $\infty$-category with admits all finite limits
+% and $\mathcal E \subseteq \Map (\mathcal C)$ is a class of morphisms
+% in $\cC$, satisfying the following conditions:
+% \begin{enumerate}[label=(\roman*)]
+%     \item $\mathcal E$ contains all equivalences and is closed under composition.
+%     \item $\mathcal E$ is stable under base change in $\cC$.
+% \end{enumerate}
+%  Morphisms in $\mathcal E$ are called \tdef{admissible} and we also call
+%  an object $X\in \cC$ admissible whenever the terminal map $X\to \pt$ is.
+% Given a geometric setup $(\cC,\cE)$, we write $\mdef{\Span{\cC, \all, \cE}}$ for
+% the associated symmetric monoidal $\infty$-category of \tdef{spans}, see \todo{Add Ref}. 
+% If $\cE=\all$ is the class of all maps, we suppress it from the notation and
+% simply write $\Span{\cC}= \Span{\cC,\all,\all}$. 
+% \end{defn}
+%
+\begin{defn}\label{defn: spans}
+ Let $\cC$ be an $\infty$-category which admits finite limits. 
+ We let $\mdef{\Span{\cC}}$ denote the $\infty$-category of \tdef{spans} in $\cC$,
+ see for example \cite[Definition 2.2.3]{MannHey2024}.
+ As explained in \cite[Proposition 2.3.3 and 2.3.7]{MannHey2024},
+ the cartesian monoidal structure on $\cC$ induces a natural symmetric
+ monoidal structure on $\Span{\cC}$ with which we implicitly equip it from here on out.
 \end{defn}
 
+More explicitly, the anima of objects $\Span{\cC}^{\simeq}$ has a preferred equivalence
+with the anima of objects $\cC^{\simeq}$. Moreover, a morphism between objects $X,Y$
+in $\Span{\cC}$ is given by a \emph{span} $\left(X\xleftarrow{f}Z \xrightarrow{g}Y\right)$
+where $f,g$ are morphisms in $\cC$ and compositions of two spans
+\[ \left(X\leftarrow Z \rightarrow Y \right)\quad \text{and}\quad
+\left( Y \leftarrow Z' \rightarrow Y' \right)\]
+is given by forming the pullback:
+\[
+\begin{tikzcd}
+	&& P && \\
+	& Z && {Z'} \\
+	X && Y && {Y'}\,.
+	\arrow[from=1-3, to=2-2]
+	\arrow[from=1-3, to=2-4]
+	\arrow[from=2-2, to=3-1]
+	\arrow[from=2-2, to=3-3]
+	\arrow[from=2-4, to=3-3]
+	\arrow[from=2-4, to=3-5]
+\end{tikzcd}
+\]
+Additionally, we have a natural functor $\cC^{\op}\to \Span{\cC}$ which implements
+the aforementioned equivalence on objects and takes a morphism $f\colon X\to Y$
+to the span $\left(Y \xleftarrow{f} X \xrightarrow{\id} X\right)$.
+
+The monoidal structure on $\Span{\cC}$ enjoys the following
+crucial property.\footnote{In fact this characterizes the symmetric monoidal structure}
+
 \begin{lem}\label{lem: duality datum}
-    Let $(\cC,\cE)$ be a geometric context and suppose we have $X\in \Span{\cC, \all, \cE}$ 
-    such that the terminal map $X\to \pt$ and the diagonal 
-    $\Delta \colon X \to X\times X$ are admissible. 
-    Then $X$ is dualizable and canonically self dual, with duality datum given by the 
-    spans:
+    Let $\cC$ be an $\infty$ category which admits finite limits.
+    Any object $X \in \Span{\cC}$ is dualizable and canonically self dual, with 
+    duality datum given by the spans:
     \[  \coev_X\colon \left( \pt \xleftarrow{} X \xrightarrow{\Delta} X\times X\right)
       \quad \text{and}\quad  \ev_{X}\colon \left( X\times X \xleftarrow{\Delta} X \xrightarrow{} \pt
     \right)\,.\]
 \end{lem}
+\begin{proof}
+  This is well known, see for example \cite[Proposition 2.3.9]{MannHey2024}.
+\end{proof}
+
+This in turn allows us easily compute traces in the category of spans as 
+equalizers, as was for example observed in \cite[Section 4]{benzvi2019nonlineartraces}.
+
 
 \begin{lem}\label{lem: trace in Span}
-   Let $(\cC,\cE)$ be a geometric context and let $X\in \cC$ such that the terminal
-   map $X\to \pt$ and the diagonal $\Delta \colon X \to X\times X$ are admissible.
+  Let $\cC$ be an $\infty$-category which admits finite limits.
    For any morphism
-   \[\Lambda= (X\xleftarrow{f}X\xrightarrow{g}X)\] 
-   in $\Span{\cC, \all, \cE}$ we have that 
-   \[\tr{\Lambda}{\Span{\cC, \all, \cE}} = (\pt \leftarrow X^{\Lambda} \to \pt ) \in \Span{\cC, \all, \cE}\,,\]
+   \[\Lambda= \left(X\xleftarrow{f}X\xrightarrow{g}X\right) \in \Span{\cC}\] 
+   in $\Span{\cC}$ we have that 
+   \[\tr{\Lambda}{\Span{\cC}} = (\pt \leftarrow X^{\Lambda} \to \pt )\,,\]
    where $X^{\Lambda}$ is defined to be the pullback: 
    \[\begin{tikzcd}
 	{X^{\Lambda}} & X \\
@@ -199,24 +239,24 @@ simply write $\Span{\cC}= \Span{\cC,\all,\all}$.
 \end{lem}
 \begin{proof}
  This is straightforward from the definition of the trace and the duality datum described  
- in \cref{lem: duality datum}. 
+ in \autoref{lem: duality datum}. 
 \end{proof}
 To fully leverage the functoriality of trace, we will also
 make use of an $(\infty,2)$-categorical enhancement of the span
 category.
 
 \begin{defn}\label{defn: Span 2-cat}
-Let $(\cC,\cE)$ be a geometric context. Given a pair of subclasses
-$\cI, \cP \subseteq \cE$ 
-such that $\cI$ and $\cP$ contain all equivalences, are closed
-under composition, base change and diagonals we write
-$\mdef{\sSpan{\cC, \all, \cE}_{\cP,\cI}}$ for the symmetric monoidal 
+ Let $\cC$ be an $\infty$-category which admits finite limits. 
+ Given a pair of subclasses $\cI, \cP \subseteq \Map(\cC)$ such that $\cI$ and $\cP$
+ contain all equivalences, are closed under composition, base change and diagonals,
+ we write $\mdef{\sSpan{\cC}_{\cP,\cI}}$ for the symmetric monoidal 
 $(\infty,2)$-category of \cite[Definition 4.10]{Cnossen_Lenz_Linskens2026}. 
 \end{defn}
 
 \begin{rmk}
-By construction, the  underlying $(\infty,1)$-category of $\sSpan{\cC, \all, \cE}_{\cP,\cI}$
-agrees with $\Span{\cC, \all, \cE}$. Moreover, a 2-morphism from 
+By construction, the underlying symmetric monoidal $(\infty,1)$-category 
+of $\sSpan{\cC}_{\cP,\cI}$ agrees with $\Span{\cC}$ of \autoref{defn: spans}.
+Moreover, a 2-morphism from 
 $\left(X\leftarrow Z\to Y\right)$ to $\left(X\leftarrow Z'\to Y\right)$ is given 
 by a commutative diagram:
 \[\begin{tikzcd}
@@ -236,23 +276,24 @@ where $i\in\cI$ and $f\in\cP$.
 \begin{rmk}\label{rmk: 2span and cohomology}
  The $(\infty,2)$-category of spans is useful for the following: Suppose we are
  given a six-functor formalism, i.e.~a lax symmetric monoidal $(\infty,2)$ functor
- \[ \cD\colon \sSpan{\cC, \all, \cE}_{\cP,\cI}\too \cV\]
- where $\cV$ is some presentably monoidal $(\infty,2)$ category. The $\infty$-category
- of endomorphisms of the terminal object $\pt \in \cC$ is given by 
- \[ \Omega_{\pt} \sSpan{\cC, \all, \cE}_{\cP,\cI} \simeq \Span{\cC, \cP, \cI}\]
- \todo{cite?}
-Thus by passing to endomorphism $(\infty,1)$-categories, we obtain an associated cohomology
- theory 
- \[ \cH_{\cD}(-)\colon \Span{\cC,\cP,\cI} \too \Omega_{\cD(\pt)}(\cV)\,.\]
+ \[ \cD\colon \sSpan{\cC}_{\cP,\cI}\too \cV\]
+ where $\cV$ is some presentably monoidal $(\infty,2)$ category. 
+ The $\infty$-category of endomorphisms of the terminal object $\pt \in \cC$ is given by 
+ \[ \Omega_{\pt} \sSpan{\cC, \all, \cE}_{\cP,\cI} \simeq \Span{\cC, \cP, \cI}\,,\]
+where the right hand side is has morphisms given by spans $X\xleftarrow{f}Z \xrightarrow{g}Y$,
+where $f\in \cP$ and $g \in \cI$.
+Thus, by passing to endomorphism $(\infty,1)$-categories, we obtain an associated cohomology
+theory 
+ \[ \cH_{\cD}(-)\colon \Span{\cC,\cP,\cI} \too \Omega_{\cD(\pt)}(\cV)\,,\]
+ with pullbacks along maps in $\cP$ and pushforwards along maps in $\cI$.
 \end{rmk}
 
 We record the following technical lemma about internal adjoints in the
 $(\infty,2)$-category of spans:
 
 \begin{lem}\label{lem: internal adjoints}
-  Let $(\cC,\cE)$ be a geometric context and let $\cI,\cP\subseteq \cE$ be as in 
-  \cref{defn: Span 2-cat} . For any admissible $X\in \cC$, the 
-  following hold:
+  Let $(\cC,\cI,\cP)$ be as in \autoref{defn: Span 2-cat}. 
+  For any $X\in \cC$ the following hold:
   \begin{enumerate}[label=(\alph*)]
     \item If the maps $X\to \pt$ and $\Delta\colon X\to X\times X$ lie in $\cP$ , 
       the 1-morphism \[(\pt\leftarrow X\xrightarrow\id X)\in \Span{\cC, \all ,\cE}_{\cP,\cI}\]
