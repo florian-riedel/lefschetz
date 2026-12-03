@@ -331,7 +331,7 @@ In the case of (a), the adjunction between $\pt\leftarrow X\xrightarrow\id X$ an
   As for (b), simply mirror the diagrams above along the horizontal axis.
 \end{proof}
 \subsection{Categories of trace data}
-It is natural to ask whether there is a class of endomorphisms of non-dualizable objects in symmetric monoidal $\infty$-categories for which it is possible to define a satisfactory notion of trace. For instance, if $T$ is a bounded linear operator on an infinite-dimensional Hilbert space $H$ and $\lbrace e_i\rbrace_I$ is an orthonormal basis of $H$, then $T$ is said to be trace-class if $\sum_i |\langle Te_i,e_i\rangle | < \infty$, and in this case one defines
+It is natural to ask whether there is a class of endomorphisms of non-dualizable objects in symmetric monoidal $\infty$-categories for which it is possible to define a satisfactory notion of trace. For instance, if $T$ is a bounded linear operator on an infinite-dimensional Hilbert space $H$ and $\lbrace e_i\rbrace_I$ is an orthonormal basis of $H$, then $T$ is said to be \emph{trace-class} if $\sum_i |\langle Te_i,e_i\rangle | < \infty$, and in this case one defines
 \begin{equation}
   \label{eq:hilbert-trace}
   \tr{T}{} = \sum_{i\in I}\langle Te_i,e_i\rangle.
@@ -341,7 +341,7 @@ In terms of the projective tensor product, trace-class operators can also be cha
   H\simeq H\widehat{\otimes}_\pi\CC\xrightarrow{id_H\widehat{\otimes}_\pi u}
   H\widehat{\otimes}_\pi H^* \widehat{\otimes}_\pi H\simeq H^*\widehat{\otimes}_\pi H \widehat{\otimes}_\pi H\xrightarrow{\mathrm{ev}\widehat{\otimes}_\pi\id_H} \CC\widehat{\otimes}_\pi H\simeq H
 \]
-for some $u\in H^* \widehat{\otimes}_\pi H$. Given such a presentation, the trace~\labelcref{eq:hilbert-trace} can be rewritten in a categorical fashion as
+for some $u\in H^* \widehat{\otimes}_\pi H$. Given such a presentation, the trace~\eqref{eq:hilbert-trace} can be rewritten in a categorical fashion as
 \[
   \CC\xtoo{u}H^*\widehat{\otimes}_\pi H\xtoo{\mathrm{ev}}\CC.
 \]
@@ -355,7 +355,7 @@ For $B = A$, it is tempting then to define the trace of $f$ to be the composite
 \[
   \mathbf 1\xtoo{\delta} X\otimes A\simeq A\otimes X\xtoo{\epsilon}\mathbf 1,
 \]
-but in general this will depend on the presentation~\labelcref{eq:trace-class-morphism}, or in other words on the choice of $\epsilon$ and $\delta$. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished presentation. The category of \emph{thickened morphisms} considered in~\cite{Stolz_Teichner2012} is an example of such a category, although it has fewer morphisms than we require; more precisely, the category that we construct below contains the opposite of the category of thickened morphisms as a wide subcategory.
+but in general this will depend on the presentation~\eqref{eq:trace-class-morphism}, or in other words on the choice of $\epsilon$ and $\delta$. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished presentation. The category of \emph{thickened morphisms} considered in~\cite{Stolz_Teichner2012} is an example of such a category, although it has fewer morphisms than we require; more precisely, the category that we construct below contains the opposite of the category of thickened morphisms as a wide subcategory.
 
 \subsubsection{Basic constructions}
 Let $\cC$ be a symmetric monoidal $\infty$-category, and consider the functors
@@ -378,7 +378,7 @@ Informally, we can describe $\Pair_\cC(A)$ as the category of pairings $\epsilon
     \label{eq:tdat-orthofibration}
     \tdat (\cC )\too\cC\times\cC
   \end{equation}
-  defined by unstraightening
+  obtained by unstraightening the composite
   \begin{equation}
     \label{eq:straightened-tdat}
     \cC^\op\times\cC\xrightarrow{\Pair_{\cC }\times\Copair_{\cC }}
@@ -397,7 +397,7 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
     \epsilon\circ(\id_A\otimes g)\xRightarrow{\,\,\sim\,\,}\epsilon '\circ (f\otimes \id_{X'})\quad\text{and}\quad
     (g\otimes\id_B)\circ\delta\xRightarrow{\,\,\sim\,\,} (\id_{X'}\otimes h)\circ \delta '.
   \]
-  That is, an object $(A,X,B,\epsilon ,\delta )$ of the category $\tdat (\cC)$ is exactly a presentation of the trace-class morphism $A\to B$ given by the formula~\labelcref{eq:trace-class-morphism}.
+  That is, an object $(A,X,B,\epsilon ,\delta )$ of the category $\tdat (\cC)$ is exactly a presentation of the trace-class morphism $A\to B$ given by the formula~\eqref{eq:trace-class-morphism}.
 
   We wish to construct a functor
   \[
@@ -441,7 +441,7 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
       & \cC.
     \end{tikzcd}
   \]
-  Combining the tautological pairing~\labelcref{eq:tautological-pairing} and copairing~\labelcref{eq:tautological-copairing}, we thus get a morphism
+  Combining the tautological pairing~\eqref{eq:tautological-pairing} and copairing~\eqref{eq:tautological-copairing}, we thus get a morphism
   \[
     \underline A\simeq\underline A\otimes\underline{\mathbf 1}\xrightarrow{\id_A\otimes d}
     \underline A\otimes W\otimes\underline B\xrightarrow{e\otimes\id_B}\underline{\mathbf 1}\otimes\underline B\simeq\underline B
@@ -456,9 +456,9 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
     \label{eq:straightened-forget-trace-data-map}
     T_{\cC}(A,B )^\op\too\Map_\cC (A,B)^\op\xrightarrow{\,\,\sim\,\,}\Map_\cC (A,B),
   \end{equation}
-  where the second map is the canonical equivalence given by inverting all arrows. Since the unstraightening of the left-hand side is (by definition) the orthofibration~\labelcref{eq:tdat-orthofibration} and the unstraightening of the right-hand side is the orthofibration $\Fun (\Delta^1,\cC )\to\cC\times\cC$ according to~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, we can define
+  where the second map is the canonical equivalence given by inverting all arrows. Since the unstraightening of the left-hand side is (by definition) the orthofibration~\eqref{eq:tdat-orthofibration} and the unstraightening of the right-hand side is the orthofibration $\Fun (\Delta^1,\cC )\to\cC\times\cC$ according to~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, we can define
   \begin{defn}
-    The \tdef{forgetful functor} \[\mdef{\mathrm{fgt}}\colon\tdat (\cC )\too\Fun (\Delta^1,\cC )\] is the unstraightening of~\labelcref{eq:straightened-forget-trace-data-map}.
+    The \tdef{forgetful functor} \[\mdef{\mathrm{fgt}}\colon\tdat (\cC )\too\Fun (\Delta^1,\cC )\] is the unstraightening of~\eqref{eq:straightened-forget-trace-data-map}.
   \end{defn}
   Note that the data that go into constructing $\tdat (\cC )$ and $\mathrm{fgt}$ are also natural in $\cC$, whence we can enhance the assignment $\cC\mapsto\tdat (\cC )$ to a functor
   \[
