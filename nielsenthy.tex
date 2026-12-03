@@ -25,17 +25,17 @@ In order to prove the desired naturality statements about Lefschetz--Nielsen the
     \label{eq:copairing-functor}
     \Copair_{(-)}^{\cC }\colon\cC\too (\largecats )_{/\cC},
   \end{equation}
-  where $\Copair_B^{\cC}$ is a category of copairings of the form $\delta\colon\mathbf 1\to X\otimes B$. Combining~\labelcref{eq:pairing-functor,eq:copairing-functor}, we can form the functor
+  where $\Copair_B^{\cC}$ is a category of copairings of the form $\delta\colon\mathbf 1\to X\otimes B$. Combining~\autoref{eq:pairing-functor,eq:copairing-functor}, we can form the functor
   \begin{equation}
     \label{eq:straightened-tdat}
     \cC^\op\times\cC\xrightarrow{\Pair_{(-)}^{\cC }\times\Copair_{(-)}^{\cC }}
     (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats\xtoo{\op}\largecats.
   \end{equation}
-  Finally, the two-variable orthofibration unstraightening of~\labelcref{eq:straightened-tdat}  as in~\cite[Cor~2.3.12]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023} is a functor of the form
+  Finally, the two-variable orthofibration unstraightening of~\autoref{eq:straightened-tdat}  as in~\cite[Cor~2.3.12]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023} is a functor of the form
   \[
     \mdef{\tdat (\cC )}\too\cC\times\cC,
   \]
-  where we refer to the source category $\tdat (\cC )$ as the \tdef{category of trace data} in $\cC$. Furthermore, since~\labelcref{eq:straightened-tdat} varies functorially in $\cC$ and bifibration unstraightening is functorial, we see that the assignment $\cC\mapsto\tdat (\cC )$ assembles into a functor
+  where we refer to the source category $\tdat (\cC )$ as the \tdef{category of trace data} in $\cC$. Furthermore, since~\autoref{eq:straightened-tdat} varies functorially in $\cC$ and bifibration unstraightening is functorial, we see that the assignment $\cC\mapsto\tdat (\cC )$ assembles into a functor
   \[
     \tdat ({-})\colon\CAlg (\largecats )\too\largecats.
   \]
@@ -60,13 +60,13 @@ In order to prove the desired naturality statements about Lefschetz--Nielsen the
   \]
   as shown in the next construction:
   \begin{cons}
-    Let $T_\cC$ denote the functor~\labelcref{eq:straightened-tdat}. By~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, it suffices to produce a (functorial) natural transformation from $T_\cC$ to
+    Let $T_\cC$ denote the functor~\autoref{eq:straightened-tdat}. By~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, it suffices to produce a (functorial) natural transformation from $T_\cC$ to
     \[
       \Map_\cC ({-},{-})\colon\cC^\op\times\cC\too\Spc\subseteq\largecats
     \]
-    that pointwise realizes the construction~\labelcref{eq:trace-class-morphism}.
+    that pointwise realizes the construction~\autoref{eq:trace-class-morphism}.
 
-    Recall the functors $P_\cC$ and $C_\cC$ from~\cref{cons:trace-data}. By construction we can identify $P_\cC(A)\colon\cC^\op\to\largecats$ with the composite
+    Recall the functors $P_\cC$ and $C_\cC$ from~\autoref{cons:trace-data}. By construction we can identify $P_\cC(A)\colon\cC^\op\to\largecats$ with the composite
     \[
       \cC^\op\xtoo{A\otimes {-}}\cC^\op\xtoo{\Map_\cC ({-},\mathbf 1)}\largecats
     \]
@@ -84,7 +84,7 @@ In order to prove the desired naturality statements about Lefschetz--Nielsen the
     \[
       \Copair_B(\cC)\times_\cC\Pair_A(\cC)\too\Map_\cC (A,B)
     \]
-    Letting $U_{A}\colon\Pair_A(\cC )\to \cC$ and $V_B\colon\Copair_B(\cC )\to \cC$ denote the canonical projections coming from the identifications~\labelcref{eq:pullback-description-of-pair,eq:pullback-description-of-copair}. Note that there is a tautological natural transformation from the slice fibration $\cC_{/\mathbf 1}\to\cC$ to the constant functor with value $\mathbf 1$, and dually there is such a natural transformation from the constant functor with value $\mathbf 1$ to the slice fibration $\cC_{\mathbf 1/}\to\cC$. Combining these ingredients, we get tautological natural transformations
+    Letting $U_{A}\colon\Pair_A(\cC )\to \cC$ and $V_B\colon\Copair_B(\cC )\to \cC$ denote the canonical projections coming from the identifications~\autoref{eq:pullback-description-of-pair,eq:pullback-description-of-copair}. Note that there is a tautological natural transformation from the slice fibration $\cC_{/\mathbf 1}\to\cC$ to the constant functor with value $\mathbf 1$, and dually there is such a natural transformation from the constant functor with value $\mathbf 1$ to the slice fibration $\cC_{\mathbf 1/}\to\cC$. Combining these ingredients, we get tautological natural transformations
     \begin{equation}
       \label{eq:tautological-pairing-and-copairing}
       \underline A\otimes U_A\xtoo{e}\underline{\mathbf 1}\quad\text{and}\quad
@@ -95,7 +95,7 @@ In order to prove the desired naturality statements about Lefschetz--Nielsen the
     \[
       U_A W_p\simeq V_B W_c
     \]
-    from the definition of $T_\cC$. Together with the tautological pairing and copairing~\labelcref{eq:tautological-pairing-and-copairing}, we get natural transformations
+    from the definition of $T_\cC$. Together with the tautological pairing and copairing~\autoref{eq:tautological-pairing-and-copairing}, we get natural transformations
     \[
       \underline A\simeq \underline A\otimes\underline{\mathbf 1}\xtoo{\id_A\otimes d}\underline A\otimes V_B W_c\otimes\underline B\simeq \underline A\otimes U_AW_p\otimes\underline B\xtoo{e\otimes\id_B}\underline{\mathbf 1}\otimes\underline B\simeq\underline B.
     \]
