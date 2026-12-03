@@ -1,5 +1,5 @@
 
-\subsection{The \texorpdfstring{$(\infty,2)$}{(infty,2)}-functoriality of traces}
+\subsection{The \texorpdfstring{$(\infty,2)$}{(infty,2)}-functoriality of traces}\label{subsec:2-functoriality of traces}
 
 Throughout this subsection, fix a symmetric monoidal $(\infty,2)$-category $(\cC,\otimes)$ with
 monoidal unit $\1_{\cC} \in \cC$ and write $\Omega\cC$ for the $(\infty,1)$-category of
@@ -330,8 +330,145 @@ In the case of (a), the adjunction between $\pt\leftarrow X\xrightarrow\id X$ an
 \end{tikzcd}\]
   As for (b), simply mirror the diagrams above along the horizontal axis.
 \end{proof}
+\subsection{Categories of trace data}
+It is natural to ask whether there is a class of endomorphisms of non-dualizable objects in symmetric monoidal $\infty$-categories for which it is possible to define a satisfactory notion of trace. For instance, if $T$ is a bounded linear operator on an infinite-dimensional Hilbert space $H$ and $\lbrace e_i\rbrace_I$ is an orthonormal basis of $H$, then $T$ is said to be \emph{trace-class} if $\sum_i |\langle Te_i,e_i\rangle | < \infty$, and in this case one defines
+\begin{equation}
+  \label{eq:hilbert-trace}
+  \tr{T}{} = \sum_{i\in I}\langle Te_i,e_i\rangle.
+\end{equation}
+In terms of the projective tensor product, trace-class operators can also be characterized as those that are of the form
+\[
+  H\simeq H\widehat{\otimes}_\pi\CC\xrightarrow{id_H\widehat{\otimes}_\pi u}
+  H\widehat{\otimes}_\pi H^* \widehat{\otimes}_\pi H\simeq H^*\widehat{\otimes}_\pi H \widehat{\otimes}_\pi H\xrightarrow{\mathrm{ev}\widehat{\otimes}_\pi\id_H} \CC\widehat{\otimes}_\pi H\simeq H
+\]
+for some $u\in H^* \widehat{\otimes}_\pi H$. Given such a presentation, the trace~\eqref{eq:hilbert-trace} can be rewritten in a categorical fashion as
+\[
+  \CC\xtoo{u}H^*\widehat{\otimes}_\pi H\xtoo{\mathrm{ev}}\CC.
+\]
+Abstracting from this example, a morphism $f\colon A\to B$ in a symmetric monoidal $\infty$-category $\cC$ is \tdef{trace-class} if there exists an object $X\in\cC$ and morphisms $\colon A\otimes X\too\mathbf 1$ and $\delta\colon\mathbf 1\too X\otimes B$
+such that $f$ is homotopic to the composition
+\begin{equation}
+  \label{eq:trace-class-morphism}
+  A\simeq A\otimes\mathbf 1\xtoo{\id_A\otimes\delta} A\otimes X\otimes B\xtoo{\epsilon\otimes\id_B}\mathbf 1\otimes B\simeq B.
+\end{equation}
+For $B = A$, it is tempting then to define the trace of $f$ to be the composite
+\[
+  \mathbf 1\xtoo{\delta} X\otimes A\simeq A\otimes X\xtoo{\epsilon}\mathbf 1,
+\]
+but in general this will depend on the presentation~\eqref{eq:trace-class-morphism}, or in other words on the choice of $\epsilon$ and $\delta$. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished presentation. The category of \emph{thickened morphisms} considered in~\cite{Stolz_Teichner2012} is an example of such a category, although it has fewer morphisms than we require; more precisely, the category that we construct below contains the opposite of the category of thickened morphisms as a wide subcategory.
 
+\subsubsection{Basic constructions}
+Let $\cC$ be a symmetric monoidal $\infty$-category, and consider the functors
+\begin{equation}
+  \label{eq:straight-pairing-and-copairing-functors}
+  P_\cC\colon\cC^\op\too\Fun (\cC^\op ,\Spc )\quad\text{and}\quad
+  C_\cC\colon\cC\too\Fun (\cC ,\Spc )
+\end{equation}
+given by $A\mapsto\Map_\cC (A\otimes {-},\mathbf 1)$ and $B\mapsto\Map_\cC (\mathbf 1,{-}\otimes B)$ respectively. By unstraightening pointwise, we get functors
+\begin{equation}
+  \label{eq:pairing-and-copairing-functors}
+  \Pair_\cC \colon\cC^{op}\too (\largecats )_{/\cC}
+  \quad\text{and}\quad
+  \Copair_\cC\colon\cC\too (\largecats )_{/\cC}.
+\end{equation}
+Informally, we can describe $\Pair_\cC(A)$ as the category of pairings $\epsilon\colon A\otimes X\to\mathbf 1$ in which a morphism from $\epsilon\colon A\otimes X\to\mathbf 1$ to  $\epsilon '\colon A\otimes X'\to\mathbf 1$ is a map $f\colon X\to X'$ together with a homotopy $\epsilon '(\id_A\otimes f) \simeq\epsilon$. Similarly, $\Copair_\cC(B )$ can be described as a category of copairings $\delta\colon\mathbf 1\to X\otimes B$.
+\begin{defn}\label{defn:trace-data}
+  The \tdef{category of trace data} in $\cC$, denoted $\mdef{\tdat (\cC )}$, is the source category of the orthofibration
+  \begin{equation}
+    \label{eq:tdat-orthofibration}
+    \tdat (\cC )\too\cC\times\cC
+  \end{equation}
+  obtained by unstraightening the composite
+  \begin{equation}
+    \label{eq:straightened-tdat}
+    \cC^\op\times\cC\xrightarrow{\Pair_{\cC }\times\Copair_{\cC }}
+    (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats
+    \xrightarrow\op
+    \largecats,
+  \end{equation}
+  see~\cite[Cor~2.3.12]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023}.
+\end{defn}
+Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ together with a pairing $\epsilon \colon A\otimes X\to\mathbf 1$ and a copairing $\delta\colon \mathbf 1\to X\otimes B$. A morphism from $(A,X,B,\epsilon ,\delta)$ to $(A',X',B',\epsilon ' ,\delta ')$ is specified by a triple of morphisms
+  \[
+    f\colon A\too A',\quad g\colon X'\too X,\quad\text{and}\quad h\colon B\too B'
+  \]
+  along with homotopies
+  \[
+    \epsilon\circ(\id_A\otimes g)\xRightarrow{\,\,\sim\,\,}\epsilon '\circ (f\otimes \id_{X'})\quad\text{and}\quad
+    (g\otimes\id_B)\circ\delta\xRightarrow{\,\,\sim\,\,} (\id_{X'}\otimes h)\circ \delta '.
+  \]
+  That is, an object $(A,X,B,\epsilon ,\delta )$ of the category $\tdat (\cC)$ is exactly a presentation of the trace-class morphism $A\to B$ given by the formula~\eqref{eq:trace-class-morphism}.
 
+  We wish to construct a functor
+  \[
+    \tdat (\cC )\too\Fun (\Delta^1,\cC )
+  \]
+  which sends a presentation of a trace-class morphism to its underlying trace-class morphism, i.e.~which forgets the data of $X$, $\epsilon$, and $\delta$. To this end, first note that by construction the functor $P_\cC (A)\colon\cC^\op\to\Spc$ factors naturally as
+  \[
+    \cC^\op\xrightarrow{A\otimes {-}}\cC^\op\xrightarrow{\Map_\cC ({-},\mathbf 1)}\Spc.
+  \]
+  By functoriality of unstraightening, we thus get a natural pullback diagram
+  \[
+    \begin{tikzcd}
+      \Pair_\cC(A )\arrow[r]\arrow[d,"U"]
+      & \cC_{/\mathbf 1}\arrow[d,"s"]\\
+      \cC\arrow[r,"A\otimes {-}"]  & \cC,
+    \end{tikzcd}
+  \]
+  where $s\colon\cC_{/\mathbf 1}\to\cC$ is the slice fibration or equivalently the unstraightening of $\Map_\cC ({-},\mathbf 1)$. Note that there is a tautological natural transformation $s\to \underline{\mathbf 1}$ in $\Fun (\cC_{/\mathbf 1},\cC )$, where we use underline to denote constant functors. We thus get a tautological pairing
+  \begin{equation}
+    \label{eq:tautological-pairing}
+    \underline A\otimes U\xtoo{e}\underline{\mathbf 1}
+  \end{equation}
+  in $\Fun (\Pair_\cC(A),\cC)$ with the pointwise symmetric monoidal structure. Analogous considerations show that there is a tautological copairing
+  \begin{equation}
+    \label{eq:tautological-copairing}
+    \underline{\mathbf 1}\xtoo{d}V\otimes\underline B
+  \end{equation}
+  in $\Fun (\Copair_\cC(B ),\cC )$, where $V\colon\Copair_\cC(B )\to\cC$ is the functor given informally by sending an object $(X,\delta\colon\mathbf 1\to X\otimes B)$ to $X$.
+
+  Let $T_\cC$ denote the functor
+  \[
+    \cC^\op\times\cC\xrightarrow{\Pair_\cC\times\Copair_\cC}
+    (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats.
+  \]
+  In particular, for $A$ and $B\in\cC$ we have a natural pullback square
+  \[
+    \begin{tikzcd}
+      T_\cC (A,B)\arrow[r]\arrow[d]\arrow[rd,"W"]
+      & \Copair_\cC(B)\arrow[d,"V"]\\
+      \Pair_\cC(A )\arrow[r,"U"]
+      & \cC.
+    \end{tikzcd}
+  \]
+  Combining the tautological pairing~\eqref{eq:tautological-pairing} and copairing~\eqref{eq:tautological-copairing}, we thus get a morphism
+  \[
+    \underline A\simeq\underline A\otimes\underline{\mathbf 1}\xrightarrow{\id_A\otimes d}
+    \underline A\otimes W\otimes\underline B\xrightarrow{e\otimes\id_B}\underline{\mathbf 1}\otimes\underline B\simeq\underline B
+  \]
+  in $\Fun (T_\cC (A,B),\cC)$
+  That is, we have constructed a natural transformation
+  \[
+    T_{\cC}(A,B )\too\Map_\cC (A,B).
+  \]
+  Passing to opposites, we find a natural transformation
+  \begin{equation}
+    \label{eq:straightened-forget-trace-data-map}
+    T_{\cC}(A,B )^\op\too\Map_\cC (A,B)^\op\xrightarrow{\,\,\sim\,\,}\Map_\cC (A,B),
+  \end{equation}
+  where the second map is the canonical equivalence given by inverting all arrows. Since the unstraightening of the left-hand side is (by definition) the orthofibration~\eqref{eq:tdat-orthofibration} and the unstraightening of the right-hand side is the orthofibration $\Fun (\Delta^1,\cC )\to\cC\times\cC$ according to~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, we can define
+  \begin{defn}
+    The \tdef{forgetful functor} \[\mdef{\mathrm{fgt}}\colon\tdat (\cC )\too\Fun (\Delta^1,\cC )\] is the unstraightening of~\eqref{eq:straightened-forget-trace-data-map}.
+  \end{defn}
+  Note that the data that go into constructing $\tdat (\cC )$ and $\mathrm{fgt}$ are also natural in $\cC$, whence we can enhance the assignment $\cC\mapsto\tdat (\cC )$ to a functor
+  \[
+    \tdat\colon \CAlg (\largecats )\too\largecats
+  \]
+  and the forgetful functor to a natural transformation
+  \[
+    \mathrm{fgt}\colon\tdat\too\Fun (\Delta^1,{-}).
+  \]
+  \subsubsection{Trace data in the category of traceable endomorphisms}
 %%% Local Variables:
 %%% TeX-master: "main"
 %%% End:

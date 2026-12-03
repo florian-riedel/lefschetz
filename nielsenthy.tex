@@ -2,105 +2,7 @@ In this section, we shall relate the Lefschetz index and Reidemeister trace
 constructed in \autoref{subsec: topological lefschetz} and
 \autoref{subsec: homotopical lefschetz} respectively.
 Culminating in the \emph{Aufhebung} in the form of \autoref{thm: lefschetz-nielsen}.
-As before, we fix a hypercomplete base space $\base\in \Top$ throughout.
-
-\subsection{Thickened morphisms and monoidal assembly}
-In order to prove the desired naturality statements about Lefschetz--Nielsen theory, we will need to do some amount of algebra in both the $(\infty ,2)$-category $\pPrlf{\base}$ and its category of traceable endomorphisms $\Endtrl(\pPrlf{\base})$. For this it will be convenient to introduce some auxiliary categories, which we may as well define for an arbitrary symmetric monoidal category.
-\begin{cons}[The category of trace data]\label{cons:trace-data}
-  Let $\cC$ be a symmetric monoidal category, and consider the functor
-  \[
-    P_\cC\colon\cC^\op\too\Fun (\cC^\op ,\Spc )
-  \]
-  given by $A\mapsto\Map_\cC (A\otimes {-},\mathbf 1)$. By unstraightening pointwise over $\cC^\op$, we get a functor
-  \begin{equation}
-    \label{eq:pairing-functor}
-    \Pair_{(-)}^{\cC }\colon\cC^{op}\too (\largecats )_{/\cC},
-  \end{equation}
-  where informally $\Pair_A^{\cC}$ is the category of pairings $\epsilon\colon A\otimes X\to\mathbf 1$ in which a morphism from $\epsilon\colon A\otimes X\to\mathbf 1$ to  $\epsilon '\colon A\otimes X'\to\mathbf 1$ is a map $f\colon X\to X'$ together with a homotopy $\epsilon '(\id_A\otimes f) \simeq\epsilon$. Dually, the functor
-  \[
-    C_\cC\colon\cC\too\Fun (\cC,\Spc )
-  \]
-  given by $B\mapsto\Map_\cC(\mathbf 1,{-}\otimes B)$ unstraightens pointwise to a functor
-  \begin{equation}
-    \label{eq:copairing-functor}
-    \Copair_{(-)}^{\cC }\colon\cC\too (\largecats )_{/\cC},
-  \end{equation}
-  where $\Copair_B^{\cC}$ is a category of copairings of the form $\delta\colon\mathbf 1\to X\otimes B$. Combining~\autoref{eq:pairing-functor,eq:copairing-functor}, we can form the functor
-  \begin{equation}
-    \label{eq:straightened-tdat}
-    \cC^\op\times\cC\xrightarrow{\Pair_{(-)}^{\cC }\times\Copair_{(-)}^{\cC }}
-    (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats\xtoo{\op}\largecats.
-  \end{equation}
-  Finally, the two-variable orthofibration unstraightening of~\autoref{eq:straightened-tdat}  as in~\cite[Cor~2.3.12]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023} is a functor of the form
-  \[
-    \mdef{\tdat (\cC )}\too\cC\times\cC,
-  \]
-  where we refer to the source category $\tdat (\cC )$ as the \tdef{category of trace data} in $\cC$. Furthermore, since~\autoref{eq:straightened-tdat} varies functorially in $\cC$ and bifibration unstraightening is functorial, we see that the assignment $\cC\mapsto\tdat (\cC )$ assembles into a functor
-  \[
-    \tdat ({-})\colon\CAlg (\largecats )\too\largecats.
-  \]
-\end{cons}
-  Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ together with a pairing $\epsilon \colon A\otimes X\to\mathbf 1$ and a copairing $\delta\colon \mathbf 1\to X\otimes B$. A morphism from $(A,X,B,\epsilon ,\delta)$ to $(A',X',B',\epsilon ' ,\delta ')$ is specified by a triple of morphisms
-  \[
-    f\colon A\too A',\quad g\colon X'\too X,\quad\text{and}\quad h\colon B\too B'
-  \]
-  along with homotopies
-  \[
-    \epsilon\circ(\id_A\otimes g)\xRightarrow{\,\,\sim\,\,}\epsilon '\circ (f\otimes \id_{X'})\quad\text{and}\quad
-    (g\otimes\id_B)\circ\delta\xRightarrow{\,\,\sim\,\,} (\id_{X'}\otimes h)\circ \delta '.
-  \]
-  Conceptually, an object $(A,X,B,\epsilon ,\delta )$ of the category $\tdat (\cC)$ is exactly a collection of data witnessing a \tdef{trace-class} morphism $A\to B$, given by the composition
-  \begin{equation}
-    \label{eq:trace-class-morphism}
-    A\simeq A\otimes\mathbf 1\xtoo{\id_A\otimes\delta} A\otimes X\otimes B\xtoo{\epsilon\otimes\id_B}\mathbf 1\otimes B\simeq B.
-  \end{equation}
-  In fact, the construction of a morphism $A\to B$ from an object $(A,X,B,\epsilon ,\delta )$ in $\tdat (\cC)$ can be made into a natural transformation
-  \[
-    \tdat ({-}) \Longrightarrow\Fun (\Delta^1,{-}),
-  \]
-  as shown in the next construction:
-  \begin{cons}
-    Let $T_\cC$ denote the functor~\autoref{eq:straightened-tdat}. By~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, it suffices to produce a (functorial) natural transformation from $T_\cC$ to
-    \[
-      \Map_\cC ({-},{-})\colon\cC^\op\times\cC\too\Spc\subseteq\largecats
-    \]
-    that pointwise realizes the construction~\autoref{eq:trace-class-morphism}.
-
-    Recall the functors $P_\cC$ and $C_\cC$ from~\autoref{cons:trace-data}. By construction we can identify $P_\cC(A)\colon\cC^\op\to\largecats$ with the composite
-    \[
-      \cC^\op\xtoo{A\otimes {-}}\cC^\op\xtoo{\Map_\cC ({-},\mathbf 1)}\largecats
-    \]
-    naturally in $A\in\cC$. The unstraightening of the second functor is the slice fibration $\cC_{/\mathbf 1}\to\cC$. By functoriality of unstraightening, we therefore get an equivalence
-    \begin{equation}
-      \label{eq:pullback-description-of-pair}
-      \Pair_A(\cC )\simeq\flim\left( \cC\xrightarrow{A\otimes {-}} \cC\longleftarrow\cC_{/\mathbf 1}\right),
-    \end{equation}
-    natural in $A$. Dually, we also get an equivalence
-    \begin{equation}
-      \label{eq:pullback-description-of-copair}
-      \Copair_B(\cC )\simeq\flim\left( \cC_{\mathbf 1/}\longrightarrow \cC\xleftarrow{{-}\otimes B}\cC\right).
-    \end{equation}
-    We now define a functor
-    \[
-      \Copair_B(\cC)\times_\cC\Pair_A(\cC)\too\Map_\cC (A,B)
-    \]
-    Letting $U_{A}\colon\Pair_A(\cC )\to \cC$ and $V_B\colon\Copair_B(\cC )\to \cC$ denote the canonical projections coming from the identifications~\autoref{eq:pullback-description-of-pair,eq:pullback-description-of-copair}. Note that there is a tautological natural transformation from the slice fibration $\cC_{/\mathbf 1}\to\cC$ to the constant functor with value $\mathbf 1$, and dually there is such a natural transformation from the constant functor with value $\mathbf 1$ to the slice fibration $\cC_{\mathbf 1/}\to\cC$. Combining these ingredients, we get tautological natural transformations
-    \begin{equation}
-      \label{eq:tautological-pairing-and-copairing}
-      \underline A\otimes U_A\xtoo{e}\underline{\mathbf 1}\quad\text{and}\quad
-      \underline{\mathbf 1}\xtoo{d} V_B\otimes\underline B,
-    \end{equation}
-    where we have used underline to denote constant functors.
-    Consider now the canonical projections \[W_p\colon T_\cC (A,B)^\op \to\Pair_A(\cC )\quad\text{and}\quad W_c\colon\colon T_\cC (A,B)^\op \to\Copair_A(\cC )\] and the canonical 2-cell
-    \[
-      U_A W_p\simeq V_B W_c
-    \]
-    from the definition of $T_\cC$. Together with the tautological pairing and copairing~\autoref{eq:tautological-pairing-and-copairing}, we get natural transformations
-    \[
-      \underline A\simeq \underline A\otimes\underline{\mathbf 1}\xtoo{\id_A\otimes d}\underline A\otimes V_B W_c\otimes\underline B\simeq \underline A\otimes U_AW_p\otimes\underline B\xtoo{e\otimes\id_B}\underline{\mathbf 1}\otimes\underline B\simeq\underline B.
-    \]
-    This defines a functorial natural transformation $T_\cC (A,B)^\op\to\Map_\cC (A,B)$. Taking its opposite and composing with the natural equivalence $\Map_\cC (A,B)^\op\simeq \Map_\cC (A,B)$, we get the desired functorial natural transformation $T_\cC (A,B)\to\Map_\cC (A,B)$.
-  \end{cons}
+As before, we fix a base space $\base\in \Top$ throughout.
 \subsection{Parametrized traces and the Nielsen fixed point theorem}
 
 Let $(X,p,f)$ be a shapely dynamical sytem over a hypercompelte base $\base$, with associated
@@ -291,7 +193,7 @@ We will need a twisted variation on the above to deal with self-maps. In order t
   \[
     f_!\SS_\tset\too\SS_\tset.
   \]
-  But this is exactly the definition of the 2-cell~\autoref{eq:reidemeister lax square}, see~\autoref{subsec: homotopical lefschetz}. 
+  But this is exactly the definition of the 2-cell~\eqref{eq:reidemeister lax square}, see~\autoref{subsec: homotopical lefschetz}. 
 \end{proof}
 \begin{prop}\label{prop: lax calculation of trace on coshv hat}
   Let $f\curvearrowright \tset\xrightarrow p\base$ be a shapely dynamical system. 
