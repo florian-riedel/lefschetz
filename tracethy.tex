@@ -61,7 +61,7 @@ The $(\infty,1)$-category of \tdef{traceable endomorphisms} is defined as the
 maximal sub-$(\infty,1)$-category \mdef{$\Endtrl(\cC)$} of the $(\infty,2)$-category 
 $\Fun^{\rm{oplax}}_{\otimes}(\rm{Fr}^{\dual}(\mathrm{B}\NN), \cC)$
 of symmetric monoidal oplax functors from the ``dualizably free'' $(\infty,2)$-category
-on the walking category with one endomorphism.
+on the walking category on one endomorphism.
 \end{cons}
 
 Explicitly, objects of $\Endtrl(\cC)$ are given by self
@@ -486,7 +486,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
       H\simeq H\widehat{\otimes}_\pi\CC\xrightarrow{id_H\widehat{\otimes}_\pi u}
       H\widehat{\otimes}_\pi H' \widehat{\otimes}_\pi H\simeq H'\widehat{\otimes}_\pi H \widehat{\otimes}_\pi H\xrightarrow{\mathrm{ev}\widehat{\otimes}_\pi\id_H} \CC\widehat{\otimes}_\pi H\simeq H,
     \]
-    witnessing that $T$ is trace-class e.g.~in the symmetric monoidal category of complete, locally convex Hausdorff vector spaces equipped with the projective tensor product. (In fact, one can show that $T$ is trace-class if and only if~\eqref{eq:trace-class-operator} holds.) Furthermore, the trace~\eqref{eq:hilbert-trace} is equal to
+    witnessing that $T$ is trace-class e.g.~in the symmetric monoidal category of complete, locally convex Hausdorff topological vector spaces equipped with the projective tensor product. (In fact, one can show that $T$ is trace-class if and only if~\eqref{eq:trace-class-operator} holds.) Furthermore, the trace~\eqref{eq:hilbert-trace} is equal to
     \[
       \CC\xtoo{u}H'\widehat{\otimes}_\pi H\xtoo{\mathrm{ev}}\CC.
     \]
@@ -494,10 +494,19 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \[
       \mathbf 1\xtoo{\delta} X\otimes A\simeq A\otimes X\xtoo{\epsilon}\mathbf 1,
     \]
-    where $(X,\epsilon ,\delta )$ is a duality datum for $f$. However, the resulting morphism $\mathbf 1\to\mathbf 1$ will in general depend on the chosen trace datum. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished presentation, such as our category of trace data. This subtlety of extending the trace construction to trace-class morphisms was considered by Stolz and Teichner in~\cite{Stolz_Teichner2012} in order to give a trace-theoretic description of the partition functions of Riemannian quantum field theories. Their category of \emph{thickened morphisms} plays the role of our category of trace data, albeit with a more restricted class of morphisms; more precisely, the category of trace data constructed above contains the opposite of the category of thickened morphisms as a wide subcategory.
+    where $(X,\epsilon ,\delta )$ is a duality datum for $f$. However, the resulting morphism $\mathbf 1\to\mathbf 1$ will in general depend on the chosen trace datum. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished trace datum, such as our category of trace data $\tdat (\cC )$. This subtlety of extending the trace construction to trace-class morphisms was considered by Stolz and Teichner in~\cite{Stolz_Teichner2012} in order to give a trace-theoretic description of the partition functions of Riemannian quantum field theories. Their category of \emph{thickened morphisms} plays the role of $\tdat (\cC )$, albeit with a more restricted class of morphisms; more precisely, the category $\tdat (\cC )$ constructed above contains the opposite of the category of thickened morphisms as a wide subcategory.
   \end{rmk}
   \subsubsection{Trace data in the category of traceable endomorphisms}
-  Let $\cC$ be a closed symmetric monoidal $(\infty ,2)$-category and let $\cC^{L,\dual}\subseteq\cC^\dual$ be the wide subcategory defined by only allowing morphisms that are internal left adjoints. 
+  Let $\mdef{B\NN^{\mathrm{LAd}}}$ denote the $(\infty ,2)$-category formed by freely adding a left adjoint to the walking endomorphism; in the the notation of~\cite{Abellan2026},
+  \[
+    B\NN^{\mathrm{LAd}} = B\NN\llbracket B\NN\rrbracket,
+  \]
+  where we consider $B\NN$ as an $(\infty ,2)$-category with only invertible 2-cells. Thus $B\NN^{\mathrm{LAd}}$ corepresents the endofunctor of $\twolargecats$ which discards 1-morphisms that are not left adjoints.
+  The main goal of this subsubsection is to construct a certain lax natural transformation
+  \[
+    \Fun (B\NN^{\mathrm{LAd}},({-})^\dual )\too\Pair (\Endtrl ({-}))
+  \]
+  of functors $\CAlg^{\mathrm{cl}}(\twolargecats )\to\largecats$, where \[\mdef{\CAlg^{\mathrm{cl}}(\twolargecats )}\subseteq \CAlg (\twolargecats )\] is the full subcategory spanned by closed symmetric monoidal $(\infty ,2)$-categories.
   %%% Local Variables:
   %%% TeX-master: "main"
   %%% End:
