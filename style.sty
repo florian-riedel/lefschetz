@@ -1,13 +1,16 @@
 \usepackage{amsmath,amsthm,amssymb,amsfonts,mathtools}
 \usepackage[T1]{fontenc}
-\usepackage[mono=false]{libertine}
+%\usepackage[mono=false]{libertine}
 \usepackage{dsfont,stmaryrd}
-\usepackage[mathscr]{eucal}
+\usepackage{newtxtext, newtxmath}
+\usepackage[bb=ams]{mathalpha}
+
+%\usepackage[mathscr]{eucal}
 \usepackage[final, nopatch=footnote]{microtype}
-\usepackage{csquotes}
 
 \usepackage[maxbibnames=99, backend=biber, style=alphabetic]{biblatex}
-\usepackage{graphicx,tikz-cd,enumitem,xfrac,comment,todonotes,fancyhdr,xparse}
+\usepackage{graphicx,tikz-cd,enumitem,xfrac,comment,todonotes,fancyhdr,
+xparse,csquotes}
 
 \numberwithin{equation}{section}
 
@@ -15,7 +18,7 @@
 \geometry{vmargin=1.6in, hmargin=1.6in}
 %\frenchspacing
 \linespread{1.05}
-
+\setlength{\marginparwidth}{0.9in}
 \usetikzlibrary{arrows}
 
 \usepackage[dvipsnames,svgnames,table]{xcolor}
@@ -29,9 +32,11 @@
     colorlinks, linkcolor=PineGreen,
     citecolor=PineGreen, urlcolor=PineGreen
 }
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\renewcommand{\subsubsectionautorefname}{Section}
 
 \usepackage{thmtools} % Needs to be loaded before cleveref
-%\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
 
 \usepackage[toc,page]{appendix}
 

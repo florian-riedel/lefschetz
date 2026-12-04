@@ -4,7 +4,7 @@ $X$ is compact, each of the cohomology groups is finitely generated and there bu
 many non-zero groups, so one defines the \emph{Lefschetz number} of $f$ to be the alternating sum:
 \[ L(f)\coloneq\sum_{i\geq 0} \mathrm{tr}\left(H^i(f)\right)\]
 Let $X^f\subseteq X$ denote the fixed points of $f$. 
-The celebrated \emph{Lefschetz fixed point theorem} states that:
+The celebrated \emph{Lefschetz fixed point theorem} \cite{Lefschetz1937} states that:
 \begin{enumerate}
   \item If $L(f)\neq 0$ then $X^f$ is non-empty.
   \item If $X^f\subseteq X$ is discrete and finite, then there exist naturally
@@ -25,7 +25,7 @@ The goal of this note is to prove the following far reaching generalization:
   \[\mdef{L(f)} \in H^0(\base; \SS)\]
   denote trace of the morphism induced by $f$ on the relative spherical cohomology 
 $\Gamma_{\base}(X;\SS)$.
-  There exists a natural\footnote{Elaborate} commutative diagram in the $\infty$-category
+  There exists a natural commutative diagram in the $\infty$-category
   $\Shv(\base,\Sp)$ of the form:
   \[
 \begin{tikzcd}
@@ -48,8 +48,9 @@ by the map taking any $x\in X^f$ to the pair $(x,\mathrm{const}_x).$
   \begin{enumerate}
     \item Note that we make \emph{no assumptions} on the set of fixed points $X^f$ and its topology.
       In particular, although $X$ is to be assumed locally of constant shape,
-      the fixed points need not be \todo{example?}\footnote{Hence the notational
-      distinction between the spherical chains and sheaf cohomology}
+      the fixed points need not be. \footnote{Indeed, as shown in \cite{Craciun2013}, even if $X$ is 
+      a sphere the fixed points of a generic ma are a Cantor set.} \footnote{Hence the notational
+      distinction between the spherical chains and sheaf cohomology.}
     \item It is immediate that $L(f)\neq 0$ implies $X^f\neq \varnothing$ as
       $\Gamma_M(\varnothing; \SS)\simeq 0$. 
     \item In the case $M=\pt$, the factorization of $L(f)$ as composite 
@@ -60,6 +61,7 @@ by the map taking any $x\in X^f$ to the pair $(x,\mathrm{const}_x).$
       Lefschetz--Nielsen theorem, providing a lower bound for the number of fixed points
       of any map homotopic to $f$ in terms of the Reidemeister trace.
     \item Advertisement for higher Reidemeister goes here \todo{Do it}
+    \item \todo{Discussion of naturality}
   \end{enumerate}
 \end{rmk}
 
@@ -75,7 +77,7 @@ see for example the proof given in \cite{Dold_Puppe1980}.
 
 We circumvent this problem considering instead the functor taking $X$ to 
 the category of sheaves of spectra $\Shv(X;\Sp)$, which is 
-much more sensitive to topological information \todo{CITE}, as well as the
+much more sensitive to topological information about $X$, as well as the
 category $\Sp^X$ of local systems of spectra on $X$.
 The first key input to proving \autoref{thm: main} is the following observation, 
 generalizing the fact that $\mathrm{THH}(\Shv(X;\Sp)) \simeq \Gamma(X;\SS)$.
@@ -89,7 +91,7 @@ generalizing the fact that $\mathrm{THH}(\Shv(X;\Sp)) \simeq \Gamma(X;\SS)$.
  Here, the traces are computed in the symmetric
  monoidal $\infty$-category $\Prlst$ of stably presentable $\infty$-categories.
 \end{prop}
-
+\todo{Add discussion of Ben-Zvi--Nadler and decategorification}
 Writing $p\colon X\to \pt$ for the terminal map,
 this allows us to define the (dual) Lefschetz index and the Reidemeister trace 
 \[ \lambda^f\colon \Gamma(X^f;\SS)\to \SS \quad \text{and} \quad \rho_f\colon \SS \to \SS[\cL^f X]\,,\]
