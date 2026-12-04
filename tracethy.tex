@@ -331,34 +331,19 @@ In the case of (a), the adjunction between $\pt\leftarrow X\xrightarrow\id X$ an
   As for (b), simply mirror the diagrams above along the horizontal axis.
 \end{proof}
 \subsection{Categories of trace data}
-It is natural to ask whether there is a class of endomorphisms of non-dualizable objects in symmetric monoidal $\infty$-categories for which it is possible to define a satisfactory notion of trace. For instance, if $T$ is a bounded linear operator on an infinite-dimensional Hilbert space $H$ and $\lbrace e_i\rbrace_I$ is an orthonormal basis of $H$, then $T$ is said to be \emph{trace-class} if $\sum_i |\langle Te_i,e_i\rangle | < \infty$, and in this case one defines
-\begin{equation}
-  \label{eq:hilbert-trace}
-  \tr{T}{} = \sum_{i\in I}\langle Te_i,e_i\rangle.
-\end{equation}
-In terms of the projective tensor product, trace-class operators can also be characterized as those that are of the form
-\[
-  H\simeq H\widehat{\otimes}_\pi\CC\xrightarrow{id_H\widehat{\otimes}_\pi u}
-  H\widehat{\otimes}_\pi H^* \widehat{\otimes}_\pi H\simeq H^*\widehat{\otimes}_\pi H \widehat{\otimes}_\pi H\xrightarrow{\mathrm{ev}\widehat{\otimes}_\pi\id_H} \CC\widehat{\otimes}_\pi H\simeq H
-\]
-for some $u\in H^* \widehat{\otimes}_\pi H$. Given such a presentation, the trace~\eqref{eq:hilbert-trace} can be rewritten in a categorical fashion as
-\[
-  \CC\xtoo{u}H^*\widehat{\otimes}_\pi H\xtoo{\mathrm{ev}}\CC.
-\]
-Abstracting from this example, a morphism $f\colon A\to B$ in a symmetric monoidal $\infty$-category $\cC$ is \tdef{trace-class} if there exists an object $X\in\cC$ and morphisms $\colon A\otimes X\too\mathbf 1$ and $\delta\colon\mathbf 1\too X\otimes B$
-such that $f$ is homotopic to the composition
+We define the category of trace data $\tdat (\cC )$ associated to a symmetric monoidal $\infty$-category $\cC$, which is to morphisms in $\cC$ as the category of duality data (see~\cite[Not~4.6.1.8]{Lurie2017}) is to objects. (Unlike the category of duality data, however, the projection $\tdat (\cC )\to\Fun (\Delta^1,\cC )$ does not have contractible fibers.) Of particular interest to us is the category $\tdat (\Endtrl (\cC ))$ of trace data in the category of traceable endomorphisms associated to an $(\infty ,2)$-category $\cC$, which plays a central role in our treatment of Lefschetz--Nielsen theory in~\autoref{sec:nielsen-theory}. 
+\subsubsection{Basic constructions}
+Let $\cC$ be a symmetric monoidal $\infty$-category.
+\begin{defn}
+A morphism $f\colon A\to B$ in $\cC$ is said to be \tdef{trace-class}
+if there is an object $X\in\cC$ and morphisms $\epsilon\colon A\otimes X\too\mathbf 1$ and $\delta\colon\mathbf 1\too X\otimes B$ such that $f$ is homotopic to the composition
 \begin{equation}
   \label{eq:trace-class-morphism}
   A\simeq A\otimes\mathbf 1\xtoo{\id_A\otimes\delta} A\otimes X\otimes B\xtoo{\epsilon\otimes\id_B}\mathbf 1\otimes B\simeq B.
 \end{equation}
-For $B = A$, it is tempting then to define the trace of $f$ to be the composite
-\[
-  \mathbf 1\xtoo{\delta} X\otimes A\simeq A\otimes X\xtoo{\epsilon}\mathbf 1,
-\]
-but in general this will depend on the presentation~\eqref{eq:trace-class-morphism}, or in other words on the choice of $\epsilon$ and $\delta$. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished presentation. The category of \emph{thickened morphisms} considered in~\cite{Stolz_Teichner2012} is an example of such a category, although it has fewer morphisms than we require; more precisely, the category that we construct below contains the opposite of the category of thickened morphisms as a wide subcategory.
-
-\subsubsection{Basic constructions}
-Let $\cC$ be a symmetric monoidal $\infty$-category, and consider the functors
+The tuple $(X,\epsilon ,\delta )$ is called at \tdef{trace datum} for $f$.
+\end{defn}
+We now construct a category whose objects are trace-class morphisms equipped with a distinguished trace datum. To this end, consider the functors
 \begin{equation}
   \label{eq:straight-pairing-and-copairing-functors}
   P_\cC\colon\cC^\op\too\Fun (\cC^\op ,\Spc )\quad\text{and}\quad
@@ -367,11 +352,11 @@ Let $\cC$ be a symmetric monoidal $\infty$-category, and consider the functors
 given by $A\mapsto\Map_\cC (A\otimes {-},\mathbf 1)$ and $B\mapsto\Map_\cC (\mathbf 1,{-}\otimes B)$ respectively. By unstraightening pointwise, we get functors
 \begin{equation}
   \label{eq:pairing-and-copairing-functors}
-  \Pair_\cC \colon\cC^{op}\too (\largecats )_{/\cC}
+  \Pair_\cC ({-}) \colon\cC^{\op}\too (\largecats )_{/\cC}
   \quad\text{and}\quad
-  \Copair_\cC\colon\cC\too (\largecats )_{/\cC}.
+  \Copair_\cC({-})\colon\cC\too (\largecats )_{/\cC}.
 \end{equation}
-Informally, we can describe $\Pair_\cC(A)$ as the category of pairings $\epsilon\colon A\otimes X\to\mathbf 1$ in which a morphism from $\epsilon\colon A\otimes X\to\mathbf 1$ to  $\epsilon '\colon A\otimes X'\to\mathbf 1$ is a map $f\colon X\to X'$ together with a homotopy $\epsilon '(\id_A\otimes f) \simeq\epsilon$. Similarly, $\Copair_\cC(B )$ can be described as a category of copairings $\delta\colon\mathbf 1\to X\otimes B$.
+Informally, we can describe \[\Pair_\cC(A) = \int^{X\in\cC}\Map_\cC (A\otimes X,\mathbf 1)\] as the category of pairings $\epsilon\colon A\otimes X\to\mathbf 1$ in which a morphism from $\epsilon\colon A\otimes X\to\mathbf 1$ to  $\epsilon '\colon A\otimes X'\to\mathbf 1$ is a map $f\colon X\to X'$ together with a homotopy $\epsilon '(\id_A\otimes f) \simeq\epsilon$. Similarly, $\Copair_\cC(B )$ can be described as a category of copairings $\delta\colon\mathbf 1\to X\otimes B$.
 \begin{defn}\label{defn:trace-data}
   The \tdef{category of trace data} in $\cC$, denoted $\mdef{\tdat (\cC )}$, is the source category of the orthofibration
   \begin{equation}
@@ -381,14 +366,14 @@ Informally, we can describe $\Pair_\cC(A)$ as the category of pairings $\epsilon
   obtained by unstraightening the composite
   \begin{equation}
     \label{eq:straightened-tdat}
-    \cC^\op\times\cC\xrightarrow{\Pair_{\cC }\times\Copair_{\cC }}
+    \cC^\op\times\cC\xrightarrow{\Pair_{\cC }({-})\times\Copair_{\cC }({-})}
     (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats
     \xrightarrow\op
     \largecats,
   \end{equation}
   see~\cite[Cor~2.3.12]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023}.
 \end{defn}
-Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ together with a pairing $\epsilon \colon A\otimes X\to\mathbf 1$ and a copairing $\delta\colon \mathbf 1\to X\otimes B$. A morphism from $(A,X,B,\epsilon ,\delta)$ to $(A',X',B',\epsilon ' ,\delta ')$ is specified by a triple of morphisms
+An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ together with a pairing $\epsilon \colon A\otimes X\to\mathbf 1$ and a copairing $\delta\colon \mathbf 1\to X\otimes B$. Equivalently, this is a trace datum for the morphism determined by the formula~\eqref{eq:trace-class-morphism}. A morphism from $(A,X,B,\epsilon ,\delta)$ to $(A',X',B',\epsilon ' ,\delta ')$ is specified by a triple of morphisms
   \[
     f\colon A\too A',\quad g\colon X'\too X,\quad\text{and}\quad h\colon B\too B'
   \]
@@ -397,13 +382,12 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
     \epsilon\circ(\id_A\otimes g)\xRightarrow{\,\,\sim\,\,}\epsilon '\circ (f\otimes \id_{X'})\quad\text{and}\quad
     (g\otimes\id_B)\circ\delta\xRightarrow{\,\,\sim\,\,} (\id_{X'}\otimes h)\circ \delta '.
   \]
-  That is, an object $(A,X,B,\epsilon ,\delta )$ of the category $\tdat (\cC)$ is exactly a presentation of the trace-class morphism $A\to B$ given by the formula~\eqref{eq:trace-class-morphism}.
 
   We wish to construct a functor
   \[
     \tdat (\cC )\too\Fun (\Delta^1,\cC )
   \]
-  which sends a presentation of a trace-class morphism to its underlying trace-class morphism, i.e.~which forgets the data of $X$, $\epsilon$, and $\delta$. To this end, first note that by construction the functor $P_\cC (A)\colon\cC^\op\to\Spc$ factors naturally as
+  which sends a trace datum to its underlying trace-class map. First note that by construction the functor $P_\cC (A)\colon\cC^\op\to\Spc$ factors naturally as
   \[
     \cC^\op\xrightarrow{A\otimes {-}}\cC^\op\xrightarrow{\Map_\cC ({-},\mathbf 1)}\Spc.
   \]
@@ -429,7 +413,7 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
 
   Let $T_\cC$ denote the functor
   \[
-    \cC^\op\times\cC\xrightarrow{\Pair_\cC\times\Copair_\cC}
+    \cC^\op\times\cC\xrightarrow{\Pair_\cC({-})\times\Copair_\cC({-})}
     (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats.
   \]
   In particular, for $A$ and $B\in\cC$ we have a natural pullback square
@@ -458,17 +442,62 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
   \end{equation}
   where the second map is the canonical equivalence given by inverting all arrows. Since the unstraightening of the left-hand side is (by definition) the orthofibration~\eqref{eq:tdat-orthofibration} and the unstraightening of the right-hand side is the orthofibration $\Fun (\Delta^1,\cC )\to\cC\times\cC$ according to~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, we can define
   \begin{defn}
-    The \tdef{forgetful functor} \[\mdef{\mathrm{fgt}}\colon\tdat (\cC )\too\Fun (\Delta^1,\cC )\] is the unstraightening of~\eqref{eq:straightened-forget-trace-data-map}.
+    The \tdef{forgetful functor} \[\mdef{\Phi}\colon\tdat (\cC )\too\Fun (\Delta^1,\cC )\] is the unstraightening of~\eqref{eq:straightened-forget-trace-data-map}.
   \end{defn}
-  Note that the data that go into constructing $\tdat (\cC )$ and $\mathrm{fgt}$ are also natural in $\cC$, whence we can enhance the assignment $\cC\mapsto\tdat (\cC )$ to a functor
+  \begin{rmk}
+    The functor $\Pair_\cC ({-})\colon\cC^\op\to (\largecats )_{/\cC }\to\largecats$ together with its natural transformation to the constant functor with value $\cC$ can be unstraightened to a bifibration
+    \[
+      \mdef{\Pair (\cC )} = \int_{A\in\cC}\Pair_\cC (A)\too\cC\times\cC^\op.
+    \]
+    (Equivalently, this is the bifibration defined by unstraightening the functor $\Map_\cC ({-}\otimes {-},\mathbf 1)\colon\cC^\op\times\cC^\op\too\Spc$.) An object of $\Pair (\cC )$ consists of objects $A$ and $X$ together with a pairing $\epsilon \colon A\otimes X\to\mathbf 1$, and a morphism from $(A,X,\epsilon )$ to $(A',X',\epsilon ' )$ consists of morphisms $f\colon A\to A'$ and $g\colon X'\to X$ together with a homotopy
+    \[
+      \epsilon (id_A\otimes g)\simeq \epsilon '(f\otimes\id_{X'}).
+    \]
+    Similarly, we can unstraighten the functor $\Copair_\cC ({-})$ to a bifibration
+    \[
+      \mdef{\Copair (\cC )} = \int^{B\in\cC}\Copair_\cC (B)\too\cC^\op\times\cC.
+    \]
+    Unwinding the construction of $\tdat (\cC)$, we see that
+    \[
+      \tdat (\cC )\simeq\Pair (\cC ) \times_{\cC^\op}\Copair (\cC ).
+    \]
+  \end{rmk}
+  Note that the data that go into constructing $\tdat (\cC )$, $\Pair (\cC)$, $\Copair (\cC )$, and $\Phi$ are also natural in $\cC$, whence we get functors
   \[
-    \tdat\colon \CAlg (\largecats )\too\largecats
+    \tdat ,\Pair ,\text{ and }\Copair\colon \CAlg (\largecats )\too\largecats
   \]
-  and the forgetful functor to a natural transformation
+  and the forgetful functor can be enhanced to a natural transformation
   \[
-    \mathrm{fgt}\colon\tdat\too\Fun (\Delta^1,{-}).
+    \Phi\colon\tdat\too\Fun (\Delta^1,{-}).
   \]
+  \begin{rmk}
+    One motivation for considering categories of trace data is the following natural question: is there a class of endomorphisms of \emph{non-dualizable} objects in symmetric monoidal $\infty$-categories for which it is possible to define a satisfactory notion of trace? For instance, if $H$ is an infinite-dimensional Hilbert space with an orthonormal basis $\lbrace e_i\rbrace_{i\in I}$ and $T$ is a bounded operator on $H$ satisfying
+    \begin{equation}
+      \label{eq:trace-class-operator}
+      \sum_{i\in I} |\langle Te_i,e_i\rangle | < \infty,
+    \end{equation}
+    then the quantity
+    \begin{equation}
+      \label{eq:hilbert-trace}
+      \tr{T}{} = \sum_{i\in I}\langle Te_i,e_i\rangle
+    \end{equation}
+    has all the properties expected of a trace, and in particular it does not depend on the choice of $\lbrace e_i\rbrace_{i\in I}$. We can restyle this in a more categorical fashion as follows. If we let $H'$ denote the functional dual of $H$, then~\eqref{eq:trace-class-operator} implies that $u = \sum_{i\in I} \langle Te_i,-\rangle\otimes e_i$ defines an element of the projective tensor product $H'\widehat\otimes_\pi H$. We can then rewrite $T$ as the composition
+    \[
+      H\simeq H\widehat{\otimes}_\pi\CC\xrightarrow{id_H\widehat{\otimes}_\pi u}
+      H\widehat{\otimes}_\pi H' \widehat{\otimes}_\pi H\simeq H'\widehat{\otimes}_\pi H \widehat{\otimes}_\pi H\xrightarrow{\mathrm{ev}\widehat{\otimes}_\pi\id_H} \CC\widehat{\otimes}_\pi H\simeq H,
+    \]
+    witnessing that $T$ is trace-class e.g.~in the symmetric monoidal category of complete, locally convex Hausdorff vector spaces equipped with the projective tensor product. (In fact, one can show that $T$ is trace-class if and only if~\eqref{eq:trace-class-operator} holds.) Furthermore, the trace~\eqref{eq:hilbert-trace} is equal to
+    \[
+      \CC\xtoo{u}H'\widehat{\otimes}_\pi H\xtoo{\mathrm{ev}}\CC.
+    \]
+    Abstracting from this example, for a trace-class endomorphism $f\colon A\to A$ in a symmetric monoidal $\infty$-category $\cC$, it is tempting then to define the trace of $f$ to be the composite
+    \[
+      \mathbf 1\xtoo{\delta} X\otimes A\simeq A\otimes X\xtoo{\epsilon}\mathbf 1,
+    \]
+    where $(X,\epsilon ,\delta )$ is a duality datum for $f$. However, the resulting morphism $\mathbf 1\to\mathbf 1$ will in general depend on the chosen trace datum. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished presentation, such as our category of trace data. This subtlety of extending the trace construction to trace-class morphisms was considered by Stolz and Teichner in~\cite{Stolz_Teichner2012} in order to give a trace-theoretic description of the partition functions of Riemannian quantum field theories. Their category of \emph{thickened morphisms} plays the role of our category of trace data, albeit with a more restricted class of morphisms; more precisely, the category of trace data constructed above contains the opposite of the category of thickened morphisms as a wide subcategory.
+  \end{rmk}
   \subsubsection{Trace data in the category of traceable endomorphisms}
-%%% Local Variables:
-%%% TeX-master: "main"
-%%% End:
+  Let $\cC$ be a closed symmetric monoidal $(\infty ,2)$-category and let $\cC^{L,\dual}\subseteq\cC^\dual$ be the wide subcategory defined by only allowing morphisms that are internal left adjoints. 
+  %%% Local Variables:
+  %%% TeX-master: "main"
+  %%% End:
