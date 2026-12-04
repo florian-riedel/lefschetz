@@ -367,11 +367,11 @@ Let $\cC$ be a symmetric monoidal $\infty$-category, and consider the functors
 given by $A\mapsto\Map_\cC (A\otimes {-},\mathbf 1)$ and $B\mapsto\Map_\cC (\mathbf 1,{-}\otimes B)$ respectively. By unstraightening pointwise, we get functors
 \begin{equation}
   \label{eq:pairing-and-copairing-functors}
-  \Pair_\cC \colon\cC^{op}\too (\largecats )_{/\cC}
+  \Pair_\cC ({-}) \colon\cC^{\op}\too (\largecats )_{/\cC}
   \quad\text{and}\quad
-  \Copair_\cC\colon\cC\too (\largecats )_{/\cC}.
+  \Copair_\cC({-})\colon\cC\too (\largecats )_{/\cC}.
 \end{equation}
-Informally, we can describe $\Pair_\cC(A)$ as the category of pairings $\epsilon\colon A\otimes X\to\mathbf 1$ in which a morphism from $\epsilon\colon A\otimes X\to\mathbf 1$ to  $\epsilon '\colon A\otimes X'\to\mathbf 1$ is a map $f\colon X\to X'$ together with a homotopy $\epsilon '(\id_A\otimes f) \simeq\epsilon$. Similarly, $\Copair_\cC(B )$ can be described as a category of copairings $\delta\colon\mathbf 1\to X\otimes B$.
+Informally, we can describe \[\Pair_\cC(A) = \int^{X\in\cC}\Map_\cC (A\otimes X,\mathbf 1)\] as the category of pairings $\epsilon\colon A\otimes X\to\mathbf 1$ in which a morphism from $\epsilon\colon A\otimes X\to\mathbf 1$ to  $\epsilon '\colon A\otimes X'\to\mathbf 1$ is a map $f\colon X\to X'$ together with a homotopy $\epsilon '(\id_A\otimes f) \simeq\epsilon$. Similarly, $\Copair_\cC(B )$ can be described as a category of copairings $\delta\colon\mathbf 1\to X\otimes B$.
 \begin{defn}\label{defn:trace-data}
   The \tdef{category of trace data} in $\cC$, denoted $\mdef{\tdat (\cC )}$, is the source category of the orthofibration
   \begin{equation}
@@ -381,7 +381,7 @@ Informally, we can describe $\Pair_\cC(A)$ as the category of pairings $\epsilon
   obtained by unstraightening the composite
   \begin{equation}
     \label{eq:straightened-tdat}
-    \cC^\op\times\cC\xrightarrow{\Pair_{\cC }\times\Copair_{\cC }}
+    \cC^\op\times\cC\xrightarrow{\Pair_{\cC }({-})\times\Copair_{\cC }({-})}
     (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats
     \xrightarrow\op
     \largecats,
@@ -429,7 +429,7 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
 
   Let $T_\cC$ denote the functor
   \[
-    \cC^\op\times\cC\xrightarrow{\Pair_\cC\times\Copair_\cC}
+    \cC^\op\times\cC\xrightarrow{\Pair_\cC({-})\times\Copair_\cC({-})}
     (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats.
   \]
   In particular, for $A$ and $B\in\cC$ we have a natural pullback square
@@ -460,6 +460,24 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
   \begin{defn}
     The \tdef{forgetful functor} \[\mdef{\mathrm{fgt}}\colon\tdat (\cC )\too\Fun (\Delta^1,\cC )\] is the unstraightening of~\eqref{eq:straightened-forget-trace-data-map}.
   \end{defn}
+  \begin{rmk}
+    The functor $\Pair_\cC ({-})\colon\cC^\op\to (\largecats )_{/\cC }\to\largecats$ together with its natural transformation to the constant functor with value $\cC$ can be unstraightened to a functor
+    \[
+      \mdef{\Pair (\cC )} = \int_{A\in\cC}\Pair_\cC (A)\too\cC\times\cC^\op.
+    \]
+    (Equivalently, this is the bifibration defined by unstraightening the functor $\Map_\cC ({-}\otimes {-},\mathbf 1)\colon\cC^\op\times\cC^\op\too\Spc$.) An object of $\Pair (\cC )$ consists of objects $A$ and $X$ together with a pairing $\epsilon \colon A\otimes X\to\mathbf 1$, and a morphism from $(A,X,\epsilon )$ to $(A',X',\epsilon ' )$ consists of morphisms $f\colon A\to A'$ and $g\colon X'\to X$ together with a homotopy
+    \[
+      \epsilon (id_A\otimes g)\simeq \epsilon '(f\otimes\id_{X'}).
+    \]
+    Similarly, we can unstraighten the functor $\Copair_\cC ({-})$ to a functor
+    \[
+      \mdef{\Copair (\cC )} = \int^{B\in\cC}\Copair_\cC (B)\too\cC^\op\times\cC.
+    \]
+    Unwinding the construction of $\tdat (\cC)$, we see that
+    \[
+      \tdat (\cC )\simeq\Pair (\cC ) \times_{\cC^\op}\Copair (\cC ).
+    \]
+  \end{rmk}
   Note that the data that go into constructing $\tdat (\cC )$ and $\mathrm{fgt}$ are also natural in $\cC$, whence we can enhance the assignment $\cC\mapsto\tdat (\cC )$ to a functor
   \[
     \tdat\colon \CAlg (\largecats )\too\largecats
@@ -469,6 +487,7 @@ Informally, an object of $\tdat (\cC)$ is determined by a triple of objects $(A,
     \mathrm{fgt}\colon\tdat\too\Fun (\Delta^1,{-}).
   \]
   \subsubsection{Trace data in the category of traceable endomorphisms}
+  Let $\cC$ be a closed symmetric monoidal $(\infty ,2)$-category and let $\cC^{L,\dual}\subseteq\cC^\dual$ be the wide subcategory defined by only allowing morphisms that are internal left adjoints. 
 %%% Local Variables:
 %%% TeX-master: "main"
 %%% End:
