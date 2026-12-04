@@ -497,6 +497,29 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     where $(X,\epsilon ,\delta )$ is a duality datum for $f$. However, the resulting morphism $\mathbf 1\to\mathbf 1$ will in general depend on the chosen trace datum. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished trace datum, such as our category of trace data $\tdat (\cC )$. This subtlety of extending the trace construction to trace-class morphisms was considered by Stolz and Teichner in~\cite{Stolz_Teichner2012} in order to give a trace-theoretic description of the partition functions of Riemannian quantum field theories. Their category of \emph{thickened morphisms} plays the role of $\tdat (\cC )$, albeit with a more restricted class of morphisms; more precisely, the category $\tdat (\cC )$ constructed above contains the opposite of the category of thickened morphisms as a wide subcategory.
   \end{rmk}
   \subsubsection{Trace data in the category of traceable endomorphisms}
+  Let $\cV\in\CAlg (\Prlst)$ be a presentably symmetric monoidal stable $\infty$-category. The main goal of this subsubsection is to define a certain functor
+  \begin{equation}
+    \label{eq:signature-of-twisted-hom-pairing-construction}
+    \Fun (B\NN ,\pPrdual{\cV} )\too\Pair (\Endtrl (\pPrlf{\cV} )),
+  \end{equation}
+  lax natural in $\cV$. We will start by describing the construction informally. Let $(\cC ,f\colon\cC\to\cC )$ be an object of $\Fun (B\NN ,\pPrdual{\cV} )$. The endomorphism $f$ induces an endomorphism \[f^*\colon\Homd_\cV (\cC ,\cV)\to\Homd_\cV (\cC ,\cV)\] on functional duals. Let $f_\sharp$ denote the internal right adjoint of $f^*$. Then we can define a pairing in $\Endtrl (\pPrlf{\cV} )$ by the lax commutative square
+  \begin{equation}
+    \label{eq:lax-pairing-general}
+    \begin{tikzcd}
+      \Homd_\cV (\cC ,\cV)\otimes_\cV\cC\arrow[d,"f_\sharp\otimes f"]\arrow[r,"\mathrm{ev}"] &\cV \arrow[d,equal]\\
+      \Homd_\cV (\cC,\cV)\otimes_\cV\cC\arrow[r,"\mathrm{ev}"]\arrow[ru,Rightarrow, shorten <=10pt,shorten >=10pt]
+      & \cV,
+    \end{tikzcd}
+  \end{equation}
+  where the 2-cell is composite
+  \[
+    \mathrm{ev}(f_\sharp\otimes f)\simeq \mathrm{ev}(\id \otimes f)(f_\sharp\otimes\id )\simeq\mathrm{ev}(f^*\otimes\id )(f_\sharp\otimes\id )\simeq \mathrm{ev}(f^*f_\sharp\otimes\id)\too\id,
+  \]
+  where the second equivalence is by definition of $f^*$ and the rightmost morphism is the counit of the $f_\sharp\dashv f^*$ adjunction. Given a morphism
+  \[
+
+  \]
+  
   Let $\mdef{B\NN^{\mathrm{LAd}}}$ denote the $(\infty ,2)$-category formed by freely adding a left adjoint to the walking endomorphism; in the the notation of~\cite{Abellan2026},
   \[
     B\NN^{\mathrm{LAd}} = B\NN\llbracket B\NN\rrbracket,
