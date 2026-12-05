@@ -440,7 +440,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \label{eq:straightened-forget-trace-data-map}
     T_{\cC}(A,B )^\op\too\Map_\cC (A,B)^\op\xrightarrow{\,\,\sim\,\,}\Map_\cC (A,B),
   \end{equation}
-  where the second map is the canonical equivalence given by inverting all arrows. Since the unstraightening of the left-hand side is (by definition) the orthofibration~\eqref{eq:tdat-orthofibration} and the unstraightening of the right-hand side is the orthofibration $\Fun (\Delta^1,\cC )\to\cC\times\cC$ according to~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, we can define
+  where the second map is the canonical equivalence given by inverting all arrows. Since the unstraightening of the left-hand side is (by definition) the orthofibration~\eqref{eq:tdat-orthofibration} and the unstraightening of the right-hand side is the source/target orthofibration $\Fun (\Delta^1,\cC )\to\cC\times\cC$ according to~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, we can define
   \begin{defn}
     The \tdef{forgetful functor} \[\mdef{\Phi}\colon\tdat (\cC )\too\Fun (\Delta^1,\cC )\] is the unstraightening of~\eqref{eq:straightened-forget-trace-data-map}.
   \end{defn}
@@ -468,8 +468,9 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \]
   and the forgetful functor can be enhanced to a natural transformation
   \[
-    \Phi\colon\tdat\too\Fun (\Delta^1,{-}).
+    \Phi\colon\tdat\too\Fun (\Delta^1,{-})
   \]
+  between functors from $\CAlg (\largecats )$ to $\largecats$.
   \begin{rmk}
     One motivation for considering categories of trace data is the following natural question: is there a class of endomorphisms of \emph{non-dualizable} objects in symmetric monoidal $\infty$-categories for which it is possible to define a satisfactory notion of trace? For instance, if $H$ is an infinite-dimensional Hilbert space with an orthonormal basis $\lbrace e_i\rbrace_{i\in I}$ and $T$ is a bounded operator on $H$ satisfying
     \begin{equation}
@@ -497,7 +498,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     where $(X,e ,d )$ is a duality datum for $f$. However, the resulting morphism $\mathbf 1\to\mathbf 1$ will in general depend on the chosen trace datum. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished trace datum, such as our category of trace data $\tdat (\cC )$. This subtlety of extending the trace construction to trace-class morphisms was considered by Stolz and Teichner in~\cite{Stolz_Teichner2012} in order to give a trace-theoretic description of the partition functions of Riemannian quantum field theories. Their category of \emph{thickened morphisms} plays the role of $\tdat (\cC )$, albeit with a more restricted class of morphisms; more precisely, the category $\tdat (\cC )$ constructed above contains the opposite of the category of thickened morphisms as a wide subcategory.
   \end{rmk}
   \subsubsection{Trace data in the category of traceable endomorphisms}
-  In the approach to parametrized Lefschetz--Nielsen theory described in~\autoref{sec:nielsen-theory}, a key step involves producing trace data in certain categories of traceable endomorphisms. Here we will describe the relevant process in general, and in particular its naturality.  
+  In the approach to parametrized Lefschetz--Nielsen theory described in~\autoref{sec:nielsen-theory}, a key step involves producing trace data in certain categories of traceable endomorphisms. Here we will describe the relevant process in general in order to establish some naturality statements that will be important later.
   \begin{notation}
     Let 
     \[
@@ -515,11 +516,13 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \[
     \iota_1({-}^L)\colon\CAlg (\twolargecats )\too\CAlg (\largecats ).
   \]
-  The first goal of this subsubsection is to construct a certain functor
-  \[
-    \Fun (B\NN ,\Pair (\iota_1 (\cC^L)))\too\Pair (\Endtrl (\cC ))
-  \]
-  which is natural in symmetric monoidal $(\infty ,2)$-categories $\cC$. We will start by describing the construction informally. An object in the source category consists of objects $A$ and $X\in\cC$, left adjoint morphisms
+  
+  Let $\cC$ be a symmetric monoidal $(\infty ,2)$-category with the additional property that every object of $\cC$ is dualizable. We will refer to $(\infty ,2)$-categories with this property as \tdef{autonomous}. Our first goal is to construct for such $\cC$ a certain functor
+  \begin{equation}
+    \label{eq:lax-pairing-functor-signature}
+    \Fun (B\NN ,\Pair (\iota_1 (\cC^L)))\too\Pair (\Endtrl (\cC )),
+  \end{equation}
+  natural in $\cC$. Let us first give an informal description of this functor. An object in the source category consists of objects $A$ and $X\in\cC$, left adjoint morphisms
   \[
     e\colon A\otimes X\too\mathbf 1,\quad
     f\colon A\too A,\quad\text{and}\quad
@@ -543,7 +546,24 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \[
     e (f^R\otimes g)\simeq e (\id \otimes g)(f^R\otimes\id )\overset{\varphi}{\simeq} e (f\otimes\id )(f^R\otimes\id )\simeq e (ff^R\otimes\id)\Longrightarrow\id,
   \]
-  where the second equivalence is the invertible 2-cell~\eqref{eq:compatibility-2-cell-lax-pairing-construction} and the rightmost morphism is the counit of the $f\dashv f^R$ adjunction. Given 
+  where the second equivalence is the invertible 2-cell~\eqref{eq:compatibility-2-cell-lax-pairing-construction} and the rightmost morphism is the counit of the $f\dashv f^R$ adjunction.
+
+  We now turn to the formal construction of the functor indicated above. Recall that we have cocartesian fibrations
+  \[
+    \Pair (\iota_1\cC^L)\too (\iota_1\cC^L)^\op\quad\text{and}\quad
+    \Pair (\Endtrl (\cC ))\too\Endtrl (\cC )^\op
+  \]
+  classified by the category-valued functors
+  \[
+    A\mapsto\Pair_{\iota_1\cC^L}(A)\quad\text{and}
+    \quad
+    (A,f\colon A\to A)\mapsto\Pair_{\Endtrl (\cC )}(A,f).
+  \]
+  By the exponentiation property of cocartesian fibrations (see~\cite[Thm~5.2.1.1]{Lurie2026}), we also have that
+  \[
+    \Fun (B\NN ,\Pair (\iota_1\cC^L))\too \Fun (B\NN , (\iota_1\cC^L)^\op)
+  \]
+  is a cocartesian fibration, classified by the functor
   %%% Local Variables:
   %%% TeX-master: "main"
   %%% End:
