@@ -559,11 +559,14 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \quad
     (A,f\colon A\to A)\mapsto\Pair_{\Endtrl (\cC )}(A,f).
   \]
-  By the exponentiation property of cocartesian fibrations (see~\cite[Thm~5.2.1.1]{Lurie2026}), we also have that
+  By the exponential rule for cocartesian fibrations (see~\cite[Thm~5.2.1.1]{Lurie2026}), we also have that
   \[
     \Fun (B\NN ,\Pair (\iota_1\cC^L))\too \Fun (B\NN , (\iota_1\cC^L)^\op)
   \]
   is a cocartesian fibration, classified by the functor
+  \[
+    (A,f\colon A\too A)\mapsto\laxlim_{B\NN}(f^*\colon \Pair_{\iota_1\cC^L}(A)\too \Pair_{\iota_1\cC^L}(A)).
+  \]
   %%% Local Variables:
   %%% TeX-master: "main"
   %%% End:
