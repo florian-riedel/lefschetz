@@ -502,24 +502,38 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \label{eq:signature-of-twisted-hom-pairing-construction}
     \Fun (B\NN ,\pPrdual{\cV} )\too\Pair (\Endtrl (\pPrlf{\cV} )),
   \end{equation}
-  lax natural in $\cV$. We will start by describing the construction informally. Let $(\cC ,f\colon\cC\to\cC )$ be an object of $\Fun (B\NN ,\pPrdual{\cV} )$. The endomorphism $f$ induces an endomorphism \[f^*\colon\Homd_\cV (\cC ,\cV)\to\Homd_\cV (\cC ,\cV)\] on functional duals. Let $f_\sharp$ denote the internal right adjoint of $f^*$. Then we can define a pairing in $\Endtrl (\pPrlf{\cV} )$ by the lax commutative square
+  lax natural in $\cV$. We will start by describing the construction informally. Let $(\cC ,f\colon\cC\to\cC )$ be an object of $\Fun (B\NN ,\pPrdual{\cV} )$. The endomorphism $f$ induces an endomorphism \[f^*\colon\Homd_\cV (\cC ,\cV)\to\Homd_\cV (\cC ,\cV)\] on functional duals. Let $f_*$ denote the internal right adjoint of $f^*$. Then we can define a pairing in $\Endtrl (\pPrlf{\cV} )$ by the lax commutative square
   \begin{equation}
     \label{eq:lax-pairing-general}
     \begin{tikzcd}
-      \Homd_\cV (\cC ,\cV)\otimes_\cV\cC\arrow[d,"f_\sharp\otimes f"]\arrow[r,"\mathrm{ev}"] &\cV \arrow[d,equal]\\
+      \Homd_\cV (\cC ,\cV)\otimes_\cV\cC\arrow[d,"f_*\otimes f"]\arrow[r,"\mathrm{ev}"] &\cV \arrow[d,equal]\\
       \Homd_\cV (\cC,\cV)\otimes_\cV\cC\arrow[r,"\mathrm{ev}"]\arrow[ru,Rightarrow, shorten <=10pt,shorten >=10pt]
       & \cV,
     \end{tikzcd}
   \end{equation}
   where the 2-cell is composite
   \[
-    \mathrm{ev}(f_\sharp\otimes f)\simeq \mathrm{ev}(\id \otimes f)(f_\sharp\otimes\id )\simeq\mathrm{ev}(f^*\otimes\id )(f_\sharp\otimes\id )\simeq \mathrm{ev}(f^*f_\sharp\otimes\id)\too\id,
+    \mathrm{ev}(f_*\otimes f)\simeq \mathrm{ev}(\id \otimes f)(f_*\otimes\id )\simeq\mathrm{ev}(f^*\otimes\id )(f_*\otimes\id )\simeq \mathrm{ev}(f^*f_*\otimes\id)\too\id,
   \]
-  where the second equivalence is by definition of $f^*$ and the rightmost morphism is the counit of the $f_\sharp\dashv f^*$ adjunction. Given a morphism
+  where the second equivalence is by definition of $f^*$ and the rightmost morphism is the counit of the $f^*\dashv f_*$ adjunction. For a morphism
+  \begin{equation}
+    \label{eq:morphism-in-V-linear-endomorphisms}
+    \begin{tikzcd}
+      \cC\arrow[d,"f"]\arrow[r,"h^*"] & \cD\arrow[d,"g"] \\
+      \cC\arrow[r,"h^*"] & \cD
+    \end{tikzcd}
+  \end{equation}
+  in $\Fun (B\NN ,\pPrdual{\cV})$, the functor~\eqref{eq:lax-pairing-general} will output the morphism in $\Pair (\Endtrl (\pPrlf{\cV} ))$ encoded by~\eqref{eq:morphism-in-V-linear-endomorphisms} viewed as a morphism in $\Endtrl (\pPrlf{\cV})$ and the lax commutative square
   \[
-
+    \begin{tikzcd}
+      \Homd_\cV (\cD,\cV )\arrow[r,"h"]\arrow[d,"g_*"]
+      & \Homd_\cV (\cC ,\cV)\arrow[d,"f_*"]\\
+      \Homd_\cV (\cD,\cV )\arrow[r,"h"]\arrow[ru,Rightarrow, shorten <=10pt,shorten >=10pt]
+      & \Homd_\cV (\cC ,\cV),
+    \end{tikzcd}
   \]
-  
+  where the 2-cell is the Beck--Chevalley transformation.
+
   Let $\mdef{B\NN^{\mathrm{LAd}}}$ denote the $(\infty ,2)$-category formed by freely adding a left adjoint to the walking endomorphism; in the the notation of~\cite{Abellan2026},
   \[
     B\NN^{\mathrm{LAd}} = B\NN\llbracket B\NN\rrbracket,
