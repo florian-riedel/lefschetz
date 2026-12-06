@@ -564,54 +564,60 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \Fun (B\NN ,\Pair (\iota_1\cC^L))\too \Fun (B\NN , \iota_1\cC^L\times (\iota_1\cC^L)^\op)
   \]
   is a bifibration, classified by the functor
-  \begin{equation*}
-    (f\colon A\to A,g\colon X\to X) \mapsto E({f,g}),
-  \end{equation*}
-  where $E({f,g})$ is the equalizer
   \[
-    \begin{tikzcd}
-      E({f,g})\arrow[d]\arrow[r]\arrow[dr,phantom,"\lrcorner",very near start,xshift=-15pt,yshift=-5pt]
-      & \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)
-      \arrow[d,"{((f\otimes\id_X)^*,(\id_A\otimes g)^*)}"] \\
-      \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\arrow[r,"\Delta"]
-      & \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\times \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1).
-    \end{tikzcd}
+    (f\colon A\to A,g\colon X\to X)\mapsto E(f,g),
   \]
+  where
+  \[
+    E(f,g) = \operatorname{Eq}((f\otimes\id_X )^*,\, (\id_A\otimes g)^*\colon\Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\rightrightarrows \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)).
+  \]  
   Note also that since $\cC$ is autonomous, we can identify $\Fun (B\NN ,\iota_1\cC^L)$ with the subcategory of $\Endtrl (\cC )$ in which as objects we only allow endomorphisms that are left adjoints and as morphisms we only allow strictly commuting squares, or in other words those morphisms in $\Endtrl (\cC )$ in which the specified 2-cell is invertible. Taking a cue from~\eqref{eq:lax-pairing-general}, note that we can naturally identify
   \[
-    \Map_{\Endtrl (\cC )}(f^R\otimes g\colon A\otimes X\to A\otimes X,\,\id\colon\mathbf 1\to\mathbf 1)\simeq E'(f,g)^\simeq,
+    \Map_{\Endtrl (\cC )}(f^R\otimes g\colon A\otimes X\to A\otimes X,\,\id\colon\mathbf 1\to\mathbf 1) \simeq E'(f,g),
   \]
-  where $E'(f,g)$ is the lax equalizer computed by the pullback
-    \[
-    \begin{tikzcd}[column sep=large]
-      E'({f,g})\arrow[d]\arrow[r]\arrow[dr,phantom,"\lrcorner",very near start,xshift=-15pt,yshift=-5pt]
-      & \Mapcat_{\cC}(A\otimes X,\mathbf 1)
-      \arrow[d,"{((f\otimes g^R)^*,\id )}"] \\
-      \Fun (\Delta^1,\Mapcat_{\cC}(A\otimes X,\mathbf 1))\arrow[r,"{(\mathrm{ev}_0,\mathrm{ev}_1)}"]
-      & \Mapcat_{\cC}(A\otimes X,\mathbf 1)\times \Map_{\cC}(A\otimes X,\mathbf 1),
-    \end{tikzcd}
-  \]
-  where $\Mapcat_\cC (-,-)$ denotes the mapping $\infty$-category of $\cC$ and the pullback is computed in $\largecats$. Note also that precomposition with the projection $\Delta^1\to\pt$ lets us naturally identify
-  \[
-    \Delta\colon\Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\too \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\times \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)
-  \]
-  with
+  where
   \begin{align*}
-    &(\mathrm{ev}_0,\mathrm{ev}_1)\colon \\
-    &\,\,\, \Fun (\Delta^1,\Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\too \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\times \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1))
+    E'(f,g) = \operatorname{LEq}(\id ,(f^R\otimes g)^*\colon\Mapcat_{\cC}(A\otimes X,\mathbf 1)\rightrightarrows\Mapcat_{\cC}(A\otimes X,\mathbf 1)),
   \end{align*}
-  since $\Delta^1$ is contractible. We will define a map of spans
-  \[
-    \begin{tikzcd}[column sep=-40pt]
-      \Fun(\Delta^1,\Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)) \arrow[dd]\arrow[dr,"{(\mathrm{ev}_0,\mathrm{ev}_1)}"]
-      & & \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1) \arrow[dd,equal]\arrow[dl,swap,"{((f\otimes\id )^*,(\id\otimes g)^*)}"]\\
-      & \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\times \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1) \arrow[dd]\\
-      \Fun(\Delta^1,\Mapcat_{\cC}(A\otimes X,\mathbf 1)) \arrow[dr,"{(\mathrm{ev}_0,\mathrm{ev}_1)}"]
-      & & \Mapcat_{\cC}(A\otimes X,\mathbf 1) \arrow[dl,"{((f^R\otimes g)^*,\id )}",yshift=5pt]\\
-      & \Mapcat_{\cC}(A\otimes X,\mathbf 1)\times \Mapcat_{\cC}(A\otimes X,\mathbf 1)
+  in which $\Mapcat_\cC({-},{-})$ denotes the mapping $\infty$-category of $\cC$. Now observe that there is a natural diagram
+  \begin{equation}
+    \label{eq:straightened-lax-pairing-construction}
+    \begin{tikzcd}
+      E(f,g)\arrow[r]\arrow[d]
+      & \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)
+      \arrow[d,"{(\id\otimes g)^*}"]\arrow[r]
+      & \Mapcat_{\cC}(A\otimes X,\mathbf 1)\arrow[dd,"{(\id\otimes g)^*}"] \\
+      \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\arrow[r,"{(f\otimes\id )^*}"]\arrow[d]
+      & \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\arrow[dr]
+      & \\
+      \Mapcat_{\cC}(A\otimes X,\mathbf 1)\arrow[drr,bend right=10pt,swap, "\id", ""{name=mid}]
+      \arrow[from=mid,to=3-3,Rightarrow,shorten <=20pt,shorten >=20pt]
+      \arrow[rr,"{(f\otimes id)^*}"]
+      && \Mapcat_{\cC}(A\otimes X,\mathbf 1)\arrow[d,"{(f^R\otimes\id )^*}"]\\
+      && \Mapcat_{\cC}(A\otimes X,\mathbf 1),
     \end{tikzcd}
-  \]
-  natural in $\cC$, $f\colon A\to A$, and $g\colon X\to X$.
+  \end{equation}
+  where the top left square comes from the universal cone witnessing $E(f,g)$ as the equalizer and the 2-cell in the bottom triangle is the unit transformation. Naturality follows from the naturality of passing to mates, see~\cite[Prop~D.3.17]{MannHey2024} or~\cite[Thm~4.3.6]{Abellan_Gagna_Haugseng2025}. We thus get a natural transformation
+  \begin{equation}
+    \label{eq:straightened-lax-pairing}
+    \begin{tikzcd}[column sep=small]
+      (\iota_1\cC^L)^\op\times (\iota_1\cC^L)^\op
+      \arrow[rr,"{\Map_{\iota_1\cC^L}({-}\otimes {-},\mathbf 1)}",""{name=mid}]
+      \arrow[from=mid,to=2-2,Rightarrow,shorten <=7pt,shorten >=7pt]
+      \arrow[dr,bend right=10pt]
+      && \Spc .\\
+      & \Endtrl (\cC )^\op\times \Endtrl (\cC )^\op
+      \arrow[ru,bend right=10pt,swap,"{\Map_{\Endtrl (\cC)}({-}\otimes {-},\id\colon\mathbf 1\to\mathbf 1)}"]
+    \end{tikzcd}
+  \end{equation}
+  \begin{defn}
+    The \tdef{twisted pairing functor} is the functor
+    \[
+      \mdef{\operatorname{TwP}}\colon
+      \Fun (B\NN ,\Pair (\iota_1 (\cC^L)))\too\Pair (\Endtrl (\cC )),
+    \]
+    defined by unstraightening~\eqref{eq:straightened-lax-pairing}.
+  \end{defn}
   %%% Local Variables:
   %%% TeX-master: "main"
   %%% End:
