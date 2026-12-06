@@ -611,12 +611,42 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \end{tikzcd}
   \end{equation}
   \begin{defn}
-    The \tdef{twisted pairing functor} is the functor
+    Let $\cC$ be an autonomous symmetric monoidal $(\infty ,2)$-category. The \tdef{twisted pairing functor} is the functor
     \[
       \mdef{\operatorname{TwP}}\colon
       \Fun (B\NN ,\Pair (\iota_1 (\cC^L)))\too\Pair (\Endtrl (\cC )),
     \]
     natural in $\cC$, that is defined by unstraightening~\eqref{eq:straightened-lax-pairing}.
+  \end{defn}
+  Having achieved our first goal, we turn to the final goal of this section: the construction of a lax natural transformation
+  \begin{equation}
+    \label{eq:lax-natural-transformation-signature}
+    \mathrm{frgt}\too\Pair ({-})
+  \end{equation}
+  of functors
+  \[
+    \CAlg (\Prlst )\too\largecats.
+  \]
+  Informally, for $\cC\in\CAlg (\Prlst )$, we want
+  \[
+    \cC\too\Pair (\cC )
+  \]
+  to send an object $X\in\cC$ to the evaluation pairing
+  \[
+    \Hom_\cC (X,\mathbf 1)\too\mathbf 1\otimes X,
+  \]
+  where $\Hom_\cC({-},{-})$ is the internal mapping object in $\cC$. We should only expect this to be lax natural in $\cC$, since symmetric monoidal functors do not preserve internal mapping objects.
+
+  Note that the forgetful functor $\mathrm{frgt}$ is 2-corepresented by the free presentably symmetric monoidal $\infty$-category on one object, which concretely is equivalent to $\Fun ((\mathrm{Fin}^\times )^\op,\Sp )$ with the Day convolution symmetric monoidal structure, where $\mathrm{Fin}^\times$ is the groupoid of finite sets with the cartesian symmetric monoidal structure. We can therefore define
+  \begin{defn}
+    Let $\cC$ be a presentably symmetric monoidal $\infty$-category The \tdef{linear pairing functor} is the functor
+    \[
+      \mdef{\mathrm{LinP}}\colon\cC\too\Pair (\cC ),
+    \]
+    lax natural in $\cC$, determined by the evaluation pairing
+    \[
+      \Hom_{\Fun ((\mathrm{Fin}^\times )^\op,\Sp )}(\Sigma^\infty_+ y(\pt ),\Sigma^\infty_+ y(\varnothing ))\otimes \Sigma^\infty_+ y(\pt )\too\Sigma^\infty_+ y(\varnothing ).
+    \]
   \end{defn}
   %%% Local Variables:
   %%% TeX-master: "main"
