@@ -17,30 +17,31 @@ type of $f$, while the set of fixed points and their indices vary wildly
 The goal of this note is to prove the following far reaching generalization:
 
 \begin{thm}\label{thm: main}
-  Let $p\colon X \to \base$ be a proper shape submersion of locally compact Hausdorff spaces
-  and let $f\colon X \to X$ be a self map of $X$ over $\base$. Write $X^f\subseteq X$ for
-  the fixed points and $\cL^f X$ for the homotopy fixed
-  points\footnote{i.e.~the space of pairs $(x,\gamma)$ where $x\in X$
-  and $\gamma$ is a path from $x$ to $f(x)$.} of $f$. Moreover, let
-  \[\mdef{L(f)} \in H^0(\base; \SS)\]
-  denote trace of the morphism induced by $f$ on the relative spherical cohomology 
-$\Gamma_{\base}(X;\SS)$.
-  There exists a natural commutative diagram in the $\infty$-category
+  Let $p\colon X\to \base$ be fiber bundle of locally compact absolute neighborhood retracts (ANRs) with compact fibers, and let $f\colon X \to X$ be a self map of $X$ over $\base$. Write $X^f\subseteq X$ for
+  the fixed points and $\cL^f X$ for the fiberwise homotopy fixed
+  points of $f$ over $\base$.
+
+  There exists a commutative diagram in the $\infty$-category
   $\Shv(\base,\Sp)$ of the form:
-  \[
-\begin{tikzcd}
-  {\Gamma_{M}(X^f;\SS)^\vee} & {\SS_{\base}[\cL^f X]} \\
-	{\SS_{\base}} & {\SS_{\base}}
-	\arrow["{\ass_f}", from=1-1, to=1-2]
-	\arrow["\pi", from=1-2, to=2-2]
-	\arrow["{\lambda_f}", from=2-1, to=1-1]
-	\arrow["{\rho_f}"{description}, from=2-1, to=1-2]
-	\arrow["{L(f)}"', from=2-1, to=2-2]
-\end{tikzcd}
-\]
-where $\SS_{\base}[-]$ denotes the relative spherical homology and 
-$\tau$ is the transfer along the map $\cL^fX \to \base$ and $\ass_f$ is induced
-by the map taking any $x\in X^f$ to the pair $(x,\mathrm{const}_x).$
+  \begin{equation}
+    \label{eq:mainthm-diagram}
+    \begin{tikzcd}
+      {\Gamma_{M}(X^f;\SS)^\vee} & {\SS_{\base}[\cL^f X]} \\
+      {\SS_{\base}} & {\SS_{\base}}
+      \arrow["{\ass_f}", from=1-1, to=1-2]
+      \arrow["\pi", from=1-2, to=2-2]
+      \arrow["{\lambda_f}", from=2-1, to=1-1]
+      \arrow["{\rho_f}"{description}, from=2-1, to=1-2]
+      \arrow["{L(f)}"', from=2-1, to=2-2]
+    \end{tikzcd}
+  \end{equation}
+  where
+  \begin{itemize}
+  \item $\Gamma_{M}(X^f;\SS)^\vee$ is the relative sheaf cohomology of $X^f$ over $\base$, or in other words the pushforward of the constant sheaf $\SS_{X^f}$ to $\base$;
+  \item $L(f)\in\lbrack\SS_\base ,\SS_\base\rbrack\simeq\pi^0_{\rm{st}}(\base )$ is Dold's fixed point index~\cite{Dold1974};
+  \item $\SS_\base\lbrack\cL^fX\rbrack$ is the fiberwise suspension spectrum of $\cL^fX$ over $\base$; and
+  \item $\rho_f$ is the fiberwise Reidemeister trace of~\cite[Thm~10.5]{Klein_Williams2007}.
+  \end{itemize}
 \end{thm}
 
 \begin{rmk}

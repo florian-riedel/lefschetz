@@ -86,8 +86,9 @@ functoriality of the trace with all the structure present.
   The $(\infty,1)$-category $\Endtrl(\cC)$ inherits a natural
   symmetric monoidal structure, such that the assignment taking $(X,f) \in \Endtrl(\cC)$ to the
   trace $\tr{f}{\cC} \in \Omega \cC$ refines to a symmetric monoidal functor
-  \[ \Trc_{\cC}\colon \Endtrl(\cC) \too \Omega \cC.\]
-  Moreover, for any symmetric monoidal $(\infty,2)$-functor 
+  \[ \Trc_{\cC}\colon \Endtrl(\cC) \too \Omega \cC,\]
+  natural in $\cC$.
+  In particular, for any symmetric monoidal $(\infty,2)$-functor 
   $F\colon \cC \to \cD$, we have a commutative diagram:
   \[ \begin{tikzcd}
 	{\Endtrl(\cC)} & {\Endtrl(\cD)} \\
@@ -336,7 +337,7 @@ We define the category of trace data $\tdat (\cC )$ associated to a symmetric mo
 Let $\cC$ be a symmetric monoidal $\infty$-category.
 \begin{defn}
 A morphism $f\colon A\to B$ in $\cC$ is said to be \tdef{trace-class}
-if there is an object $X\in\cC$ and morphisms $e\colon A\otimes X\too\mathbf 1$ and $\delta\colon\mathbf 1\too X\otimes B$ such that $f$ is homotopic to the composition
+if there is an object $X\in\cC$ and morphisms $e\colon A\otimes X\too\mathbf 1$ and $d\colon\mathbf 1\too X\otimes B$ such that $f$ is homotopic to the composition
 \begin{equation}
   \label{eq:trace-class-morphism}
   A\simeq A\otimes\mathbf 1\xtoo{\id_A\otimes d} A\otimes X\otimes B\xtoo{e\otimes\id_B}\mathbf 1\otimes B\simeq B.
@@ -356,7 +357,7 @@ given by $A\mapsto\Map_\cC (A\otimes {-},\mathbf 1)$ and $B\mapsto\Map_\cC (\mat
   \quad\text{and}\quad
   \Copair_\cC({-})\colon\cC\too (\largecats )_{/\cC}.
 \end{equation}
-Informally, we can describe \[\Pair_\cC(A) = \int^{X\in\cC}\Map_\cC (A\otimes X,\mathbf 1)\] as the category of pairings $e\colon A\otimes X\to\mathbf 1$ in which a morphism from $e\colon A\otimes X\to\mathbf 1$ to  $e '\colon A\otimes X'\to\mathbf 1$ is a map $f\colon X\to X'$ together with a homotopy $e '(\id_A\otimes f) \simeq e$. Similarly, $\Copair_\cC(B )$ can be described as a category of copairings $d\colon\mathbf 1\to X\otimes B$.
+Informally, we can describe \[\Pair_\cC(A) = \int^{X\in\cC}\Map_\cC (A\otimes X,\mathbf 1)\] as the $\infty$-category of pairings $(X\in\cC ,e\colon A\otimes X\to\mathbf 1)$ in which a morphism from $(X,e)$ to  $(X',e')$ is a morphism $f\colon X\to X'$ in $\cC$ together with a homotopy $e '(\id_A\otimes f) \simeq e$. Similarly, the $\infty$-category $\Copair_\cC(B )$ has objects $(X\in\cC ,d\colon\mathbf 1\to X\otimes B)$, and a morphism from $(X,d)$ to $(X',d')$ is specified by a morphism $f\colon X\to X'$ and a homotopy $(f\otimes\id_B)d\simeq d'$.
 \begin{defn}\label{defn:trace-data}
   The \tdef{category of trace data} in $\cC$, denoted $\mdef{\tdat (\cC )}$, is the source category of the orthofibration
   \begin{equation}
@@ -385,21 +386,34 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
 
   We wish to construct a functor
   \[
-    \tdat (\cC )\too\Fun (d^1,\cC )
+    \tdat (\cC )\too\Fun (\Delta^1,\cC )
   \]
-  which sends a trace datum to its underlying trace-class map. First note that by construction the functor $P_\cC (A)\colon\cC^\op\to\Spc$ factors naturally as
+  which sends a trace datum to its underlying trace-class map. First note that
+  \begin{lem}
+    There are natural pullback diagrams
+    \[
+      \begin{tikzcd}
+        \Pair_\cC(A )\arrow[r]\arrow[d,"U"]
+        & \cC_{/\mathbf 1}\arrow[d,"s"]\\
+        \cC\arrow[r,"A\otimes {-}"]  & \cC
+      \end{tikzcd}
+      \qquad\text{and}\quad
+      \begin{tikzcd}
+        \Copair_\cC(A )\arrow[r]\arrow[d,"V"]
+        & \cC_{\mathbf 1/}\arrow[d,"t"]\\
+        \cC\arrow[r,"A\otimes {-}"]  & \cC,
+      \end{tikzcd}
+    \]
+    where $s\colon\cC_{/\mathbf 1}\to\cC$ and $t\colon\cC_{\mathbf 1/}\to\cC$ are the canonical slice fibrations
+  \end{lem}
+  \begin{proof}
+    To establish the first pullback square, observe that by construction the functor $P_\cC (A)\colon\cC^\op\to\Spc$ factors naturally as
   \[
     \cC^\op\xrightarrow{A\otimes {-}}\cC^\op\xrightarrow{\Map_\cC ({-},\mathbf 1)}\Spc.
   \]
-  By functoriality of unstraightening, we thus get a natural pullback diagram
-  \[
-    \begin{tikzcd}
-      \Pair_\cC(A )\arrow[r]\arrow[d,"U"]
-      & \cC_{/\mathbf 1}\arrow[d,"s"]\\
-      \cC\arrow[r,"A\otimes {-}"]  & \cC,
-    \end{tikzcd}
-  \]
-  where $s\colon\cC_{/\mathbf 1}\to\cC$ is the slice fibration or equivalently the unstraightening of $\Map_\cC ({-},\mathbf 1)$. Note that there is a tautological natural transformation $s\to \underline{\mathbf 1}$ in $\Fun (\cC_{/\mathbf 1},\cC )$, where we use underline to denote constant functors. We thus get a tautological pairing
+  The pullback square then comes from the functoriality of unstraightening and the fact that the right fibration $s\colon\cC_{/\mathbf 1}\to\cC$ is the unstraightening of $\Map_\cC ({-},\mathbf 1)$. The construction of the second pullback square is analogous.
+  \end{proof}
+  Note that there is a tautological natural transformation $s\to \underline{\mathbf 1}$ in $\Fun (\cC_{/\mathbf 1},\cC )$, where we use underline to denote constant functors. We thus get a tautological pairing
   \begin{equation}
     \label{eq:tautological-pairing}
     \underline A\otimes U\xtoo{\varepsilon}\underline{\mathbf 1}
@@ -416,7 +430,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \cC^\op\times\cC\xrightarrow{\Pair_\cC({-})\times\Copair_\cC({-})}
     (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats.
   \]
-  In particular, for $A$ and $B\in\cC$ we have a natural pullback square
+  In particular, for $A$ and $B\in\cC$ we have by construction a natural pullback square
   \[
     \begin{tikzcd}
       T_\cC (A,B)\arrow[r]\arrow[d]\arrow[rd,"W"]
@@ -430,7 +444,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \underline A\simeq\underline A\otimes\underline{\mathbf 1}\xrightarrow{\id_A\otimes \delta}
     \underline A\otimes W\otimes\underline B\xrightarrow{\varepsilon\otimes\id_B}\underline{\mathbf 1}\otimes\underline B\simeq\underline B
   \]
-  in $\Fun (T_\cC (A,B),\cC)$
+  in $\Fun (T_\cC (A,B),\cC)$.
   That is, we have constructed a natural transformation
   \[
     T_{\cC}(A,B )\too\Map_\cC (A,B).
@@ -611,7 +625,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \end{tikzcd}
   \end{equation}
   \begin{defn}
-    Let $\cC$ be an autonomous symmetric monoidal $(\infty ,2)$-category. The \tdef{twisted pairing functor} is the functor
+    Let $\cC$ be an autonomous symmetric monoidal $(\infty ,2)$-category. The \tdef{swap functor} is the functor
     \[
       \mdef{\operatorname{TwP}}\colon
       \Fun (B\NN ,\Pair (\iota_1 (\cC^L)))\too\Pair (\Endtrl (\cC )),
