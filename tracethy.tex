@@ -529,7 +529,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \begin{prop}
     There is a natural identification of $\Copair (\cC )\too\cC^\op\times\cC$ with $\Pair (\cC^\op )\too\cC^\op\times (\cC^\op)^\op$.
   \end{prop}
-  Finally, by unwiding the construction of $\tdat (\cC)$ we find
+  Finally, by unwinding the construction of $\tdat (\cC)$ we find
   \begin{prop}
     There is a natural equivalence
     \[
@@ -538,7 +538,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \]
   \end{prop}
   \subsubsection{The swap functor}
-  Our goal here is to construct a certain functor that swaps the order of $\Fun (B\NN ,{-})$ and $\tdat ({-})$ in the $\infty$-category $\Fun (B\NN ,\tdat (\pPrdual{\base}))$ by paying the following toll:
+  Our goal here is to construct a functor that swaps the order of $\Fun (B\NN ,{-})$ and $\tdat ({-})$ in the $\infty$-category $\Fun (B\NN ,\tdat (\pPrdual{\base}))$ by paying the following toll:
   \begin{itemize}
   \item Replace the $\infty$-category $\pPrdual\base$ with the larger $(\infty ,2)$-category $\pPrlf\base$; and
   \item Replace $\Fun (B\NN ,{-})$ with $\Fun_\otimes^{\mathrm{oplax}} (\mathrm{Fr}_\dual (B\NN ) ,{-})$.
@@ -574,12 +574,12 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \[
     ({-})_\dual^{\rm L}\colon\CAlg (\twolargecats )\too\largecats
   \]
-  for the composite $\iota_1({-})^{\rm L}\circ ({-})_\dual$. Note that $(\pPrlf\base )_\dual^{\rm L} = \pPrdual\base$.
-  
-  
+  for the composite $\iota_1({-})^{\rm L}\circ ({-})_\dual$.
+
+  Note that $(\pPrlf\base )_\dual^{\rm L} = \pPrdual\base$. It will therefore suffice to construct a functor  
   \begin{equation}
     \label{eq:lax-pairing-functor-signature}
-    \Fun (B\NN ,\Pair (\iota_1 (\cC^{\rm L})))\too\Pair (\Endtrl (\cC )),
+    \Fun (B\NN ,\Pair (\cC_\dual^{\rm L}))\too\Pair (\Endtrl (\cC )),
   \end{equation}
   natural in $\cC$. Let us first give an informal description of this functor. An object in the source category consists of objects $A$ and $X\in\cC$, left adjoint morphisms
   \[
@@ -609,18 +609,18 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
 
   We now give a more detailed construction of the functor indicated above. Recall that we have bifibrations
   \[
-    \Pair (\iota_1\cC^{\rm L})\too \iota_1\cC^{\rm L}\times (\iota_1\cC^{\rm L})^{\op} \quad\text{and}\quad
+    \Pair (\cC_\dual^{\rm L})\too \cC_\dual^{\rm L}\times (\cC_\dual^{\rm L})^{\op} \quad\text{and}\quad
     \Pair (\Endtrl (\cC ))\too \Endtrl (\cC) \times\Endtrl (\cC )^\op
   \]
   classified by the anima-valued functors
   \[
-    \Map_{\iota_1\cC^{\rm L}}({-}\otimes {-},\mathbf 1)
+    \Map_{\cC_\dual^{\rm L}}({-}\otimes {-},\mathbf 1)
     \quad\text{and}\quad
     \Map_{\Endtrl (\cC)}({-}\otimes {-},\id\colon\mathbf 1\to\mathbf 1).
   \]
   By the exponential rule for left and right fibrations (see~\cite[Thm~4.2.5.1]{Lurie2026}), we also have that
   \[
-    \Fun (B\NN ,\Pair (\iota_1\cC^{\rm L}))\too \Fun (B\NN , \iota_1\cC^{\rm L}\times (\iota_1\cC^{\rm L})^\op)
+    \Fun (B\NN ,\Pair (\cC_\dual^{\rm L}))\too \Fun (B\NN , \cC_\dual^{\rm L}\times (\cC_\dual^{\rm L})^\op)
   \]
   is a bifibration, classified by the functor
   \[
@@ -628,9 +628,9 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \]
   where
   \[
-    E(f,g) = \operatorname{Eq}((f\otimes\id_X )^*,\, (\id_A\otimes g)^*\colon\Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)\rightrightarrows \Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)).
+    E(f,g) = \operatorname{Eq}((f\otimes\id_X )^*,\, (\id_A\otimes g)^*\colon\Map_{\cC_\dual^{\rm L}}(A\otimes X,\mathbf 1)\rightrightarrows \Map_{\cC_\dual^{\rm L}}(A\otimes X,\mathbf 1)).
   \]  
-  Note also that since $\cC$ is autonomous, we can identify $\Fun (B\NN ,\iota_1\cC^{\rm L})$ with the subcategory of $\Endtrl (\cC )$ in which as objects we only allow endomorphisms that are left adjoints and as morphisms we only allow strictly commuting squares, or in other words those morphisms in $\Endtrl (\cC )$ in which the specified 2-cell is invertible. Taking a cue from~\eqref{eq:lax-pairing-general}, note that we can naturally identify
+  Note that we can identify $\Fun (B\NN ,\cC_\dual^{\rm L})$ with the subcategory of $\Endtrl (\cC )$ in which as objects we only allow endomorphisms that are left adjoints and as morphisms we only allow strictly commuting squares, or in other words those morphisms in $\Endtrl (\cC )$ in which the specified 2-cell is invertible. Taking a cue from~\eqref{eq:lax-pairing-general}, observe that we can naturally identify
   \[
     \Map_{\Endtrl (\cC )}(f^R\otimes g\colon A\otimes X\to A\otimes X,\,\id\colon\mathbf 1\to\mathbf 1) \simeq E'(f,g),
   \]
@@ -643,11 +643,11 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \label{eq:straightened-lax-pairing-construction}
     \begin{tikzcd}
       E(f,g)\arrow[r]\arrow[d]
-      & \Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)
+      & \Map_{\cC_\dual^{\rm L}}(A\otimes X,\mathbf 1)
       \arrow[d,"{(\id\otimes g)^*}"]\arrow[r]
       & \Mapcat_{\cC}(A\otimes X,\mathbf 1)\arrow[dd,"{(\id\otimes g)^*}"] \\
-      \Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)\arrow[r,"{(f\otimes\id )^*}"]\arrow[d]
-      & \Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)\arrow[dr]
+      \Map_{\cC_\dual^{\rm L}}(A\otimes X,\mathbf 1)\arrow[r,"{(f\otimes\id )^*}"]\arrow[d]
+      & \Map_{\cC_\dual^{\rm L}}(A\otimes X,\mathbf 1)\arrow[dr]
       & \\
       \Mapcat_{\cC}(A\otimes X,\mathbf 1)\arrow[drr,bend right=10pt,swap, "\id", ""{name=mid}]
       \arrow[from=mid,to=3-3,Rightarrow,shorten <=20pt,shorten >=20pt]
@@ -660,8 +660,8 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \begin{equation}
     \label{eq:straightened-lax-pairing}
     \begin{tikzcd}[column sep=small]
-      (\iota_1\cC^{\rm L})^\op\times (\iota_1\cC^{\rm L})^\op
-      \arrow[rr,"{\Map_{\iota_1\cC^{\rm L}}({-}\otimes {-},\mathbf 1)}",""{name=mid}]
+      (\cC_\dual^{\rm L})^\op\times (\cC_\dual^{\rm L})^\op
+      \arrow[rr,"{\Map_{\cC_\dual^{\rm L}}({-}\otimes {-},\mathbf 1)}",""{name=mid}]
       \arrow[from=mid,to=2-2,Rightarrow,shorten <=7pt,shorten >=7pt]
       \arrow[dr,bend right=10pt]
       && \Spc .\\
@@ -670,13 +670,14 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \end{tikzcd}
   \end{equation}
   \begin{defn}
-    Let $\cC$ be an autonomous symmetric monoidal $(\infty ,2)$-category. The \tdef{swap functor} is the functor
+    Let $\cC$ be a symmetric monoidal $(\infty ,2)$-category. The \tdef{swap functor} is the functor
     \[
-      \mdef{\operatorname{TwP}}\colon
-      \Fun (B\NN ,\Pair (\iota_1 (\cC^{\rm L})))\too\Pair (\Endtrl (\cC )),
+      \mdef{\operatorname{Swap}}\colon
+      \Fun (B\NN ,\Pair (\cC_\dual^{\rm L}))\too\Pair (\Endtrl (\cC )),
     \]
     natural in $\cC$, that is defined by unstraightening~\eqref{eq:straightened-lax-pairing}.
   \end{defn}
+  \subsubsection{Linear dual functor}
   Having achieved our first goal, we turn to the final goal of this section: the construction of a lax natural transformation
   \begin{equation}
     \label{eq:lax-natural-transformation-signature}
