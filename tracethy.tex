@@ -12,17 +12,17 @@ $f,g\colon \1_{\cC} \to \1_{\cC}$ is simply given by the map $f\otimes g\colon \
   An object $X\in \cC$ is said to be \tdef{dualizable}
   if the functor $X\otimes - \colon \cC \to \cC$ admits an adjoint of the form
   $Y\otimes - \colon \cC \to \cC$. In this case, we write $Y= X^{\vee}$ and refer to $X^{\vee}$ as
-  the \tdef{dual} of $X$. We denote by $\mdef{\cC^{\dual}}\subseteq \cC$ the full subcategory
+  the \tdef{dual} of $X$. We denote by $\mdef{\cC_{\dual}}\subseteq \cC$ the full subcategory
   spanned by the dualizable objects.
 \end{defn}
 
 \begin{rmk}
-  For any $X\in \cC^{\dual}$ we have a canonical equivalence $(X^{\vee})^{\vee}\simeq X$ and
+  For any $X\in \cC_{\dual}$ we have a canonical equivalence $(X^{\vee})^{\vee}\simeq X$ and
   the assignment $X \mapsto X^{\vee}$ refines to an equivalence of categories
-  $\cC^{\dual, \op}\rar{\sim} \cC^{\dual}$.
+  $\cC^{\dual, \op}\rar{\sim} \cC_{\dual}$.
 \end{rmk}
 
-By definition any object $X\in \cC^{\dual}$ comes equipped with evaluation and
+By definition any object $X\in \cC_{\dual}$ comes equipped with evaluation and
 co-evaluation maps
 \[ \coev_{X}\colon \1_{\cC} \too X\otimes X^{\vee}\]
 \[ \ev_{X}\colon X^{\vee} \otimes X \too \1_{\cC}\]
@@ -31,7 +31,7 @@ giving a natural equivalence
 \[ \tau \colon X\otimes X^{\vee} \simeq X^{\vee} \otimes X \,.\]
 
 \begin{defn}
-  For any map $f\colon X\to X \in \cC^{\dual}$, the \tdef{trace} of $f$ is defined 
+  For any map $f\colon X\to X \in \cC_{\dual}$, the \tdef{trace} of $f$ is defined 
   to be the composite
   \[\mdef{\tr{f}{\cC}} \colon  \1_{\cC}  \xrightarrow{\coev_X}  X \otimes X^{\vee}
     \rar{f \otimes \id} X \otimes X^{\vee} \rar{\tau} X^{\vee} \otimes X 
@@ -41,7 +41,7 @@ giving a natural equivalence
 % \begin{lem}\label{lem: sym mon preserve trace}
 %     Let $F\colon \cC\to \cD$ be a symmetric monoidal $(\infty,2)$-functor
 %     and let $f\colon Y\otimes X \to X\otimes Z$ be a generalized
-%     endomorphism of some dualizable object $X\in \cC^{\dual}$.  
+%     endomorphism of some dualizable object $X\in \cC_{\dual}$.  
 %     We have a natural equivalence 
 %     \[ F(\tr{f}{\cC})\simeq \tr{F(f)}{\cD}\,, \]
 %     in the $(\infty,1)$ category of maps $F(Y)\to F(Z)$. 
@@ -52,14 +52,14 @@ For this purpose, recall the following construction of
 Hoyois--Scherotzke--Sibilla~\cite{Hoyois_Scherotzke_Sibilla2017}.
 
 \begin{cons}
-The assignment $\cC\mapsto \cC^{\dual}$ refines to a functor
-\[ (-)^{\dual}\colon \Cat^{\otimes}_{(\infty,2)} \too \Cat_{(\infty,2)}\]
+The assignment $\cC\mapsto \cC_{\dual}$ refines to a functor
+\[ (-)_{\dual}\colon \CAlg (\Cat_{(\infty,2)}) \too \Cat_{(\infty,2)}\]
 which preserves filtered colimits and all limits by~\cite[Proposition 4.6.1.11]{Lurie2017}
 and thus admits a left adjoint denoted by
-\[ \rm{Fr}^{\dual}\colon \Cat_{(\infty,2)} \too \Cat^{\otimes}_{(\infty,2)}.\]
+\[ \rm{Fr}_{\dual}\colon \Cat_{(\infty,2)} \too \CAlg(\Cat^{\otimes}_{(\infty,2)}).\]
 The $(\infty,1)$-category of \tdef{traceable endomorphisms} is defined as the
 maximal sub-$(\infty,1)$-category \mdef{$\Endtrl(\cC)$} of the $(\infty,2)$-category 
-$\Fun^{\rm{oplax}}_{\otimes}(\rm{Fr}^{\dual}(\mathrm{B}\NN), \cC)$
+$\Fun^{\rm{oplax}}_{\otimes}(\rm{Fr}_{\dual}(\mathrm{B}\NN), \cC)$
 of symmetric monoidal oplax functors from the ``dualizably free'' $(\infty,2)$-category
 on the walking category on one endomorphism.
 \end{cons}
@@ -141,11 +141,11 @@ is a key input for deducing the fixed point theorems in \autoref{sec: fixed poin
 % %   $\Trc(\1_{\cC},\id)= \dim{\1_{\cC}}{\cC} = \1_{\Omega \cC} \in \Omega\cC$.\todo{Insert reference to Hoyois et al or short argument.}
 % % \end{rmk}
 
-% The $(-)^{\vee}\colon (\cC^{\dual})^{\op}\to \cC^{\dual}$ induces a functor on
-% $\Endtrl(\cC^{\dual})$ in the obvious way. Note that in general $\Endtrl(\cC)^{\dual}\neq \Endtrl(\cC^{\dual})$.
+% The $(-)^{\vee}\colon (\cC_{\dual})^{\op}\to \cC_{\dual}$ induces a functor on
+% $\Endtrl(\cC_{\dual})$ in the obvious way. Note that in general $\Endtrl(\cC)_{\dual}\neq \Endtrl(\cC_{\dual})$.
 
 % \begin{lem}
-%   Let $F\colon \cC\to \cD$ be a unital lax symmetric monoidal functor of symmetric monoidal $\infty$-categories. Let $X\in \cC$ be an object such that $F(X)\in \cD^{\dual}$.
+%   Let $F\colon \cC\to \cD$ be a unital lax symmetric monoidal functor of symmetric monoidal $\infty$-categories. Let $X\in \cC$ be an object such that $F(X)\in \cD_{\dual}$.
 %   Given any $\phi \colon X^{\vee}\to Y \in \cC$ the induced map $F(\phi)\colon F(X^{\vee}) \to F(Y)$
 %   factors naturally through the comparison map
 %   \[\delta\colon F(X^{\vee})\to F(X)^{\vee}\]
@@ -333,7 +333,7 @@ In the case of (a), the adjunction between $\pt\leftarrow X\xrightarrow\id X$ an
 \end{proof}
 \subsection{Categories of trace data}
 We define the category of trace data $\tdat (\cC )$ associated to a symmetric monoidal $\infty$-category $\cC$, which is to morphisms in $\cC$ as the category of duality data (see~\cite[Not~4.6.1.8]{Lurie2017}) is to objects. (Unlike the category of duality data, however, the projection $\tdat (\cC )\to\Fun (\Delta^1,\cC )$ does not have contractible fibers.) Of particular interest to us is the category $\tdat (\Endtrl (\cC ))$ of trace data in the category of traceable endomorphisms associated to an $(\infty ,2)$-category $\cC$, which plays a central role in our treatment of Lefschetz--Nielsen theory in~\autoref{sec:nielsen-theory}. 
-\subsubsection{Basic constructions}\label{subsubsec:basic-constructions}
+\subsubsection{Trace data and the forgetful functor to morphisms}\label{subsubsec:basic-constructions}
 Let $\cC$ be a symmetric monoidal $\infty$-category.
 \begin{defn}
 A morphism $f\colon A\to B$ in $\cC$ is said to be \tdef{trace-class}
@@ -357,7 +357,11 @@ given by $A\mapsto\Map_\cC (A\otimes {-},\mathbf 1)$ and $B\mapsto\Map_\cC (\mat
   \quad\text{and}\quad
   \Copair_\cC({-})\colon\cC\too (\largecats )_{/\cC}.
 \end{equation}
-Informally, we can describe \[\Pair_\cC(A) = \int^{X\in\cC}\Map_\cC (A\otimes X,\mathbf 1)\] as the $\infty$-category of pairings $(X\in\cC ,e\colon A\otimes X\to\mathbf 1)$ in which a morphism from $(X,e)$ to  $(X',e')$ is a morphism $f\colon X\to X'$ in $\cC$ together with a homotopy $e '(\id_A\otimes f) \simeq e$. Similarly, the $\infty$-category $\Copair_\cC(B )$ has objects $(X\in\cC ,d\colon\mathbf 1\to X\otimes B)$, and a morphism from $(X,d)$ to $(X',d')$ is specified by a morphism $f\colon X\to X'$ and a homotopy $(f\otimes\id_B)d\simeq d'$.
+Informally, we can describe \[\Pair_\cC(A) = \int^{X\in\cC}\Map_\cC (A\otimes X,\mathbf 1)\] as the $\infty$-category of pairings $(X\in\cC ,e\colon A\otimes X\to\mathbf 1)$ in which a morphism from $(X,e)$ to  $(X',e')$ is a morphism $f\colon X\to X'$ in $\cC$ together with a homotopy $e '(\id_A\otimes f) \simeq e$. Similarly, the $\infty$-category
+\[
+  \Copair_\cC(B ) = \int_{X\in\cC}\Map_\cC (\mathbf 1,X\otimes B)
+\]
+has objects $(X\in\cC ,d\colon\mathbf 1\to X\otimes B)$, and a morphism from $(X,d)$ to $(X',d')$ is specified by a morphism $f\colon X\to X'$ and a homotopy $(f\otimes\id_B)d\simeq d'$.
 \begin{defn}\label{defn:trace-data}
   The \tdef{category of trace data} in $\cC$, denoted $\mdef{\tdat (\cC )}$, is the source category of the orthofibration
   \begin{equation}
@@ -374,7 +378,7 @@ Informally, we can describe \[\Pair_\cC(A) = \int^{X\in\cC}\Map_\cC (A\otimes X,
   \end{equation}
   see~\cite[Cor~2.3.12]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023}.
 \end{defn}
-An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ together with a pairing $e \colon A\otimes X\to\mathbf 1$ and a copairing $d\colon \mathbf 1\to X\otimes B$. Equivalently, this is a trace datum for the morphism determined by the formula~\eqref{eq:trace-class-morphism}. A morphism from $(A,X,B,e ,d)$ to $(A',X',B',e ' ,d ')$ is specified by a triple of morphisms
+An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ together with a pairing $e \colon A\otimes X\to\mathbf 1$ and a copairing $d\colon \mathbf 1\to X\otimes B$. Equivalently, this is a trace datum for the trace-class morphism $A\to B$ determined by the formula~\eqref{eq:trace-class-morphism}. A morphism from $(A,X,B,e ,d)$ to $(A',X',B',e ' ,d ')$ is specified by a triple of morphisms
   \[
     f\colon A\too A',\quad g\colon X'\too X,\quad\text{and}\quad h\colon B\too B'
   \]
@@ -388,7 +392,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \[
     \tdat (\cC )\too\Fun (\Delta^1,\cC )
   \]
-  which sends a trace datum to its underlying trace-class map. First note that
+  which sends a trace datum to its underlying trace-class map, or in other words we wish to make the construction of the morphism~\eqref{eq:trace-class-morphism} into a functor out of $\tdat (\cC )$. First note that
   \begin{lem}
     There are natural pullback diagrams
     \[
@@ -423,22 +427,23 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \label{eq:tautological-copairing}
     \underline{\mathbf 1}\xtoo{\delta}V\otimes\underline B
   \end{equation}
-  in $\Fun (\Copair_\cC(B ),\cC )$, where $V\colon\Copair_\cC(B )\to\cC$ is the functor given informally by sending an object $(X,d\colon\mathbf 1\to X\otimes B)$ to $X$.
+  in $\Fun (\Copair_\cC(B ),\cC )$.
 
   Let $T_\cC$ denote the functor
   \[
     \cC^\op\times\cC\xrightarrow{\Pair_\cC({-})\times\Copair_\cC({-})}
     (\largecats )_{/\cC}\times (\largecats )_{/\cC}\xrightarrow{{-}\times_\cC {-}}\largecats.
   \]
-  In particular, for $A$ and $B\in\cC$ we have by construction a natural pullback square
+  In particular, for $A$ and $B\in\cC$ we have a natural pullback square
   \[
     \begin{tikzcd}
       T_\cC (A,B)\arrow[r]\arrow[d]\arrow[rd,"W"]
       & \Copair_\cC(B)\arrow[d,"V"]\\
       \Pair_\cC(A )\arrow[r,swap,"U"]
-      & \cC.
+      & \cC
     \end{tikzcd}
   \]
+  by construction.
   Combining the tautological pairing~\eqref{eq:tautological-pairing} and copairing~\eqref{eq:tautological-copairing}, we thus get a morphism
   \[
     \underline A\simeq\underline A\otimes\underline{\mathbf 1}\xrightarrow{\id_A\otimes \delta}
@@ -455,64 +460,95 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     T_{\cC}(A,B )^\op\too\Map_\cC (A,B)^\op\xrightarrow{\,\,\sim\,\,}\Map_\cC (A,B),
   \end{equation}
   where the second map is the canonical equivalence given by inverting all arrows. Since the unstraightening of the left-hand side is (by definition) the orthofibration~\eqref{eq:tdat-orthofibration} and the unstraightening of the right-hand side is the source/target orthofibration $\Fun (\Delta^1,\cC )\to\cC\times\cC$ according to~\cite[Thm~7.21]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023b}, we can define
-  \begin{defn}
+  \begin{defn}\label{defn:forgetful-functor}
     The \tdef{forgetful functor} \[\mdef{\Phi}\colon\tdat (\cC )\too\Fun (\Delta^1,\cC )\] is the unstraightening of~\eqref{eq:straightened-forget-trace-data-map}.
   \end{defn}
-  \begin{rmk}
-    The functor $\Pair_\cC ({-})\colon\cC^\op\to (\largecats )_{/\cC }\to\largecats$ together with its natural transformation to the constant functor with value $\cC$ can be unstraightened to a bifibration
-    \[
-      \mdef{\Pair (\cC )} = \int_{A\in\cC}\Pair_\cC (A)\too\cC\times\cC^\op.
-    \]
-    (Equivalently, this is the bifibration defined by unstraightening the functor $\Map_\cC ({-}\otimes {-},\mathbf 1)\colon\cC^\op\times\cC^\op\too\Spc$.) An object of $\Pair (\cC )$ consists of objects $A$ and $X$ together with a pairing $e \colon A\otimes X\to\mathbf 1$, and a morphism from $(A,X,e )$ to $(A',X',e ' )$ consists of morphisms $f\colon A\to A'$ and $g\colon X'\to X$ together with a homotopy
-    \[
-      e (id_A\otimes g)\simeq e '(f\otimes\id_{X'}).
-    \]
-    Similarly, we can unstraighten the functor $\Copair_\cC ({-})$ to a bifibration
-    \[
-      \mdef{\Copair (\cC )} = \int^{B\in\cC}\Copair_\cC (B)\too\cC^\op\times\cC.
-    \]
-    Unwinding the construction of $\tdat (\cC)$, we see that
-    \[
-      \tdat (\cC )\simeq\Pair (\cC ) \times_{\cC^\op}\Copair (\cC ).
-    \]
-  \end{rmk}
-  Note that the data that go into constructing $\tdat (\cC )$, $\Pair (\cC)$, $\Copair (\cC )$, and $\Phi$ are also natural in $\cC$, whence we get functors
+    Note that the data that go into constructing $\tdat (\cC )$ and $\Phi$ are also natural in $\cC$, whence we get can produce a functor
   \[
-    \tdat ,\Pair ,\text{ and }\Copair\colon \CAlg (\largecats )\too\largecats
+    \tdat\colon \CAlg (\largecats )\too\largecats
   \]
-  and the forgetful functor can be enhanced to a natural transformation
+  and a natural transformation
   \[
     \Phi\colon\tdat\too\Fun (\Delta^1,{-})
   \]
-  between functors from $\CAlg (\largecats )$ to $\largecats$.
-  \begin{rmk}
+  between functors from $\CAlg (\largecats )$ to $\largecats$ given objectwise by~\autoref{defn:forgetful-functor}.
+    \begin{rmk}
     One motivation for considering categories of trace data is the following natural question: is there a class of endomorphisms of \emph{non-dualizable} objects in symmetric monoidal $\infty$-categories for which it is possible to define a satisfactory notion of trace? For instance, if $H$ is an infinite-dimensional Hilbert space with an orthonormal basis $\lbrace e_i\rbrace_{i\in I}$ and $T$ is a bounded operator on $H$ satisfying
     \begin{equation}
       \label{eq:trace-class-operator}
       \sum_{i\in I} |\langle Te_i,e_i\rangle | < \infty,
     \end{equation}
-    then the quantity
+    then the complex number
     \begin{equation}
       \label{eq:hilbert-trace}
       \tr{T}{} = \sum_{i\in I}\langle Te_i,e_i\rangle
     \end{equation}
-    has all the properties expected of a trace, and in particular it does not depend on the choice of $\lbrace e_i\rbrace_{i\in I}$. We can restyle this in a more categorical fashion as follows. If we let $H'$ denote the functional dual of $H$, then~\eqref{eq:trace-class-operator} implies that $u = \sum_{i\in I} \langle Te_i,-\rangle\otimes e_i$ defines an element of the projective tensor product $H'\widehat\otimes_\pi H$. We can then rewrite $T$ as the composition
+    has all the properties expected of a trace, and in particular it does not depend on the choice of $\lbrace e_i\rbrace_{i\in I}$.
+
+    We can restyle the construction of the trace~\eqref{eq:hilbert-trace} in the following categorical fashion. Let $H'$ denote the functional dual of $H$. The assumption~\eqref{eq:trace-class-operator} implies that \[u = \sum_{i\in I} \langle Te_i,-\rangle\otimes e_i\] defines an element of the projective tensor product $H'\widehat\otimes_\pi H$. We can then rewrite $T$ as the composition
     \[
       H\simeq H\widehat{\otimes}_\pi\CC\xrightarrow{id_H\widehat{\otimes}_\pi u}
       H\widehat{\otimes}_\pi H' \widehat{\otimes}_\pi H\simeq H'\widehat{\otimes}_\pi H \widehat{\otimes}_\pi H\xrightarrow{\mathrm{ev}\widehat{\otimes}_\pi\id_H} \CC\widehat{\otimes}_\pi H\simeq H,
     \]
-    witnessing that $T$ is trace-class e.g.~in the symmetric monoidal category of complete, locally convex Hausdorff topological vector spaces equipped with the projective tensor product. (In fact, one can show that $T$ is trace-class if and only if~\eqref{eq:trace-class-operator} holds.) Furthermore, the trace~\eqref{eq:hilbert-trace} is equal to
+    witnessing that $T$ is trace-class e.g.~in the symmetric monoidal category of Fr\'echet spaces equipped with the projective tensor product. (In fact, one can show that $T$ is trace-class if and only if~\eqref{eq:trace-class-operator} holds.) Furthermore, the trace~\eqref{eq:hilbert-trace} is equal to
     \[
       \CC\xtoo{u}H'\widehat{\otimes}_\pi H\xtoo{\mathrm{ev}}\CC.
     \]
-    Abstracting from this example, for a trace-class endomorphism $f\colon A\to A$ in a symmetric monoidal $\infty$-category $\cC$, it is tempting then to define the trace of $f$ to be the composite
+
+    Abstracting from the example of Hilbert spaces, for a trace-class endomorphism $f\colon A\to A$ in a symmetric monoidal $\infty$-category $\cC$, one wishes to define the trace of $f$ to be the composite
     \[
       \mathbf 1\xtoo{d} X\otimes A\simeq A\otimes X\xtoo{e}\mathbf 1,
     \]
-    where $(X,e ,d )$ is a duality datum for $f$. However, the resulting morphism $\mathbf 1\to\mathbf 1$ will in general depend on the chosen trace datum. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished trace datum, such as our category of trace data $\tdat (\cC )$. This subtlety of extending the trace construction to trace-class morphisms was considered by Stolz and Teichner in~\cite{Stolz_Teichner2012} in order to give a trace-theoretic description of the partition functions of Riemannian quantum field theories. Their category of \emph{thickened morphisms} plays the role of $\tdat (\cC )$, albeit with a more restricted class of morphisms; more precisely, the category $\tdat (\cC )$ constructed above contains the opposite of the category of thickened morphisms as a wide subcategory.
+    where $(X,e ,d )$ is a duality datum for $f$. However, the resulting morphism $\mathbf 1\to\mathbf 1$ will in general depend on the chosen trace datum. One is therefore led to consider instead a category whose objects are trace-class morphisms in $\cC$ equipped with a distinguished trace datum, such as our category of trace data $\tdat (\cC )$.
+
+    The problem of extending the trace construction to trace-class morphisms was treated by Stolz and Teichner in~\cite{Stolz_Teichner2012} in order to give a trace-theoretic description of the partition functions of Riemannian quantum field theories. Their category of \emph{thickened morphisms} plays the role of our $\tdat (\cC )$, albeit with a more restricted class of morphisms; more precisely, the category $\tdat (\cC )$ constructed above contains the opposite of the category of thickened morphisms as a wide subcategory.
   \end{rmk}
-  \subsubsection{Trace data in the category of traceable endomorphisms}
-  In the approach to parametrized Lefschetz--Nielsen theory described in~\autoref{sec:nielsen-theory}, a key step involves producing trace data in certain categories of traceable endomorphisms. Here we will describe the relevant process in general in order to establish some naturality statements that will be important later.
+  \subsubsection{Categories of pairings and copairings}
+  The informal description of $\tdat (\cC )$ suggests that we could also construct it directly as a fiber product between suitable categories of pairings and copairings. We will give this description here. As before, $\cC$ denotes a symmetric monoidal $\infty$-category.
+  \begin{defn}
+    The \tdef{category of pairings} in $\cC$, denoted $\mdef{\Pair (\cC )}$, is the total $\infty$-category of the bifibration
+    \begin{equation}
+      \label{eq:pairing-category-bifibration}
+      \Pair (\cC ) = \int_{A\in\cC}\Pair_\cC (A)\too\cC\times\cC^\op.
+    \end{equation}
+    defined by unstraightening $\Pair_\cC ({-})\colon\cC^\op\to (\largecats )_{/\cC }\to\largecats$ together with its natural transformation to the constant functor with value $\cC$.
+
+    Similarly, the \tdef{category of copairings} in $\cC$, denoted $\mdef{\Copair (\cC )}$, is the total $\infty$-category of the unstraightening
+  \[
+    \Copair (\cC ) = \int^{B\in\cC}\Copair_\cC (B)\too\cC^\op\times\cC.
+  \]
+  of the functor $\Copair_\cC ({-})$ and its natural transformation to the constant functor with value $\cC$.
+  \end{defn}
+  Equivalently~\eqref{eq:pairing-category-bifibration} is the bifibration defined by unstraightening the functor $\Map_\cC ({-}\otimes {-},\mathbf 1)\colon\cC^\op\times\cC^\op\too\Spc$, with an analogous description for the category of copairings.
+
+  Informally, an object of $\Pair (\cC )$ consists of objects $A$ and $X$ together with a pairing $e \colon A\otimes X\to\mathbf 1$, and a morphism from $(A,X,e )$ to $(A',X',e ' )$ consists of morphisms $f\colon A\to A'$ and $g\colon X'\to X$ together with a homotopy
+  \[
+    e (id_A\otimes g)\simeq e '(f\otimes\id_{X'}).
+  \]
+  There is an analogous description of the objects and morphisms in the category of copairings. In fact, note that 
+  \begin{prop}
+    There is a natural identification of $\Copair (\cC )\too\cC^\op\times\cC$ with $\Pair (\cC^\op )\too\cC^\op\times (\cC^\op)^\op$.
+  \end{prop}
+  Finally, by unwiding the construction of $\tdat (\cC)$ we find
+  \begin{prop}
+    There is a natural equivalence
+    \[
+      \tdat (\cC )
+      \simeq\Pair (\cC ) \times_{\cC^\op}\Copair (\cC ).
+    \]
+  \end{prop}
+  \subsubsection{The swap functor}
+  Our goal here is to construct a certain functor that swaps the order of $\Fun (B\NN ,{-})$ and $\tdat ({-})$ in the $\infty$-category $\Fun (B\NN ,\tdat (\pPrdual{\base}))$ by paying the following toll:
+  \begin{itemize}
+  \item Replace the $\infty$-category $\pPrdual\base$ with the larger $(\infty ,2)$-category $\pPrlf\base$; and
+  \item Replace $\Fun (B\NN ,{-})$ with $\Fun_\otimes^{\mathrm{oplax}} (\mathrm{Fr}_\dual (B\NN ) ,{-})$.
+  \end{itemize}
+  That is, we will construct a functor
+  \[
+    \Fun (B\NN ,\tdat (\pPrdual{\base}))\too
+    \tdat (\Endtrl (\pPrlf\base )),
+  \]
+  natural in $\base$. In fact, it is just as easy to construct this functor more generally.
   \begin{notation}
     Let 
     \[
@@ -522,19 +558,28 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
 
     Similarly, let
     \[
-      \mdef{{-}^L}\colon\twolargecats\too\largecats
+      \mdef{{-}^{\rm L}}\colon\twolargecats\too\twolargecats
     \]
-    denote the functor given by sending an $(\infty ,2)$-category $\cC$ to the 2-full subcategory $\cC^L\subseteq\cC$ in which we only allow 1-morphisms that are left adjoints in $\cC$.
+    denote the functor given by sending an $(\infty ,2)$-category $\cC$ to the 2-full subcategory $\cC^{\rm L}\subseteq\cC$ in which we only allow 1-morphisms that are left adjoints in $\cC$.
   \end{notation}
-  By~\cite[Prop~D.2.16]{MannHey2024}, the functor ${-}^L$ preserves limits and so does $\iota_1$ since the latter is a right adjoint. The composite functor $\iota_1({-}^L)$ therefore preserves limits and is in particular symmetric monoidal with respect to the cartesian symmetric monoidal structures, whence it has a canonical enhancement
+  By~\cite[Prop~D.2.16]{MannHey2024}, the functor ${-}^{\rm L}$ preserves limits and so does $\iota_1$ since the latter is a right adjoint. The composite functor $\iota_1({-}^{\rm L})$ therefore preserves limits and is in particular symmetric monoidal with respect to the cartesian symmetric monoidal structures, whence it has a canonical enhancement
   \[
-    \iota_1({-}^L)\colon\CAlg (\twolargecats )\too\CAlg (\largecats ).
+    \iota_1({-}^{\rm L})\colon\CAlg (\twolargecats )\too\CAlg (\largecats ).
   \]
+  Recall also that the functor $({-})_\dual$ preserves limits, whence it has a canonical enhancement to a functor
+  \[
+    ({-})_\dual\colon\CAlg (\twolargecats)\simeq\CAlg (\CAlg (\twolargecats ))\too\CAlg (\twolargecats ).
+  \]
+  We will write
+  \[
+    ({-})_\dual^{\rm L}\colon\CAlg (\twolargecats )\too\largecats
+  \]
+  for the composite $\iota_1({-})^{\rm L}\circ ({-})_\dual$. Note that $(\pPrlf\base )_\dual^{\rm L} = \pPrdual\base$.
   
-  Let $\cC$ be a symmetric monoidal $(\infty ,2)$-category with the additional property that every object of $\cC$ is dualizable. We will refer to $(\infty ,2)$-categories with this property as \tdef{autonomous}. Our first goal is to construct for such $\cC$ a certain functor
+  
   \begin{equation}
     \label{eq:lax-pairing-functor-signature}
-    \Fun (B\NN ,\Pair (\iota_1 (\cC^L)))\too\Pair (\Endtrl (\cC )),
+    \Fun (B\NN ,\Pair (\iota_1 (\cC^{\rm L})))\too\Pair (\Endtrl (\cC )),
   \end{equation}
   natural in $\cC$. Let us first give an informal description of this functor. An object in the source category consists of objects $A$ and $X\in\cC$, left adjoint morphisms
   \[
@@ -564,18 +609,18 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
 
   We now give a more detailed construction of the functor indicated above. Recall that we have bifibrations
   \[
-    \Pair (\iota_1\cC^L)\too \iota_1\cC^L\times (\iota_1\cC^L)^{\op} \quad\text{and}\quad
+    \Pair (\iota_1\cC^{\rm L})\too \iota_1\cC^{\rm L}\times (\iota_1\cC^{\rm L})^{\op} \quad\text{and}\quad
     \Pair (\Endtrl (\cC ))\too \Endtrl (\cC) \times\Endtrl (\cC )^\op
   \]
   classified by the anima-valued functors
   \[
-    \Map_{\iota_1\cC^L}({-}\otimes {-},\mathbf 1)
+    \Map_{\iota_1\cC^{\rm L}}({-}\otimes {-},\mathbf 1)
     \quad\text{and}\quad
     \Map_{\Endtrl (\cC)}({-}\otimes {-},\id\colon\mathbf 1\to\mathbf 1).
   \]
   By the exponential rule for left and right fibrations (see~\cite[Thm~4.2.5.1]{Lurie2026}), we also have that
   \[
-    \Fun (B\NN ,\Pair (\iota_1\cC^L))\too \Fun (B\NN , \iota_1\cC^L\times (\iota_1\cC^L)^\op)
+    \Fun (B\NN ,\Pair (\iota_1\cC^{\rm L}))\too \Fun (B\NN , \iota_1\cC^{\rm L}\times (\iota_1\cC^{\rm L})^\op)
   \]
   is a bifibration, classified by the functor
   \[
@@ -583,9 +628,9 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \]
   where
   \[
-    E(f,g) = \operatorname{Eq}((f\otimes\id_X )^*,\, (\id_A\otimes g)^*\colon\Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\rightrightarrows \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)).
+    E(f,g) = \operatorname{Eq}((f\otimes\id_X )^*,\, (\id_A\otimes g)^*\colon\Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)\rightrightarrows \Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)).
   \]  
-  Note also that since $\cC$ is autonomous, we can identify $\Fun (B\NN ,\iota_1\cC^L)$ with the subcategory of $\Endtrl (\cC )$ in which as objects we only allow endomorphisms that are left adjoints and as morphisms we only allow strictly commuting squares, or in other words those morphisms in $\Endtrl (\cC )$ in which the specified 2-cell is invertible. Taking a cue from~\eqref{eq:lax-pairing-general}, note that we can naturally identify
+  Note also that since $\cC$ is autonomous, we can identify $\Fun (B\NN ,\iota_1\cC^{\rm L})$ with the subcategory of $\Endtrl (\cC )$ in which as objects we only allow endomorphisms that are left adjoints and as morphisms we only allow strictly commuting squares, or in other words those morphisms in $\Endtrl (\cC )$ in which the specified 2-cell is invertible. Taking a cue from~\eqref{eq:lax-pairing-general}, note that we can naturally identify
   \[
     \Map_{\Endtrl (\cC )}(f^R\otimes g\colon A\otimes X\to A\otimes X,\,\id\colon\mathbf 1\to\mathbf 1) \simeq E'(f,g),
   \]
@@ -598,11 +643,11 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \label{eq:straightened-lax-pairing-construction}
     \begin{tikzcd}
       E(f,g)\arrow[r]\arrow[d]
-      & \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)
+      & \Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)
       \arrow[d,"{(\id\otimes g)^*}"]\arrow[r]
       & \Mapcat_{\cC}(A\otimes X,\mathbf 1)\arrow[dd,"{(\id\otimes g)^*}"] \\
-      \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\arrow[r,"{(f\otimes\id )^*}"]\arrow[d]
-      & \Map_{\iota_1\cC^L}(A\otimes X,\mathbf 1)\arrow[dr]
+      \Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)\arrow[r,"{(f\otimes\id )^*}"]\arrow[d]
+      & \Map_{\iota_1\cC^{\rm L}}(A\otimes X,\mathbf 1)\arrow[dr]
       & \\
       \Mapcat_{\cC}(A\otimes X,\mathbf 1)\arrow[drr,bend right=10pt,swap, "\id", ""{name=mid}]
       \arrow[from=mid,to=3-3,Rightarrow,shorten <=20pt,shorten >=20pt]
@@ -615,8 +660,8 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \begin{equation}
     \label{eq:straightened-lax-pairing}
     \begin{tikzcd}[column sep=small]
-      (\iota_1\cC^L)^\op\times (\iota_1\cC^L)^\op
-      \arrow[rr,"{\Map_{\iota_1\cC^L}({-}\otimes {-},\mathbf 1)}",""{name=mid}]
+      (\iota_1\cC^{\rm L})^\op\times (\iota_1\cC^{\rm L})^\op
+      \arrow[rr,"{\Map_{\iota_1\cC^{\rm L}}({-}\otimes {-},\mathbf 1)}",""{name=mid}]
       \arrow[from=mid,to=2-2,Rightarrow,shorten <=7pt,shorten >=7pt]
       \arrow[dr,bend right=10pt]
       && \Spc .\\
@@ -628,7 +673,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     Let $\cC$ be an autonomous symmetric monoidal $(\infty ,2)$-category. The \tdef{swap functor} is the functor
     \[
       \mdef{\operatorname{TwP}}\colon
-      \Fun (B\NN ,\Pair (\iota_1 (\cC^L)))\too\Pair (\Endtrl (\cC )),
+      \Fun (B\NN ,\Pair (\iota_1 (\cC^{\rm L})))\too\Pair (\Endtrl (\cC )),
     \]
     natural in $\cC$, that is defined by unstraightening~\eqref{eq:straightened-lax-pairing}.
   \end{defn}

@@ -48,6 +48,8 @@ xparse,csquotes}
 \makeatother
 
 \theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{prop}[thm]{Proposition}
 \newtheorem{lem}[thm]{Lemma}
@@ -65,3 +67,4 @@ xparse,csquotes}
 \newtheorem{slogan}[thm]{Slogan}
 \newtheorem{obs}[thm]{Observation}
 \newtheorem{set}[thm]{Setting}
+
