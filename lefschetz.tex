@@ -1,4 +1,4 @@
-We now deduce  topological and homotopical Lefschetz fixed point theorems
+We now deduce topological and homotopical Lefschetz fixed point theorems
 via sheaves and local systems. Throughout this entire section, we fix a base 
 topological space $M$ which locally compact and Hausdorff.
 
@@ -37,7 +37,7 @@ with the group structure on $\RR$.)
   fixed point formulas for the associated cohomology theory:
   \[ \cH_{\cD}(-) \colon \Span{\cC, \cP,\cI}\too \Omega\mathscr{V}\,.\]
   More precisely, given a span 
-  \[ \Lambda = \left( X \xleftarrow{f} Y \xrightarrow{g} X\right) \in \cC\]
+  \[ \Lambda = ( X \xleftarrow{f} Y \xrightarrow{g} X) \in \cC\]
   where $f\in \cP$ and $g\in \cI$, we learn that the trace of the induced
    map on cohomology $\cH_{\cD}(\Lambda)\colon \cH_{\cD}(X)\to \cH_{\cD}(X)$
    naturally factors though the cohomology of the coincidence locus
@@ -61,7 +61,7 @@ of \tdef{sheaves of spectra} on $X$. We denote the unit object by $\SS_{X}\in \p
 \end{defn}
 
 \begin{cons}
-Let $\cI$ denote the class of open immersions and $\cP=\all$ denote the
+Let $\cI$ denote the class of open immersions and $\cP$ denote the
 class of proper maps in $\Top$. By \cite{Volpe2023} combined with \cite{Cnossen_Lenz_Linskens2026},
 the assignment $X\mapsto \pSp{X}$ refines to a symmetric monoidal functor $(\infty,2)$-functor
 $\sSpan{\Top}_{\cP,\cI}\to \Prlstf$. Pre-composing with the functor 
@@ -84,7 +84,7 @@ Let us unwind the data of this $(\infty,2)$-functor that will be relevant for us
 For any morphism $f\colon X\to Y \in \pTop{\base}$ we write 
 \[ \mdef{f^*}\colon \pSp{Y}\to \pSp{X}\quad \text{and}\quad  \mdef{f_!} \colon \pSp{X}\to \pSp{Y}\]
 for the image under the functor $\pSpf{(-)}$ of the spans 
-\[ \left( Y \xleftarrow{f} X \xrightarrow{\id}X\right) \quad \text{and} \quad  \left(X \xleftarrow{\id} X \xrightarrow{f} Y \right)\,, \]
+\[ (Y \xleftarrow{f} X \xrightarrow{\id}X) \quad \text{and} \quad (X \xleftarrow{\id} X \xrightarrow{f} Y)\,, \]
 respectively. As in \autoref{rmk: 2span and cohomology} we denote
 the induced cohomology theory by 
 \[ \mdef{\cptSec{-}[\base]}\colon \Span{\pTop{\base},\cP, \cI}\too \pSp{\base}\,.\]
@@ -172,6 +172,24 @@ In particular, the following is well defined:
  \to \cptSec{X}[\base]}{\pSp{\base}}\,.\]
 \end{defn}
 
+\begin{rmk}
+  The Lefschetz class of \autoref{defn: Lefschetz class}
+  is a spherical refinement of the classical Lefschetz number in the following sense.
+  By definition $L(f$ gives an element in the zero-th spherical sheaf cohomology
+  \[ \pi_0\Map_{\pSp{\base}}(\SS_{\base}, \SS_{\base})\simeq \pi_0 \Gamma(M;\SS)\,.\]
+  If $M$ is locally of constant shape (e.g.~a CW-complex), then 
+  we have
+  \[ \pi_0 \Gamma(M;\SS)\simeq [\Sigma^{\infty}_+M, \SS]\,\]
+  i.e.~we obtain a class in the stable cohomotopy of $M$.
+  Postcomposing with the Hurewicz map $\SS\to\ZZ$, we obtain 
+  a class $L(f)_{\ZZ}\in H^0(M;\ZZ)$ we obtain the classical
+  Lefschetz number of $f$ on each connected component of $M$.
+  However, in general the class $L(f)$ is a finer invariant than the Hurewicz image,
+  for example if $M=S^n$ then $L(f)$ is an element of the group 
+  \[ [\Sigma^{\infty}_+ S^n, \SS] \simeq \pi_0 \SS \oplus \pi_n\SS\,,\]
+  whose component in $\pi_0\SS= \ZZ$ is $L(f)_{\ZZ}$.
+\end{rmk}
+
 Moreover, we can refine this class to a fixed point index via the following construction.
 
 \begin{cons}\label{cons: Lefschetz index}
@@ -183,10 +201,10 @@ Moreover, we can refine this class to a fixed point index via the following cons
 	\arrow["{p_!}", from=1-1, to=1-2]
 	\arrow["{f_!}"', from=1-1, to=2-1]
 	\arrow["\id", from=1-2, to=2-2]
-	\arrow["\beta" Rightarrow, from=2-1, to=1-2]
+	\arrow["\beta", Rightarrow, from=2-1, to=1-2]
 	\arrow["{p_!}"', from=2-1, to=2-2]
 \end{tikzcd} \]
-where $\beta$ is the preferred equivalence $p_!f_!=p!$
+where $\beta$ is the preferred equivalence $p_!f_!=p_!$.
 Since $p$ is a proper shape submersion,
 the functor $p_!$ admits an internal right adjoint by 
 \autoref{lem: proper shape submersion implies internal adjoint}
@@ -204,9 +222,9 @@ The proof of the main result of this section is now straightforward.
 
 \begin{thm}\label{thm: Top Lefschetz}
 Let $(X,p,f)$ be a shapely dynamical system over $\base$,
-$\lambda^f\colon \cptSec{X^f}[\base] \to \SS_{\base}$ be
-the Lefschetz index of \autoref{cons: Lefschetz index} and write 
-$q\colon X^f\to \base$ for the terminal map from the fixed points of $f$.
+\[\lambda^f\colon \cptSec{X^f}[\base] \to \SS_{\base}\] 
+be the Lefschetz index of \autoref{cons: Lefschetz index} 
+and write $q\colon X^f\to \base$ for the terminal map from the fixed points of $f$.
 The composite 
 \[ \SS_{\base} \xrightarrow{\pb{q}} \cptSec{X^f}[\base]
 \xrightarrow{\lambda^f} \SS_{\base}\,\]
@@ -370,7 +388,8 @@ is relevant for us.
 For any morphism $f\colon A\to B \in \pSpc{\base}$ we write 
 \[ \mdef{f^*}\colon \pSp{\base}[B]\to \pSp{\base}[A]\quad \text{and}\quad  \mdef{f_!} \colon \pSp{\base}[A]\to \pSp{\base}[B]\]
 for the image under the functor $\pSpf{\base}[(-)]$ of the spans 
-\[ \left( B \xleftarrow{f} A \xrightarrow{\id}A \right) \quad \text{and} \quad  \left(A \xleftarrow{\id} A \xrightarrow{f} B \right)\,, \]
+\[ (B \xleftarrow{f} A \xrightarrow{\id}A) \quad \text{and}
+\quad (A \xleftarrow{\id} A \xrightarrow{f} B)\,,\]
 respectively. It is easy to see that the assignment taking a map $A\to B$ to the span 
 $\left( A \xleftarrow{\id} A \to B\right)$ induces an equivalence 
 $\pSpc{\base}\xrightarrow{\sim} \Omega_{\pt_{\base}}\sSpan{\pSpc{\base}}_{\simeq, \all}$.
@@ -395,7 +414,7 @@ for the \tdef{transfer map} induced from the span $(A \xleftarrow{\id} A \xright
 
 \begin{lem}\label{lem: homo trace identification}
     Let $f\colon A\to A$ be a self map in $\pSpc{\base}$ with homotopy
-    fixed points $i\colon \cL^fA \to A$. We have an equivalence 
+    fixed points $\cL^fA$. We have an equivalence 
     \[ \tr{f^* \colon \pSp{\base}[A]\to \pSp{\base}[A]}{\pPrl{\base}}
     \simeq \SS_{\base}[\cL^fA] \in \pSp{\base}\,\]
    which is natural in spans $A\xleftarrow{i} C \xrightarrow{g} B$ where
@@ -456,10 +475,11 @@ We can now prove the other main result of this section.
 
 \begin{thm}\label{thm: Homotopical Lefschetz}
     Let $f\colon A\to A$ be a self map in $\pSpc{\base}$ such that $A$ is fiberwise compact with
-    homotopy fixed points $\cL^fA$ and Reidemeister trace 
-    $\rho_f\colon \SS_{\base}\to \SS_{\base}[\cL^f A]$.
+    Reidemeister trace 
+    \[\rho_f\colon \SS_{\base}\to \SS_{\base}[\cL^f A]\,.\]
     The composite
     \[ \SS_{\base}\xrightarrow{\rho_f} \SS_{\base}[\cL^f A] \xrightarrow{\tau} \SS_{\base}\]
+    with the transfer along the terminal map $\cL^fA\to \pt_{\base}$
     is given by the trace of the transfer 
     \[ \tf{f}\colon \SS_{\base}[A]\to \SS_{\base}[A]\]
     on relative spherical homology.
@@ -490,9 +510,9 @@ We can now prove the other main result of this section.
     \[\begin{tikzcd}
 	{} & {\SS_{\base}[\cL^fA]} & \\
 	{\SS_{\base}} && {\SS_{\base}}
-	\arrow["{\TrcL(p_{\sharp},\delta})", from=1-2, to=2-3]
+	\arrow["{\TrcL(A_{!},\delta})", from=1-2, to=2-3]
 	\arrow["{\rho_f}", from=2-1, to=1-2]
-	\arrow["{\TrcL(p_\sharp p^*, \delta\gamma)}"', from=2-1, to=2-3]
+	\arrow["{\TrcL(A_! A^*, \delta\gamma)}"', from=2-1, to=2-3]
 \end{tikzcd}\]
    Unwinding the definitions the lower horizontal map naturally identifies with the trace
    of the pushforward map. Moreover, we can identify the right hand
