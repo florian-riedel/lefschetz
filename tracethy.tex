@@ -530,7 +530,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     There is a natural identification of $\Copair (\cC )\too\cC^\op\times\cC$ with $\Pair (\cC^\op )\too\cC^\op\times (\cC^\op)^\op$.
   \end{prop}
   Finally, by unwinding the construction of $\tdat (\cC)$ we find
-  \begin{prop}
+  \begin{prop}\label{prop:pullback-description-of-tdat}
     There is a natural equivalence
     \[
       \tdat (\cC )
@@ -538,17 +538,17 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \]
   \end{prop}
   \subsubsection{The swap functor}
-  Our goal here is to construct a functor that swaps the order of $\Fun (B\NN ,{-})$ and $\tdat ({-})$ in the $\infty$-category $\Fun (B\NN ,\tdat (\pPrdual{\base}))$ by paying the following toll:
-  \begin{itemize}
-  \item Replace the $\infty$-category $\pPrdual\base$ with the larger $(\infty ,2)$-category $\pPrlf\base$; and
-  \item Replace $\Fun (B\NN ,{-})$ with $\Fun_\otimes^{\mathrm{oplax}} (\mathrm{Fr}_\dual (B\NN ) ,{-})$.
-  \end{itemize}
-  That is, we will construct a functor
+  Our goal here is to construct a functor
   \[
     \Fun (B\NN ,\tdat (\pPrdual{\base}))\too
     \tdat (\Endtrl (\pPrlf\base )),
   \]
-  natural in $\base$. In fact, it is just as easy to construct this functor more generally.
+  natural in $\base$. Roughly speaking, the functor should swap the order of $\Fun (B\NN ,{-})$ and $\tdat ({-})$ in the $\infty$-category $\Fun (B\NN ,\tdat (\pPrdual{\base}))$ at the cost of
+  \begin{itemize}
+  \item Replacing the $\infty$-category $\pPrdual\base$ with the larger $(\infty ,2)$-category $\pPrlf\base$; and
+  \item Replacing $\Fun (B\NN ,{-})$ with $\Fun_\otimes^{\mathrm{oplax}} (\mathrm{Fr}_\dual (B\NN ) ,{-})$.
+  \end{itemize}
+  In fact, we will construct the desired functor for an arbitrary symmetric monoidal $(\infty ,2)$-category in place of $\pPrlf\base$.
   \begin{notation}
     Let 
     \[
@@ -576,12 +576,14 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \]
   for the composite $\iota_1({-})^{\rm L}\circ ({-})_\dual$.
 
-  Note that $(\pPrlf\base )_\dual^{\rm L} = \pPrdual\base$. It will therefore suffice to construct a functor  
+  We will first construct a functor
   \begin{equation}
     \label{eq:lax-pairing-functor-signature}
     \Fun (B\NN ,\Pair (\cC_\dual^{\rm L}))\too\Pair (\Endtrl (\cC )),
   \end{equation}
-  natural in $\cC$. Let us first give an informal description of this functor. An object in the source category consists of objects $A$ and $X\in\cC$, left adjoint morphisms
+  natural in symmetric monoidal $(\infty ,2)$-categories $\cC$.
+
+  Let us start by giving an informal description of~\eqref{eq:lax-pairing-functor-signature}. An object in the source category consists of objects $A$ and $X\in\cC$, left adjoint morphisms
   \[
     e\colon A\otimes X\too\mathbf 1,\quad
     f\colon A\too A,\quad\text{and}\quad
@@ -632,11 +634,11 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
   \]  
   Note that we can identify $\Fun (B\NN ,\cC_\dual^{\rm L})$ with the subcategory of $\Endtrl (\cC )$ in which as objects we only allow endomorphisms that are left adjoints and as morphisms we only allow strictly commuting squares, or in other words those morphisms in $\Endtrl (\cC )$ in which the specified 2-cell is invertible. Taking a cue from~\eqref{eq:lax-pairing-general}, observe that we can naturally identify
   \[
-    \Map_{\Endtrl (\cC )}(f^R\otimes g\colon A\otimes X\to A\otimes X,\,\id\colon\mathbf 1\to\mathbf 1) \simeq E'(f,g),
+    \Map_{\Endtrl (\cC )}(f^R\otimes g\colon A\otimes X\to A\otimes X,\,\id\colon\mathbf 1\to\mathbf 1) \simeq \widetilde E(f,g),
   \]
   where
   \begin{align*}
-    E'(f,g) = \operatorname{LEq}(\id ,(f^R\otimes g)^*\colon\Mapcat_{\cC}(A\otimes X,\mathbf 1)\rightrightarrows\Mapcat_{\cC}(A\otimes X,\mathbf 1)),
+    \widetilde E(f,g) = \operatorname{LEq}(\id ,(f^R\otimes g)^*\colon\Mapcat_{\cC}(A\otimes X,\mathbf 1)\rightrightarrows\Mapcat_{\cC}(A\otimes X,\mathbf 1)),
   \end{align*}
   in which $\Mapcat_\cC({-},{-})$ denotes the mapping $\infty$-category of $\cC$. Now observe that there is a natural diagram
   \begin{equation}
@@ -656,12 +658,12 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
       && \Mapcat_{\cC}(A\otimes X,\mathbf 1),
     \end{tikzcd}
   \end{equation}
-  where the top left square comes from the universal cone witnessing $E(f,g)$ as the equalizer and the 2-cell in the bottom triangle is the unit transformation. Naturality follows from the naturality of passing to mates, see~\cite[Prop~D.3.17]{MannHey2024} or~\cite[Thm~4.3.6]{Abellan_Gagna_Haugseng2025}. By the universal property of the lax equalizer $E'(f,g)$, we thus get a natural transformation
+  where the top left square comes from the universal cone witnessing $E(f,g)$ as the equalizer and the 2-cell in the bottom triangle is the unit transformation. Naturality follows from the naturality of passing to mates, see~\cite[Prop~D.3.17]{MannHey2024} or~\cite[Thm~4.3.6]{Abellan_Gagna_Haugseng2025}. By the universal property of the lax equalizer $\widetilde E(f,g)$, we thus get a natural transformation
   \begin{equation}
     \label{eq:straightened-lax-pairing}
     \begin{tikzcd}[column sep=small]
-      (\cC_\dual^{\rm L})^\op\times (\cC_\dual^{\rm L})^\op
-      \arrow[rr,"{\Map_{\cC_\dual^{\rm L}}({-}\otimes {-},\mathbf 1)}",""{name=mid}]
+      \Fun(B\NN ,(\cC_\dual^{\rm L})^\op\times (\cC_\dual^{\rm L})^\op)
+      \arrow[rr,"{E({-},{-})}",""{name=mid}]
       \arrow[from=mid,to=2-2,Rightarrow,shorten <=7pt,shorten >=7pt]
       \arrow[dr,bend right=10pt]
       && \Spc .\\
@@ -670,13 +672,84 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \end{tikzcd}
   \end{equation}
   \begin{defn}
-    Let $\cC$ be a symmetric monoidal $(\infty ,2)$-category. The \tdef{swap functor} is the functor
-    \[
-      \mdef{\operatorname{Swap}}\colon
-      \Fun (B\NN ,\Pair (\cC_\dual^{\rm L}))\too\Pair (\Endtrl (\cC )),
-    \]
+    Let $\cC$ be a symmetric monoidal $(\infty ,2)$-category. The \tdef{pairing swap functor} is the morphism of bifibrations
+    \begin{equation}
+      \label{eq:lax-pairing-functor-commutative-diagram}
+      \begin{tikzcd}
+        \Fun (B\NN ,\Pair (\cC_\dual^{\rm L}))\arrow[d]\arrow[r]
+        & \Pair (\Endtrl (\cC )) \arrow[d]\\
+        \Fun (B\NN ,\cC_\dual^{\rm L}\times (\cC_\dual^{\rm L} )^\op )
+        \arrow[r]
+        & \Endtrl (\cC )\times\Endtrl (\cC )^\op
+      \end{tikzcd}
+    \end{equation}
     natural in $\cC$, that is defined by unstraightening~\eqref{eq:straightened-lax-pairing}.
   \end{defn}
+  A dual construction to the one above gives a natural transformation
+  \begin{equation}
+    \label{eq:straightened-lax-copairing}
+    \begin{tikzcd}[column sep=small]
+      \Fun(B\NN ,\cC_\dual^{\rm L}\times \cC_\dual^{\rm L})
+      \arrow[rr,"{E'({-},{-})}",""{name=mid}]
+      \arrow[from=mid,to=2-2,Rightarrow,shorten <=7pt,shorten >=7pt]
+      \arrow[dr,bend right=10pt]
+      && \Spc ,\\
+      & \Endtrl (\cC ) \times \Endtrl (\cC )
+      \arrow[ru,bend right=10pt,swap,"{\Map_{\Endtrl (\cC)}(\id\colon\mathbf 1\to\mathbf 1,{-}\otimes {-})}"]
+    \end{tikzcd}
+  \end{equation}
+  where $E'$ is the unstraightening of the bifibration produced by applying $\Fun (B\NN ,{-})$ to the canonical bifibration $\Copair (\cC_\dual^{\rm L})\too (\cC_\dual^{\rm L})^\op\times \cC_\dual^{\rm L}$.
+    \begin{defn}
+    Let $\cC$ be a symmetric monoidal $(\infty ,2)$-category. The \tdef{copairing swap functor} is the morphism of bifibrations
+    \begin{equation}
+      \label{eq:lax-pairing-functor-commutative-diagram}
+      \begin{tikzcd}
+        \Fun (B\NN ,\Copair (\cC_\dual^{\rm L}))\arrow[d]\arrow[r]
+        & \Copair (\Endtrl (\cC )) \arrow[d]\\
+        \Fun (B\NN ,(\cC_\dual^{\rm L})^\op\times \cC_\dual^{\rm L} )
+        \arrow[r]
+        & \Endtrl (\cC )^\op\times\Endtrl (\cC )
+      \end{tikzcd}
+    \end{equation}
+    natural in $\cC$, that is defined by unstraightening~\eqref{eq:straightened-lax-copairing}.
+  \end{defn}
+  The top horizontal functor in~\eqref{eq:lax-pairing-functor-commutative-diagram} has an informal description similar to the one we gave for the pairing swap functor. Namely, an object in $\Fun (B\NN ,\Copair (\cC_\dual^{\rm L}))$ consists of objects $X$ and $B\in\cC$, left adjoint morphisms
+  \[d\colon\mathbf 1\to X\otimes B,\quad f\colon X\to X, \quad\text{and}\quad g\colon B\to B,\] and a homotopy \[\varphi\colon (f\otimes\id_B)d\xRightarrow\sim (\id_X\otimes g)d.\] Let $g^R$ denote the right adjoint to $g$. To this data, we associate the lax commutative square
+  \[
+    \begin{tikzcd}
+      \Sp\arrow[d,equal]\arrow[r,"d"]
+      & X\otimes B\arrow[d,"f\otimes g^R"] \\
+      \Sp\arrow[r,"d"]\arrow[ru,Rightarrow, shorten <=10pt,shorten >=10pt]
+      & X\otimes B,
+    \end{tikzcd}
+  \]
+  where the 2-cell is the composite
+  \[
+     (f\otimes g^R)d\simeq (\id\otimes g^R)(f\otimes\id)d\overset{\varphi}{\simeq} (\id\otimes g^R)(\id\otimes g)d\simeq (\id\otimes g^Rg)\Longleftarrow d,
+   \]
+   with the rightmost map being the unit transformation.
+
+   Putting the pairing and copairing swap functors together, we get in particular a natural commutative diagram
+   \begin{equation}
+     \label{eq:swap-morphism-of-spans}
+     \begin{tikzcd}[column sep=-5pt]
+       \Fun (B\NN ,\Pair (\cC_\dual^{\rm L}))\arrow[rd]\arrow[dd]
+       && \Fun (B\NN ,\Copair (\cC_\dual^{\rm L})) \arrow[ld]\arrow[dd]\\
+       & \Fun (B\NN , (\cC_\dual^{\rm L})^\op )\arrow[dd]\\
+       \Pair (\Endtrl (\cC ))\arrow[rd]
+       && \Copair (\Endtrl (\cC )) \arrow[ld]\\
+       & \Endtrl (\cC )^\op
+     \end{tikzcd}
+   \end{equation}
+   By~\autoref{prop:pullback-description-of-tdat} and the fact that $\Fun (B\NN ,{-})$ preserves limits, we can thus define
+   \begin{defn}
+     Let $\cC$ be a symmetric monoidal $(\infty ,2)$-category The \tdef{swap functor} is the functor
+     \[
+       \mathrm{Swap}\colon\Fun (B\NN ,\tdat (\cC_\dual^{\rm L}))\too
+       \tdat (\Endtrl (\cC )),
+     \]
+     natural in $\cC$, induced by the morphism of spans~\eqref{eq:swap-morphism-of-spans}.
+   \end{defn}
   \subsubsection{Linear dual functor}
   Having achieved our first goal, we turn to the final goal of this section: the construction of a lax natural transformation
   \begin{equation}
