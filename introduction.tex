@@ -1,20 +1,44 @@
-Let $f\colon X \to X$ be a self map of a compact CW-complex with induced pullback map
-$H^i(f)\colon H^i(X;\QQ)\to H^i(X;\QQ)$ on (rational) singular cohomology. Since
-$X$ is compact, each of the cohomology groups is finitely generated and there but finitely
-many non-zero groups, so one defines the \emph{Lefschetz number} of $f$ to be the alternating sum:
-\[ L(f)\coloneq\sum_{i\geq 0} \mathrm{tr}\left(H^i(f)\right)\]
-Let $X^f\subseteq X$ denote the fixed points of $f$. 
-The celebrated \emph{Lefschetz fixed point theorem} \cite{Lefschetz1937} states that:
-\begin{enumerate}
-  \item If $L(f)\neq 0$ then $X^f$ is non-empty.
-  \item If $X^f\subseteq X$ is discrete and finite, then there exist naturally
-    defined integers $\lambda^f_x$ for all $x\in X^f$ such that:
-    \[  \sum_{x \in X^f} \lambda^f(x) = L(f)\,.\]
-\end{enumerate}
-The appeal of this theorem is immediate, the number $L(f)$ depends on the homotopy
-type of $f$, while the set of fixed points and their indices vary wildly
-(and indeed may not even be defined) across different but homotopic maps.
-The goal of this note is to prove the following far reaching generalization:
+% Let $f\colon X \to X$ be a self map of a compact CW-complex with fixed points
+% $X^f\subseteq X$. The object of fixed point theory, as we discuss it in this 
+% article, is to attach cohomological invariants to $f$ that detect information 
+% about $X^f$. The simplest of these is the Lefschetz number $L(f)$ defined
+% as the trace of the induced map on the (rational) cohomology of $X$.
+% The celebrated \emph{Lefschetz fixed point theorem} \cite{Lefschetz1937} posits that 
+% if $X^f\subseteq X$ is discrete and finite, then there exist naturally
+% defined integers $\lambda^f_x$ for all $x\in X^f$ such that:
+%     \[  \sum_{x \in X^f} \lambda^f(x) = L(f)\,.\]
+% In particular, if $L(f)\neq 0$ then $f$ has at least one fixed point.
+% The appeal of this theorem is immediate, the number $L(f)$ depends on the homotopy
+% type of $f$, while the set of fixed points and their indices may vary wildly
+% across different but homotopic maps. 
+
+The purpose of this note is to study topological families of fixed point problems 
+using the machinery of sheaves and stable homotopy theory. The basic objects we
+consider are fiberwise compact families $p\colon X\to \base$ over some locally compact Hausdoff space $\base$,
+together with a continuous map $f\colon X\to X$ such that $pf=p$. The goal is to understand
+the family $q\colon X^f\to \base$ of the fixed points using cohomological invariants.
+One natural invariant one can extract from this situation was first considered by
+Dold in CITE, namely he considers the trace of the map induced by $f$ on the relative
+suspension spectrum $\SS_{\base}[X] \in \Shv(\base; \Sp)$. This defines a class
+\[L(f)\in \pi^0_{\mathrm{st}}(\base)\]
+in the stable cohomotopy of $\base$ which refer to as the \emph{Lefschetz} class of $f$.
+
+To prove a Lefschetz fixed point formula in the style of \cite{Dold_Puppe1980},
+we wish to attach to each section of the fixed point family $s\colon \base \to X^f$ 
+an \emph{index} $\lambda_f^s$ such that $L(f)$ can be expressed as a sum of the $\lambda_f^s$.
+Intuitively, these indices are to measure the multiplicity and orientation 
+with which the graph of $f$ intersects the diagonal in $X \times X$.
+However, even in the elementary case where $M$ is a point and $X$ is a sphere, 
+the fixed points of an arbitrary continuous self map may be wildly badly 
+behaved\footnote{See for example \cite{Craciun2013}.}.
+
+Thus, so far any ambitions of proving a fixed point formula without
+strong assumptions on $f$ have necessitated passing to the homotopy type.  
+Indeed, work of Wecken, Reidemeister and later Klein--Williams constructs a 
+class $[\rho_f]\in \pi_0 \SS_M[\cL^f X]$ called the \emph{Reidemeister trace} 
+in the (relative) homology of the homotopy fixed points $\cL^f X$, which
+lifts $L(f)$ along the pushforward of the projection map $\cL^f X\to \base$.
+
 
 \begin{mainthm}\label{thm: main}
   Let $p\colon X\to \base$ be fiber bundle of locally compact absolute neighborhood retracts (ANRs) with compact fibers, and let $f\colon X \to X$ be a self map of $X$ over $\base$. Write $X^f\subseteq X$ for
@@ -50,7 +74,7 @@ The goal of this note is to prove the following far reaching generalization:
     \item Note that we make \emph{no assumptions} on the set of fixed points $X^f$ and its topology.
       In particular, although $X$ is to be assumed locally of constant shape,
       the fixed points need not be. \footnote{Indeed, as shown in \cite{Craciun2013}, even if $X$ is 
-      a sphere the fixed points of a generic ma are a Cantor set.} \footnote{Hence the notational
+      a sphere the fixed points are very often a Cantor set.} \footnote{Hence the notational
       distinction between the spherical chains and sheaf cohomology.}
     \item It is immediate that $L(f)\neq 0$ implies $X^f\neq \varnothing$ as
       $\Gamma_M(\varnothing; \SS)\simeq 0$. 
