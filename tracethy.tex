@@ -391,7 +391,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
     \tdat (\cC )\too\Fun (\Delta^1,\cC )
   \]
   which sends a trace datum to its underlying trace-class map, or in other words we wish to make the construction of the morphism~\eqref{eq:trace-class-morphism} into a functor out of $\tdat (\cC )$. First note that
-  \begin{lem}
+  \begin{lem}\label{lem:pairing-pullback-diagrams}
     There are natural pullback diagrams
     \[
       \begin{tikzcd}
@@ -736,7 +736,7 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
        & \Fun (B\NN , (\cC_\dual^{\rm L})^\op )\arrow[dd]\\
        \Pair (\Endtrl (\cC ))\arrow[rd]
        && \Copair (\Endtrl (\cC )) \arrow[ld]\\
-       & \Endtrl (\cC )^\op
+       & \Endtrl (\cC )^\op.
      \end{tikzcd}
    \end{equation}
    By~\autoref{prop:pullback-description-of-tdat} and the fact that $\Fun (B\NN ,{-})$ preserves limits, we can thus define
@@ -749,34 +749,85 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
      natural in $\cC$, induced by the morphism of spans~\eqref{eq:swap-morphism-of-spans}.
    \end{defn}
   \subsubsection{Linear dual functor}
-  Having achieved our first goal, we turn to the final goal of this section: the construction of a lax natural transformation
+  Let $\cC$ be a closed symmetric monoidal $\infty$-category with internal hom $\Hom_\cC ({-},{-})$. We can then associate to every object $X\in\cC$ a canonical object of $\Pair (\cC )$, namely the evaluation pairing
   \begin{equation}
-    \label{eq:lax-natural-transformation-signature}
-    \mathrm{frgt}\too\Pair ({-})
+    \label{eq:evaluation-pairing-general}
+    X\otimes X^*\simeq X^*\otimes X\xtoo{\mathrm{ev}}\mathbf 1,
   \end{equation}
-  of functors
-  \[
-    \CAlg (\Prlst )\too\largecats.
-  \]
-  Informally, for $\cC\in\CAlg (\Prlst )$, we want
-  \[
-    \cC\too\Pair (\cC )
-  \]
-  to send an object $X\in\cC$ to the evaluation pairing
-  \[
-    \Hom_\cC (X,\1)\too\1\otimes X,
-  \]
-  where $\Hom_\cC({-},{-})$ is the internal mapping object in $\cC$. We should only expect this to be lax natural in $\cC$, since symmetric monoidal functors do not preserve internal mapping objects.
-
-  Note that the forgetful functor $\mathrm{frgt}$ is 2-corepresented by the free presentably symmetric monoidal $\infty$-category on one object, which concretely is equivalent to $\Fun ((\mathrm{Fin}^\times )^\op,\Sp )$ with the Day convolution symmetric monoidal structure, where $\mathrm{Fin}^\times$ is the groupoid of finite sets with the cartesian symmetric monoidal structure. We can therefore define
-  \begin{defn}
-    Let $\cC$ be a presentably symmetric monoidal $\infty$-category The \tdef{linear pairing functor} is the functor
+  where $X^* = \Hom_\cC (X,\mathbf 1)$ is the functional dual of $X$.
+  In fact,
+  \begin{prop}
+    The evaluation pairing~\eqref{eq:evaluation-pairing-general} is a final object of $\Pair_\cC (X)$. 
+  \end{prop}
+  \begin{proof}
+    Let $(Y,e\colon X\otimes Y\to\mathbf 1)$ be an arbitrary object of $\Pair_\cC (X)$. By~\autoref{lem:pairing-pullback-diagrams} and the well-known description of mapping spaces in slice categories (see~\cite[Lem~5.5.5.12]{Lurie2009}), we have a composite pullback diagram
     \[
-      \mdef{\mathrm{LinP}}\colon\cC\too\Pair (\cC ),
+      \begin{tikzcd}[column sep=12pt ]
+        \Map_{\Pair_\cC (X)}((Y,e),(X^*,\mathrm{ev}))\arrow[r]\arrow[d]
+        & \Map_{\cC_{/\mathbf 1}}(e,\mathrm{ev})\arrow[d,"s"]\arrow[r]
+        & \pt\arrow[d,"e"]\\
+        \Map_\cC (Y,X^*)\arrow[r,"X\otimes {-}"]
+        & \Map_\cC (X\otimes Y,X\otimes X^*)\arrow[r,"\mathrm{ev}_*"]
+        & \Map_\cC (X\otimes Y,\mathbf 1),
+      \end{tikzcd}
     \]
-    lax natural in $\cC$, determined by the evaluation pairing
+    and the adjunction between $\otimes$ and internal hom precisely says that the bottom horizontal composition is an equivalence. It therefore follows that the top horizontal composition is an equivalence as desired. 
+  \end{proof}
+  From this simple fact, we deduce
+  \begin{cor}
+    The cocartesian fibration
+    \begin{equation}
+      \label{eq:pairing-cocartesian-fibration}
+        \Pair (\cC )\too \cC\times\cC^\op\too\cC^\op
+    \end{equation}
+    has a fully faithful right adjoint, given objectwise by sending $X\in\cC^\op$ to the evaluation pairing~\eqref{eq:evaluation-pairing-general}. 
+  \end{cor}
+  \begin{proof}
+    The functor~\eqref{eq:pairing-cocartesian-fibration} is precisely the cocartesian unstraightening of \[\Pair_\cC ({-})\colon\cC^\op\to\largecats.\] The statement therefore follows from the preceding lemma together with the dual of~\cite[Cor~7.1.5.22]{Lurie2026}.
+  \end{proof}
+  Let $\CAlg^{\mathrm{cls}}(\largecats )$ denote the full subcategory of $\CAlg (\largecats )$ spanned by closed symmetric monoidal $\infty$-categories. We have a commutative diagram
+  \[
+    \begin{tikzcd}
+      \CAlg^{\mathrm{cls}}(\largecats )\arrow[r]\arrow[d,hookrightarrow]
+      &\operatorname{LFun} (\Delta^1,\largecats )\arrow[d,hookrightarrow] \\
+      \CAlg (\largecats )\arrow[r]\arrow[rd,"\mathrm{frgt}"]
+      & \operatorname{Fun}(\Delta^1,\largecats ) \arrow[d,"\mathrm{ev}_1"]\\
+      & \largecats
+    \end{tikzcd}
+  \]
+  where the bottom horizontal arrow is the functor that sends $\cC$ to the cocartesian fibration $\Pair (\cC ) \to\cC^\op$ and the top horizontal arrow is its restriction, which factors through the full subcategory $\operatorname{LFun}(\Delta^1,\largecats )\subseteq\Fun (\Delta^1,\largecats )$ spanned by those functors $\Delta^1\to\largecats$ that send the unique non-identity morphism in $\Delta^1$ to a left adjoint. Writing $\operatorname{RFun}(\Delta^1,\largecats )\subseteq\Fun (\Delta^1,\largecats )$ for the analogous full subcategory of right adjoints, Corollary F in~\cite{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023} provides a commutative diagram
+  \[
+    \begin{tikzcd}
+      \operatorname{LFun}(\Delta^1,\largecats )\arrow[r]\arrow[d,"\mathrm{ev_1}"]
+      & \operatorname{RFun}^{\mathrm{lax}}(\Delta^1,\largecats )\arrow[ld,"\mathrm{ev_0}"]\\
+      \largecats,
+    \end{tikzcd}
+  \]
+  where the top arrow is given on objects by sending a functor to its right adjoint and on morphisms by passing to mates.
+  \begin{defn}
+    Let $\cC$ be a closed symmetric monoidal $\infty$-category. The \tdef{linear pairing functor} is the functor
     \[
-      \Hom_{\Fun ((\mathrm{Fin}^\times )^\op,\Sp )}(\Sigma^\infty_+ y(\pt ),\Sigma^\infty_+ y(\varnothing ))\otimes \Sigma^\infty_+ y(\pt )\too\Sigma^\infty_+ y(\varnothing ).
+      \mdef{\mathrm{Lin}}\colon\cC^\op\too\Pair (\cC ),
+    \]
+    lax natural in $\cC$, given by evaluating the composite
+    \[
+      \CAlg^{\mathrm{cls}}(\largecats )\too\operatorname{LFun}(\Delta^1,\largecats )\too \operatorname{RFun}^{\mathrm{lax}}(\Delta^1,\largecats ).
+    \]
+    Note also that the unit and counit of the adjunction between $\mathrm{Lin}$ and~\eqref{eq:pairing-cocartesian-fibration} gives on the one hand an identification of
+    \[
+      \cC^\op\xtoo{\mathrm{Lin}}\Pair (\cC )\too\cC^\op
+    \]
+    with the identity on $\cC^\op$, and on the other hand a natural transformation
+    \[
+      \begin{tikzcd}[column sep=small]
+        \Pair (\cC)
+      \arrow[rr,"\id",""{name=mid}]
+      \arrow[from=mid,to=2-2,Rightarrow,shorten <=7pt,shorten >=7pt]
+      \arrow[dr,bend right=10pt]
+      && \Pair (\cC ) .\\
+      & \cC
+      \arrow[ru,bend right=10pt,swap,"\mathrm{Lin}"]
+    \end{tikzcd}
     \]
   \end{defn}
   %%% Local Variables:
