@@ -2,7 +2,41 @@ In this section, we shall relate the Lefschetz index and Reidemeister trace
 constructed in \autoref{subsec: topological lefschetz} and
 \autoref{subsec: homotopical lefschetz} respectively.
 Culminating in the \emph{Aufhebung} in the form of \autoref{thm: lefschetz-nielsen}.
-As before, we fix a base space $\base\in \Top$ throughout.
+\subsection{The Bartels--Nikolaus copairing}
+Let $p\colon X\to\base$ be a proper shape submersion and put $A = \ani{X}[\base]$. We view $A$ as an object of \[(\pSpc{\base})_{/A\times A}\simeq(\pSpc{\base})_{/A}\times_{\pSpc{\base}}(\pSpc{\base})_{/A}\] via the diagonal map. Recall
+\begin{lem}
+  There is a fully faithful geometric morphism
+  \begin{equation}
+    \label{eq:relative-monodromy}
+    \psi_p^*\colon (\pSpc{\base})_{/A}\too\pSpc{X},
+  \end{equation}
+  given by composing $p^*\colon (\pSpc{\base})_{/A}\to (\pSpc{X})_{/p^*A}$ with the functor $(\pSpc{X})_{/p^*A}\to\pSpc{X}$ given by pulling back along the unit $\pt\to p^*p_\sharp (\pt ) = p^*A$.
+\end{lem}
+\begin{rmk}
+  The essential image of~\eqref{eq:relative-monodromy} consists precisely of those $F\in\pSpc{X}$ for which there is an open cover $\lbrace U_i\rbrace_{i\in I}$ of $\base$ and a collection of sheaves $\lbrace G_i\rbrace_{i\in I}$ in $\pSpc\base$ with \[F\vert_{p^{-1}(U_i)}\simeq p^*(G_i\vert_{U_i}).\]
+  That is, the functor $\psi_p^*$ identifies $(\pSpc{\base})_{/A}$ with the full subcategory of $\pSpc X$ spanned by sheaves of anima that are locally pulled back along $p$.
+\end{rmk}
+\begin{cons}[Bartels--Nikolaus]
+  The \tdef{diagonal object} associated to the proper shape submersion $p\colon X\to\base$ is the image of the object
+  \[
+    \Sigma^\infty_+A\in\Shv ((\pSpc{\base} )_{/A\times A};\Sp ) = \pSp{\base}[A\times A]
+  \]
+  under the composite
+  \[
+    \pSp{\base}[A\times A]\simeq\pSp\base[A]\otimes_{\pSp\base}\pSp\base[A]\xtoo{\psi^*\otimes\id}\pSp X\otimes_{\pSp\base}\pSp\base[A].
+  \]
+  By adjunction, the diagonal object uniquely determines a copairing
+  \[
+    \mdef{d_{\mathrm{BN}}}\colon\pSp\base\too \pSp X\otimes_{\pSp\base}\pSp\base[A]
+  \]
+  in $(\pPrl\base )_\dual$.
+\end{cons}
+\begin{lem}[Bartels--Nikolaus]
+  The copairing $d_{BN}$ is an internal left adjoint in $\pPrlf\base$. 
+\end{lem}
+\begin{proof}
+  It suffices to show that the diagonal object $\Sigma^\infty_+A$ in $\pSp X\otimes_{\pSp\base}\pSp\base[A]$ is compact.
+\end{proof}
 \subsection{Parametrized traces and the Nielsen fixed point theorem}
 
 Let $(X,p,f)$ be a shapely dynamical sytem over a hypercompelte base $\base$, with associated
