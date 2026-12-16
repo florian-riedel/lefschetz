@@ -35,7 +35,7 @@ Let $p\colon X\to\base$ be a proper shape submersion and put $A = \ani{X}[\base]
   The copairing $d_{BN}$ is an internal left adjoint in $\pPrlf\base$. Consequently, it defines a copairing in $\pPrdual\base$.
 \end{lem}
 \begin{proof}
-  By~\cite[Rem~4.14]{Kremer_Volpe2026}, the sheaf $A$ is locally constant with compact stalks. By naturality of $d_{\mathrm{BN}}$ and descent for strongly continuous functors, we may also assume that $\base$ is compact. 
+  By~\cite[Rem~4.14]{Kremer_Volpe2026}, the sheaf $A$ is locally constant with compact stalks. By naturality of $d_{\mathrm{BN}}$ and descent for strongly continuous functors~\cite[Cor~1.32]{Ramzi2024}, we may also assume that $\base$ is compact. 
   The diagonal object is $(\psi^*\times\id )\Delta_\sharp\SS$, where we have written $\SS$ for the constant sheaf of spectra on $(\pSpc{\base})_{/\ani{X}[\base]}$ with value $\SS$.
   Consider the pullback diagram
   \[
@@ -50,6 +50,11 @@ Let $p\colon X\to\base$ be a proper shape submersion and put $A = \ani{X}[\base]
   in $\mathrm{RTop}_\infty$. By \'etale base change, we have a natural isomorphism \[ (\psi^*\times\id ) \Delta_\sharp\simeq (\id ,\psi )_\sharp \psi^*.\]
   In particular, we rewrite the diagonal object as $(\id ,\psi )_\sharp\psi^*\SS$. Here $(\id ,\psi )_\sharp$ is an internal left adjoint and hence preserves compact objects, so it suffices to observe that $\psi^*\SS$ is a compact object of $\pSp X$, which follows from the characterization of compact objects in $\pSp X$~\cite{Harr2025}.
 \end{proof}
+Since the Bartels--Nikolaus copairing is defined in terms of the left adjoint $p_\sharp$ of the functor $p^*$, and the latter is a natural transformation from $\psTop{\base}$ to $(\largecats )_{/{\pSp\base}}$, we find by~\cite[Cor~F ]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023} that there is a lax natural transformation
+\[
+  \psTop{\base}\too\Copair (\pPrdual\base )
+\]
+which sends $(X,p)$ to the Bartels--Nikolaus copairing $d_{\mathrm{BN}}$ constructed above. \'Etale base change implies that this lax natural transformation is in fact natural.
 \subsection{Parametrized traces and the Nielsen fixed point theorem}
 
 Let $(X,p,f)$ be a shapely dynamical sytem over a hypercompelte base $\base$, with associated
