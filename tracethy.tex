@@ -19,7 +19,7 @@ $f,g\colon \1_{\cC} \to \1_{\cC}$ is simply given by the map $f\otimes g\colon \
 \begin{rmk}
   For any $X\in \cC_{\dual}$ we have a canonical equivalence $(X^{\vee})^{\vee}\simeq X$ and
   the assignment $X \mapsto X^{\vee}$ refines to an equivalence of categories
-  $\cC^{\dual, \op}\rar{\sim} \cC_{\dual}$.
+  $\cC_{\dual}^\op\rar{\sim} \cC_{\dual}$.
 \end{rmk}
 
 By definition any object $X\in \cC_{\dual}$ comes equipped with evaluation and
@@ -748,6 +748,37 @@ An object of $\tdat (\cC)$ is determined by a triple of objects $(A,X,B)$ togeth
      \]
      natural in $\cC$, induced by the morphism of spans~\eqref{eq:swap-morphism-of-spans}.
    \end{defn}
+   \begin{rmk}
+     An object of $\Fun (B\NN ,\tdat (\cC^{\mathrm L}_\dual )$ is determined by objects $A$, $X$, and $B\in\cC$, left adjoint morphisms
+     \begin{align*}
+       f\colon A\too A,\quad g\colon X\too X,\quad h\colon B\too B, \\ e\colon A\otimes X\too\mathbf 1,\quad\text{and}\quad d\colon\mathbf 1\too X\otimes B
+     \end{align*}
+     and invertible 2-cells
+     \[
+       \varphi\colon e (id_A\otimes g)\xRightarrow\sim e '(f\otimes\id_{X'})\quad\text{and}\quad\psi\colon (f\otimes\id_B)d\xRightarrow\sim (\id_X\otimes g)d.
+     \]
+     Unfolding the construction of $\mathrm{Swap}$ and the functoriality of passing to mates, we see that applying the composite $\Phi\circ\mathrm{Swap}$ to the object specified by the data above produces
+     \begin{equation}
+       \label{eq:swap-then-forget}
+       \begin{tikzcd}
+         A\arrow[r]\arrow[d,"f^R"]
+         & B\arrow[d,"h^R"]\\
+         A\arrow[r]\arrow[ru,Rightarrow, shorten <=5pt,shorten >= 5pt]
+         & B
+       \end{tikzcd}
+     \end{equation}
+     in $\Endtrl (\cC )$, where the 2-cell is the Beck--Chevalley morphism and the horizontal arrows are the result of applying $\Phi$ to $(A,B,X,e,d)\in\tdat (\cC_\dual^{\rm L})$. More precisely, one can show that there is a commutative diagram
+     \[
+       \begin{tikzcd}
+         \Fun (B\NN ,\tdat (\cC_\dual^{\rm L}))\arrow[r,"\mathrm{Swap}"]
+         \arrow[d,"{\Fun (B\NN ,\Phi )}"]
+         & \tdat (\Endtrl (\cC ))\arrow[d,"\Phi"] \\
+         \Fun (B\NN ,\Fun (\Delta^1,\cC_\dual^{\rm L}))\arrow[r]
+         & \Fun (\Delta^1,\Endtrl (\cC )),
+       \end{tikzcd}
+     \]
+     where the bottom horizontal arrow is given by passing to mates.
+   \end{rmk}
   \subsubsection{Linear dual functor}
   Let $\cC$ be a closed symmetric monoidal $\infty$-category with internal hom $\Hom_\cC ({-},{-})$. We can then associate to every object $X\in\cC$ a canonical object of $\Pair (\cC )$, namely the evaluation pairing
   \begin{equation}
