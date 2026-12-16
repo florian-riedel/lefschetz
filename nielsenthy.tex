@@ -55,6 +55,39 @@ Since the Bartels--Nikolaus copairing is defined in terms of the left adjoint $p
   \psTop{\base}\too\Copair (\pPrdual\base ),
 \]
 lax natural in $\base$, which sends $(X,p)$ to the Bartels--Nikolaus copairing $d_{\mathrm{BN}}$ constructed above. \'Etale base change implies that this lax natural transformation is in fact natural.
+\subsection{Parametrized local Euler characteristics}
+Consider the natural transformation
+\begin{equation}
+  \label{eq:structure-morphism-functor}
+  \psTop{\base}\too (\pPrlf\base )_{\pSp\base /}
+\end{equation}
+given by sending $p\colon X\to\base$ to $p^*\colon\pSp\base\to\pSp X$. By~\cite[Lem~3.26]{Volpe2023},~\eqref{eq:structure-morphism-functor} factors through the full subcategory
+\[  \lbrace\pSp\base\rbrace\times_{\pPrdual\base}\operatorname{RFun}(\Delta^1,\pPrlf\base)\subseteq
+  \lbrace\pSp\base\rbrace\times_{\pPrdual\base} \Fun (\Delta^1,\pPrlf\base)
+  =  (\pPrlf\base )_{\pSp\base /}.
+\]
+Passing to mates as in~\cite[Cor~F]{Haugseng_Hebestreit_Fabian_Linskens_Nuiten2023}, we thus have a natural transformation
+\[
+\psTop{\base}\too \operatorname{LFun}^{\mathrm{oplax}} (\Delta^1,\pPrdual\base )\times_{\pPrdual\base}\lbrace \pSp\base\rbrace,
+\]
+given informally by sending $p\colon X\to\base$ to $p_\sharp\colon\pSp X\to\pSp\base$ and a morphism
+\[
+  \begin{tikzcd}
+    X\arrow[dr,swap,"p"]\arrow[r,"f"]
+    & Y\arrow[d,"q"]\\
+    & \base
+  \end{tikzcd}
+\]
+in $\psTop\base$ to the lax commutative triangle
+\[
+  \begin{tikzcd}
+    \pSp Y\arrow[r,"f^*"]\arrow[dr,bend right=10pt,swap,"q_\sharp",""{name=mid}]
+    \arrow[from=mid,to=1-2,Rightarrow,shorten <=10pt,shorten >=1.5pt]
+    & \pSp X \arrow[d,"p_\sharp"]\\
+    & \pSp\base,
+  \end{tikzcd}
+\]
+where the 2-cell is the Beck--Chevalley morphism.
 \subsection{Parametrized traces and the Nielsen fixed point theorem}
 
 Let $(X,p,f)$ be a shapely dynamical sytem over a hypercompelte base $\base$, with associated
