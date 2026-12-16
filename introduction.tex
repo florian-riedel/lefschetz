@@ -11,39 +11,42 @@
 % The appeal of this theorem is immediate, the number $L(f)$ depends on the homotopy
 % type of $f$, while the set of fixed points and their indices may vary wildly
 % across different but homotopic maps. 
+\subsection{Overview}
 
 The purpose of this note is to study topological families of fixed point problems 
-using the machinery of sheaves and stable homotopy theory. The basic objects we
-consider are fiberwise compact families $p\colon X\to \base$ over some locally compact Hausdoff space $\base$,
-together with a continuous map $f\colon X\to X$ such that $pf=p$. The goal is to understand
-the family $q\colon X^f\to \base$ of the fixed points using cohomological invariants.
-One natural invariant one can extract from this situation was first considered by
-Dold in CITE, namely he considers the trace of the map induced by $f$ on the relative
-suspension spectrum $\SS_{\base}[X] \in \Shv(\base; \Sp)$. This defines a class
+using the machinery of sheaves and stable homotopy theory. Consider for simplicity 
+a proper submersion of manifolds $p\colon X\to \base$ together with 
+a continuous map $f\colon X\to X$ over $\base$. We wish to understand the fixed
+points $X^f\to \base$ of $f$.
+
+The first natural invariant one can extract from this situation is the
+\emph{Lefschetz class}:
 \[L(f)\in \pi^0_{\mathrm{st}}(\base)\]
-in the stable cohomotopy of $\base$ which refer to as the \emph{Lefschetz} class of $f$.
+in the stable cohomotopy of $M$, given by the trace of the map induced by $f$ 
+on the relative suspension spectrum $\SS_{\base}[X] \in \Shv(\base; \Sp)$,
+first considered by Dold in CITE. 
 
-To prove a Lefschetz fixed point formula in the style of \cite{Dold_Puppe1980},
-we wish to attach to each section of the fixed point family $s\colon \base \to X^f$ 
-an \emph{index} $\lambda_f^s$ such that $L(f)$ can be expressed as a sum of the $\lambda_f^s$.
-Intuitively, these indices are to measure the multiplicity and orientation 
-with which the graph of $f$ intersects the diagonal in $X \times X$.
-However, even in the elementary case where $M$ is a point and $X$ is a sphere, 
-the fixed points of an arbitrary continuous self map may be wildly badly 
-behaved\footnote{See for example \cite{Craciun2013}.}.
+Our first goal is to prove a Lefschetz fixed point formula expressing $L(f)$
+in terms of some family of classes $\lambda_f^s$ indexed by sections $s$
+of the map $X^f\to \base$. An immediate obstruction is that, no amount 
+of regularity conditions on the map $p\colon X\to \base$ guarantee 
+that the fixed points are nice, see for example \cite{Craciun2013}.
 
-Thus, so far any ambitions of proving a fixed point formula without
-strong assumptions on $f$ have necessitated passing to the homotopy type.  
-Indeed, work of Wecken, Reidemeister and later Klein--Williams constructs a 
-class $[\rho_f]\in \pi_0 \SS_M[\cL^f X]$ called the \emph{Reidemeister trace} 
-in the (relative) homology of the homotopy fixed points $\cL^f X$, which
-lifts $L(f)$ along the pushforward of the projection map $\cL^f X\to \base$.
-
+Our first conceputal insight is that we may overcome this fundamental problem
+in fixed poin theory via \emph{categorification}. More to the point, we take the intersection of 
+the graph of $f$ with the diagonal in $X\times_{\base}X$ not on the level of 
+cohomology, but on the level of sheaf categories.
+This allows us to construct a global section: 
+\[\lambda_f\colon \SS_{\base} \to \Gamma_{\base}(X^f; \SS)^{\vee}\]
+of the dual of the relative cohomology sheaf of $X^f$, which we call 
+the \emph{Lefschetz index} of $f$. Our first main result is that this index 
+refines both the Lefschetz class $L(f)$ and the parametrized Reidemeister 
+trace of \cite{Klein_Williams2007} in the following sweeping generality:
 
 \begin{mainthm}\label{thm: main}
-  Let $p\colon X\to \base$ be fiber bundle of locally compact absolute neighborhood retracts (ANRs) with compact fibers, and let $f\colon X \to X$ be a self map of $X$ over $\base$. Write $X^f\subseteq X$ for
-  the fixed points and $\cL^f X$ for the fiberwise homotopy fixed
-  points of $f$ over $\base$.
+  Let $p\colon X\to \base$ be a proper shape submersion and let $f\colon X \to X$ 
+  be a self map of $X$ over $\base$. Write $X^f\subseteq X$ for the fixed points 
+  and $\cL^f X$ for the homotopy fixed points of $f$ over $\base$.
 
   There exists a commutative diagram in the $\infty$-category
   $\Shv(\base,\Sp)$ of the form:
@@ -53,44 +56,55 @@ lifts $L(f)$ along the pushforward of the projection map $\cL^f X\to \base$.
       {\Gamma_{M}(X^f;\SS)^\vee} & {\SS_{\base}[\cL^f X]} \\
       {\SS_{\base}} & {\SS_{\base}}
       \arrow["{\ass_f}", from=1-1, to=1-2]
-      \arrow["\pi", from=1-2, to=2-2]
+      \arrow["\tau", from=1-2, to=2-2]
       \arrow["{\lambda_f}", from=2-1, to=1-1]
       \arrow["{\rho_f}"{description}, from=2-1, to=1-2]
       \arrow["{L(f)}"', from=2-1, to=2-2]
     \end{tikzcd}
   \end{equation}
-  where
-  \begin{itemize}
-  \item $\Gamma_{M}(X^f;\SS)^\vee$ is the relative sheaf cohomology of $X^f$ over $\base$, or in other words the pushforward of the constant sheaf $\SS_{X^f}$ to $\base$;
-  \item $L(f)\in\lbrack\SS_\base ,\SS_\base\rbrack\simeq\pi^0_{\rm{st}}(\base )$ is Dold's fixed point index~\cite{Dold1974};
-  \item $\SS_\base\lbrack\cL^fX\rbrack$ is the fiberwise suspension spectrum of $\cL^fX$ over $\base$; and
-  \item $\rho_f$ is the fiberwise Reidemeister trace of~\cite[Thm~10.5]{Klein_Williams2007}.
-  \end{itemize}
+  where $\rho_f$ is the fiberwise Reidemeister trace of~\cite[Thm~10.5]{Klein_Williams2007}
+  and $\tau$ is the homology transfer along the map $\cL^f X\to \base$.
 \end{mainthm}
 
-\begin{rmk}
-  We make some observations about this theorem. 
-  \begin{enumerate}
-    \item Note that we make \emph{no assumptions} on the set of fixed points $X^f$ and its topology.
-      In particular, although $X$ is to be assumed locally of constant shape,
-      the fixed points need not be. \footnote{Indeed, as shown in \cite{Craciun2013}, even if $X$ is 
-      a sphere the fixed points are very often a Cantor set.} \footnote{Hence the notational
-      distinction between the spherical chains and sheaf cohomology.}
-    \item It is immediate that $L(f)\neq 0$ implies $X^f\neq \varnothing$ as
-      $\Gamma_M(\varnothing; \SS)\simeq 0$. 
-    \item In the case $M=\pt$, the factorization of $L(f)$ as composite 
-      \[ \SS \xrightarrow{\lambda_f} \Gamma(X^f;\SS) \to \SS\]
-      readily recovers the classical Lefschetz formula whenever $X^f$ is discrete.
-    \item The map $\rho_f$ fiberwise agrees with the \emph{Reidemeister trace}. 
-    \item If $M=\pt$ and $X^f\subseteq X$ is finite and discrete, we further deduce the 
-      Lefschetz--Nielsen theorem, providing a lower bound for the number of fixed points
-      of any map homotopic to $f$ in terms of the Reidemeister trace.
-    \item Advertisement for higher Reidemeister goes here \todo{Do it}
-    \item \todo{Discussion of naturality}
-  \end{enumerate}
-\end{rmk}
+Let us dwell here for a little and discuss the several consequences of this theorem
+explicitly. First of all, whenever we have $X^f\cong \base \times S$ for some finite 
+set $S$, we learn that:
+\[ L(f)= \sum_{s\in S} \lambda_f^s \in \pi^0_{\mathrm{st}}(\base)\,,\]
+where the $\lambda_f^s$ are the components of $\lambda_f$ under the decomposition 
+$\Gamma_{\base}(\base \times S, \SS)^{\vee}\simeq \bigoplus_{s\in S} \SS_{\base}$. 
+In particular, as the Lefschetz class only depends on the homotopy type,
+whenever $L(f)\neq 0$ this shows that $f$ cannot be homotopic
+relative $M$ to a fixed point free map. 
 
-Let us discuss the proof of this theorem. For the sake of exposition and notational levity,
+Secondly, let us highlight the furhter lifting of the Reidemeister trace. 
+Assume $M=\pt$ for simplicity. In this case, the latter is given by a formal sum:
+\[ [\rho_f] = \sum_{[x]\in \pi_0\cL^f X} [x] \rho_f^{[x]} \in \ZZ[\pi_0\cL^f X]\,,\]
+and one defines the \emph{Nielsen number} $N_f$ as the number of non-zero
+coefficients $\rho_f^x$. The fact these coefficents are the image under the
+\emph{assembly map} $\ass_f$, see REF for a further discussion, of $\lambda_f$, which
+is index by the actualy fixed points of $f$ gives a conceptual proof
+of the Lefschetz--Nielsen theorem:
+
+\begin{cor}
+ For any map $g\colon X\to X$ which is homotopic to $f$, we
+ have that:
+ \[ \sharp X^{g}\geq N_f\,.\]
+\end{cor}
+
+Our second main theorem concerns the naturality of the diagram of the factorization
+appearing in \autoref{thm: main}, which allows us to further extract
+interesting invariants from it.
+
+\begin{mainthm}
+ Naturality goes here. 
+\end{mainthm}
+
+\begin{prop}
+ 1-parameter trace goes here. 
+\end{prop}
+
+\subsection{Strategy}
+For the sake of exposition and notational levity,
 we restrict to the absolute case $M=\pt$ here. Indeed, the relevant parametrized modifications
 are rather straightforward, given the relevant technology provided by \todo{CITE},
 which we consider part of the appeal of our proof.
