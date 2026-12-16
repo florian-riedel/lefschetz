@@ -35,7 +35,20 @@ Let $p\colon X\to\base$ be a proper shape submersion and put $A = \ani{X}[\base]
   The copairing $d_{BN}$ is an internal left adjoint in $\pPrlf\base$. Consequently, it defines a copairing in $\pPrdual\base$.
 \end{lem}
 \begin{proof}
-  By~\cite[Rem~4.14]{Kremer_Volpe2026}, the sheaf $A$ is locally constant with compact stalks. By naturality of $d_{\mathrm{BN}}$ and descent, we may therefore assume that $\base$ is compact and that $A$ is constant with compact stalks.
+  By~\cite[Rem~4.14]{Kremer_Volpe2026}, the sheaf $A$ is locally constant with compact stalks. By naturality of $d_{\mathrm{BN}}$ and descent for strongly continuous functors, we may also assume that $\base$ is compact. 
+  The diagonal object is $(\psi^*\times\id )\Delta_\sharp\SS$, where we have written $\SS$ for the constant sheaf of spectra on $(\pSpc{\base})_{/\ani{X}[\base]}$ with value $\SS$.
+  Consider the pullback diagram
+  \[
+    \begin{tikzcd}
+      \pSpc X\arrow[r,"\psi_*"]\arrow[d,"{(\id ,\psi_* )}"]
+      & (\pSpc{\base})_{/\ani{X}[\base]} \arrow[d,"\Delta_*"]\\
+      \pSpc X\times_{\pSpc{\base}}(\pSpc{\base})_{/\ani{X}[\base]}
+      \arrow[r,"\psi_*\times\id"]
+      & (\pSpc{\base})_{/\ani{X}[\base]}
+    \end{tikzcd}
+  \]
+  in $\mathrm{RTop}_\infty$. By \'etale base change, we have a natural isomorphism \[ (\psi^*\times\id ) \Delta_\sharp\simeq (\id ,\psi )_\sharp \psi^*.\]
+  In particular, we rewrite the diagonal object as $(\id ,\psi )_\sharp\psi^*\SS$. Here $(\id ,\psi )_\sharp$ is an internal left adjoint and hence preserves compact objects, so it suffices to observe that $\psi^*\SS$ is a compact object of $\pSp X$, which follows from the characterization of compact objects in $\pSp X$~\cite{Harr2025}.
 \end{proof}
 \subsection{Parametrized traces and the Nielsen fixed point theorem}
 
